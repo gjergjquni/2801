@@ -34,6 +34,8 @@ const ui = {
     studio: 'Studio',
     contact: 'Contact',
     menu: 'Menu',
+    dayMode: 'Day',
+    nightMode: 'Night',
     getInTouch: '/ Get in touch',
     footerCta: `Let's talk<br>about space.`,
     backToTop: 'Back to top ↑',
@@ -125,6 +127,8 @@ const ui = {
     studio: 'Studio',
     contact: 'Kontakt',
     menu: 'Menu',
+    dayMode: 'Ditë',
+    nightMode: 'Natë',
     getInTouch: '/ Na kontaktoni',
     footerCta: 'Le të flasim<br>për hapësirën.',
     backToTop: 'Lart ↑',
@@ -215,6 +219,8 @@ const arrowRight = ico('<path d="M6 3.2 L11.5 8 L6 12.8" fill="none" stroke="cur
 const arrowUp = ico('<path d="M3.2 10 L8 4.5 L12.8 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
 const arrowDown = ico('<path d="M3.2 6 L8 11.5 L12.8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
 const pauseIcon = ico('<path d="M5.2 3.2 V12.8 M10.8 3.2 V12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>');
+const sunIcon = ico('<circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.7 V3.2 M8 12.8 V14.3 M1.7 8 H3.2 M12.8 8 H14.3 M3.7 3.7 L4.8 4.8 M11.2 11.2 L12.3 12.3 M12.3 3.7 L11.2 4.8 M4.8 11.2 L3.7 12.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>');
+const moonIcon = ico('<path d="M9.4 2.3 A5.3 5.3 0 1 0 13.5 9.6 A3.7 3.7 0 0 1 9.4 2.3 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>');
 function textIcons(html) {
   return html.replaceAll('↗', arrow).replaceAll('←', arrowLeft).replaceAll('→', arrowRight).replaceAll('↑', arrowUp).replaceAll('↓', arrowDown).replaceAll('Ⅱ', pauseIcon);
 }
@@ -253,10 +259,14 @@ function langSwitch(c) {
   return `<nav class="lang-switch" aria-label="${e(c.t.langLabel)}">${link('en', 'EN', 'English')}<span aria-hidden="true">/</span>${link('sq', 'SHQ', 'Shqip')}</nav>`;
 }
 
+function themeButton(t) {
+  return `<button class="theme-toggle" type="button" aria-pressed="false" aria-label="${e(t.dayMode)}"><span class="theme-ico sun">${sunIcon}</span><span class="theme-ico moon">${moonIcon}</span><span class="theme-label day">${e(t.dayMode)}</span><span class="theme-label night">${e(t.nightMode)}</span></button>`;
+}
+
 function header(c, active, hero = false) {
   const {t, pageBase} = c;
   const items = [['work', t.work, 'projects/index.html'], ['studio', t.studio, 'studio/index.html'], ['contact', t.contact, 'contact/index.html']];
-  return `<header class="header ${hero ? 'over' : ''}" id="header"><a class="brand" href="${pageBase}index.html" aria-label="${e(t.homeLabel)}">${logo}</a><p class="architect">Margon Matiqi</p><nav aria-label="${e(t.navLabel)}" class="desktop-nav">${items.map(([k, n, u]) => `<a ${active === k ? 'aria-current="page"' : ''} href="${pageBase + u}">${e(n)}</a>`).join('')}</nav><div class="header-tools">${langSwitch(c)}<a class="nav-social" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ${arrow}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"><span>${e(t.menu)}</span><i></i><i></i></button></div></header><nav id="mobile-menu" class="mobile-menu" hidden aria-label="${e(t.mobileNav)}"><p class="menu-name">Margon Matiqi</p><a href="${pageBase}index.html">${e(t.home)} <small>01</small></a><a href="${pageBase}projects/index.html">${e(t.work)} <small>02</small></a><a href="${pageBase}studio/index.html">${e(t.studio)} <small>03</small></a><a href="${pageBase}contact/index.html">${e(t.contact)} <small>04</small></a><a class="small" href="${e(studio.instagram)}">Instagram ↗</a></nav>`;
+  return `<header class="header ${hero ? 'over' : ''}" id="header"><a class="brand" href="${pageBase}index.html" aria-label="${e(t.homeLabel)}">${logo}</a><p class="architect">Margon Matiqi</p><nav aria-label="${e(t.navLabel)}" class="desktop-nav">${items.map(([k, n, u]) => `<a ${active === k ? 'aria-current="page"' : ''} href="${pageBase + u}">${e(n)}</a>`).join('')}</nav><div class="header-tools">${themeButton(t)}${langSwitch(c)}<a class="nav-social" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ${arrow}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"><span>${e(t.menu)}</span><i></i><i></i></button></div></header><nav id="mobile-menu" class="mobile-menu" hidden aria-label="${e(t.mobileNav)}"><p class="menu-name">Margon Matiqi</p><a href="${pageBase}index.html">${e(t.home)} <small>01</small></a><a href="${pageBase}projects/index.html">${e(t.work)} <small>02</small></a><a href="${pageBase}studio/index.html">${e(t.studio)} <small>03</small></a><a href="${pageBase}contact/index.html">${e(t.contact)} <small>04</small></a><a class="small" href="${e(studio.instagram)}">Instagram ↗</a></nav>`;
 }
 
 function footer(c) {
@@ -266,7 +276,7 @@ function footer(c) {
 
 function shell(c, {title, desc, active, hero = false, body}) {
   const {t, lang, assetBase} = c;
-  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css"><script defer src="${assetBase}assets/app.js"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}</body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css"><script defer src="${assetBase}assets/app.js"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}</body></html>`;
 }
 
 function card(c, p, i) {
