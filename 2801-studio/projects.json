@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "study-01",
+    "title": {"en": "Form & landscape", "sq": "Formë dhe peizazh"},
+    "category": {"en": "Architecture", "sq": "Arkitekturë"},
+    "cover": "assets/images/study-01.svg",
+    "gallery": ["assets/images/study-01.svg", "assets/images/study-03.svg"],
+    "featured": true,
+    "demo": true,
+    "description": {
+      "en": "A visual study of horizontal proportions, material and the relationship between a structure and its surrounding landscape.",
+      "sq": "Një studim vizual i proporcioneve horizontale, materialit dhe marrëdhënies mes një strukture dhe peizazhit përreth."
+    }
+  },
+  {
+    "slug": "study-02",
+    "title": {"en": "Light within", "sq": "Drita brenda"},
+    "category": {"en": "Interiors", "sq": "Enterierë"},
+    "cover": "assets/images/study-02.svg",
+    "gallery": ["assets/images/study-02.svg", "assets/images/study-04.svg"],
+    "featured": true,
+    "demo": true,
+    "description": {
+      "en": "An illustrative exploration of natural light, warm materials and a restrained interior palette.",
+      "sq": "Një eksplorim ilustrues i dritës natyrore, materialeve të ngrohta dhe një palete të përmbajtur të brendshme."
+    }
+  },
+  {
+    "slug": "study-03",
+    "title": {"en": "The quiet volume", "sq": "Vëllimi i qetë"},
+    "category": {"en": "Architecture", "sq": "Arkitekturë"},
+    "cover": "assets/images/study-03.svg",
+    "gallery": ["assets/images/study-03.svg"],
+    "featured": true,
+    "demo": true,
+    "description": {
+      "en": "A conceptual composition exploring sculptural geometry, depth and shadow.",
+      "sq": "Një kompozim konceptual që eksploron gjeometrinë skulpturore, thellësinë dhe hijen."
+    }
+  },
+  {
+    "slug": "study-04",
+    "title": {"en": "Material dialogue", "sq": "Dialogu i materialeve"},
+    "category": {"en": "Interiors", "sq": "Enterierë"},
+    "cover": "assets/images/study-04.svg",
+    "gallery": ["assets/images/study-04.svg"],
+    "featured": false,
+    "demo": true,
+    "description": {
+      "en": "A visual exercise in texture, timber and subtle contrasts.",
+      "sq": "Një ushtrim vizual në teksturë, dru dhe kontraste të holla."
+    }
+  },
+  {
+    "slug": "study-05",
+    "title": {"en": "Rhythm & repetition", "sq": "Ritëm dhe përsëritje"},
+    "category": {"en": "Concepts", "sq": "Koncepte"},
+    "cover": "assets/images/study-05.svg",
+    "gallery": ["assets/images/study-05.svg"],
+    "featured": false,
+    "demo": true,
+    "description": {
+      "en": "An illustrative façade study focused on repeated openings and a simple structural rhythm.",
+      "sq": "Një studim ilustrues i fasadës, i përqendruar te hapjet e përsëritura dhe një ritëm i thjeshtë strukturor."
+    }
+  }
+]

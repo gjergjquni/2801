@@ -1,0 +1,26 @@
+{
+  "name": "2801 Studio",
+  "legalName": "2801 Architecture Studio",
+  "location": {
+    "en": "Klinë, Kosovo",
+    "sq": "Klinë, Kosovë"
+  },
+  "instagram": "https://www.instagram.com/2801.studio/",
+  "email": "",
+  "phone": "",
+  "demo": true,
+  "headline": {
+    "en": "Space. Form. Feeling.",
+    "sq": "Hapësirë. Formë. Ndjenjë."
+  },
+  "intro": {
+    "en": "Architecture and design, with a focus on the spaces we inhabit.",
+    "sq": "Arkitekturë dhe dizajn, me fokus te hapësirat ku jetojmë."
+  },
+  "about": {
+    "en": "2801 Architecture Studio is an architecture and design practice based in Klinë, Kosovo.",
+    "sq": "2801 Architecture Studio është një praktikë arkitekture dhe dizajni me seli në Klinë, Kosovë."
+  },
+  "language": "sq",
+  "languages": ["en", "sq"]
+}

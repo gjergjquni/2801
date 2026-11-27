@@ -1,0 +1,351 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const out = path.join(root, 'dist');
+const read = async f => JSON.parse(await fs.readFile(path.join(root, f), 'utf8'));
+const studio = await read('studio.json');
+const projects = await read('projects.json');
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = i => String(i + 1).padStart(2, '0');
+const rel = (base, p) => String(p).startsWith('https://') ? p : base + p;
+const img = (base, src, alt, cls = '', eager = false) => `<img src="${e(rel(base, src))}" alt="${e(alt)}" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+
+function tx(value, lang) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value[lang] ?? value.en ?? value.sq ?? '';
+  return value ?? '';
+}
+
+for (const p of projects) {
+  if (!/^[a-z0-9-]+$/.test(p.slug) || !tx(p.title, 'en') || !p.cover) throw Error('Invalid project: ' + p.slug);
+}
+if (new Set(projects.map(p => p.slug)).size !== projects.length) throw Error('Duplicate slugs');
+
+const ui = {
+  en: {
+    skip: 'Skip to content',
+    navLabel: 'Main navigation',
+    mobileNav: 'Mobile navigation',
+    langLabel: 'Language',
+    homeLabel: '2801 Studio home',
+    home: 'Home',
+    work: 'Work',
+    studio: 'Studio',
+    contact: 'Contact',
+    menu: 'Menu',
+    getInTouch: '/ Get in touch',
+    footerCta: `Let's talk<br>about space.`,
+    backToTop: 'Back to top ↑',
+    featuredLabel: 'Featured work',
+    heroEyebrow: 'Independent architecture & design / Kosovo',
+    discover: 'Discover our work',
+    visualStudy: 'Visual study',
+    featuredProject: 'Featured project',
+    scroll: 'Scroll to explore ↓',
+    prevSlide: 'Previous featured image',
+    nextSlide: 'Next featured image',
+    pause: 'Pause slideshow',
+    play: 'Play slideshow',
+    selectedKicker: '01 / Selected work',
+    statement: `<span class="line">Architecture is more</span><span class="line">than what we see.</span><em>It is what we feel.</em>`,
+    selectedStudies: 'Selected studies',
+    selected: 'Selected work',
+    viewAll: 'View all work',
+    studioKicker: '02 / The studio',
+    considered: 'Considered<br>by design.',
+    aboutStudio: 'About the studio',
+    illustrativeStudy: 'Illustrative architectural study',
+    illustrativeAbout: 'Illustrative architecture study',
+    illustrativeComposition: 'Illustrative architectural composition',
+    architectureProject: 'Architecture studio project',
+    illustrativePrefix: 'Illustrative study: ',
+    portfolioKicker: '01 / Portfolio',
+    collection: 'A collection of spaces, forms and ideas.',
+    samplePreview: ' Sample content for the design preview.',
+    filterLabel: 'Filter projects',
+    all: 'All',
+    workOne: 'work',
+    workMany: 'works',
+    sampleStudy: 'Sample study',
+    aboutKicker: '02 / Studio',
+    designIntention: 'Design with<br>intention',
+    aboutSlash: '/ About',
+    archDesign: 'Architecture & design.',
+    getInTouchLink: 'Get in touch',
+    areas: '/ Areas of practice',
+    serviceArch: 'Architecture',
+    serviceInterior: 'Interior design',
+    serviceConcepts: 'Design concepts',
+    serviceNote: 'Proposed service labels. Confirm with the studio before launch.',
+    contactKicker: '03 / Contact',
+    letsMake: `Let's make<br>something`,
+    contactLead: 'New projects, collaborations and enquiries.',
+    enquiries: '/ Enquiries',
+    instagramNote: 'Connect with the studio on Instagram.',
+    basedIn: '/ Based in',
+    contactPractice: 'Architecture & design',
+    allWork: 'All work',
+    category: 'Category',
+    location: 'Location',
+    year: 'Year',
+    area: 'Area',
+    status: 'Status',
+    content: 'Content',
+    sampleNote: 'Illustrative sample, not a studio project',
+    concept: '/ The concept',
+    openImage: 'Open image',
+    view: 'view',
+    nextWorkKicker: '/ Next work',
+    galleryLabel: 'Project gallery',
+    viewerLabel: 'Project image viewer',
+    closeGallery: 'Close gallery',
+    prevImage: 'Previous image',
+    nextImage: 'Next image',
+    expanded: 'Expanded project image',
+    notFoundTitle: 'Not found',
+    notFound: 'Page not found.',
+    notFoundDesc: 'Page not found',
+    returnHome: 'Return home',
+    demoNote: 'DESIGN PREVIEW / Illustrative imagery, not studio projects.',
+    homeTitle: 'Architecture & Design',
+    workTitle: 'Work',
+    studioTitle: 'Studio',
+    contactTitle: 'Contact',
+    workDesc: 'Explore the project collection.',
+    contactDesc: 'Connect with 2801 Studio.'
+  },
+  sq: {
+    skip: 'Kalo te përmbajtja',
+    navLabel: 'Navigimi kryesor',
+    mobileNav: 'Navigimi në celular',
+    langLabel: 'Gjuha',
+    homeLabel: '2801 Studio, faqja kryesore',
+    home: 'Kreu',
+    work: 'Projektet',
+    studio: 'Studio',
+    contact: 'Kontakt',
+    menu: 'Menu',
+    getInTouch: '/ Na kontaktoni',
+    footerCta: 'Le të flasim<br>për hapësirën.',
+    backToTop: 'Lart ↑',
+    featuredLabel: 'Projekte të zgjedhura',
+    heroEyebrow: 'Arkitekturë dhe dizajn i pavarur / Kosovë',
+    discover: 'Shiko projektet',
+    visualStudy: 'Studim vizual',
+    featuredProject: 'Projekt i zgjedhur',
+    scroll: 'Shfleto poshtë ↓',
+    prevSlide: 'Imazhi i mëparshëm',
+    nextSlide: 'Imazhi tjetër',
+    pause: 'Ndalo prezantimin',
+    play: 'Nis prezantimin',
+    selectedKicker: '01 / Projekte të zgjedhura',
+    statement: `<span class="line">Arkitektura është më shumë</span><span class="line">se ajo që shohim.</span><em>Është ajo që ndiejmë.</em>`,
+    selectedStudies: 'Studime të zgjedhura',
+    selected: 'Projekte të zgjedhura',
+    viewAll: 'Të gjitha projektet',
+    studioKicker: '02 / Studioja',
+    considered: 'E menduar<br>me kujdes.',
+    aboutStudio: 'Rreth studios',
+    illustrativeStudy: 'Studim ilustrues arkitektonik',
+    illustrativeAbout: 'Studim ilustrues i arkitekturës',
+    illustrativeComposition: 'Kompozim ilustrues arkitektonik',
+    architectureProject: 'Projekt i studios së arkitekturës',
+    illustrativePrefix: 'Studim ilustrues: ',
+    portfolioKicker: '01 / Portofol',
+    collection: 'Një koleksion hapësirash, formash dhe idesh.',
+    samplePreview: ' Përmbajtje shembull për pamjen paraprake.',
+    filterLabel: 'Filtro projektet',
+    all: 'Të gjitha',
+    workOne: 'projekt',
+    workMany: 'projekte',
+    sampleStudy: 'Studim shembull',
+    aboutKicker: '02 / Studio',
+    designIntention: 'Dizajn me<br>qëllim',
+    aboutSlash: '/ Rreth',
+    archDesign: 'Arkitekturë dhe dizajn.',
+    getInTouchLink: 'Na kontaktoni',
+    areas: '/ Fushat e praktikës',
+    serviceArch: 'Arkitekturë',
+    serviceInterior: 'Dizajn i brendshëm',
+    serviceConcepts: 'Koncepte dizajni',
+    serviceNote: 'Emërtime të propozuara të shërbimeve. Konfirmojini me studion para publikimit.',
+    contactKicker: '03 / Kontakt',
+    letsMake: 'Le të krijojmë<br>diçka',
+    contactLead: 'Projekte të reja, bashkëpunime dhe kërkesa.',
+    enquiries: '/ Kërkesa',
+    instagramNote: 'Lidhuni me studion në Instagram.',
+    basedIn: '/ Me seli në',
+    contactPractice: 'Arkitekturë dhe dizajn',
+    allWork: 'Të gjitha projektet',
+    category: 'Kategoria',
+    location: 'Vendndodhja',
+    year: 'Viti',
+    area: 'Sipërfaqja',
+    status: 'Statusi',
+    content: 'Përmbajtja',
+    sampleNote: 'Shembull ilustrues, nuk është projekt i studios',
+    concept: '/ Koncepti',
+    openImage: 'Hap imazhin',
+    view: 'pamje',
+    nextWorkKicker: '/ Projekti tjetër',
+    galleryLabel: 'Galeria e projektit',
+    viewerLabel: 'Shikuesi i imazheve të projektit',
+    closeGallery: 'Mbyll galerinë',
+    prevImage: 'Imazhi i mëparshëm',
+    nextImage: 'Imazhi tjetër',
+    expanded: 'Imazhi i zmadhuar i projektit',
+    notFoundTitle: 'Nuk u gjet',
+    notFound: 'Faqja nuk u gjet.',
+    notFoundDesc: 'Faqja nuk u gjet',
+    returnHome: 'Kthehu në faqen kryesore',
+    demoNote: 'PARASHIKIM I DIZAJNIT / Imazhe ilustruese, jo projekte të studios.',
+    homeTitle: 'Arkitekturë dhe dizajn',
+    workTitle: 'Projektet',
+    studioTitle: 'Studio',
+    contactTitle: 'Kontakt',
+    workDesc: 'Eksploroni koleksionin e projekteve.',
+    contactDesc: 'Lidhuni me 2801 Studio.'
+  }
+};
+
+const logo = `<span class="logo-mark" aria-hidden="true"></span>`;
+const arrow = '<span aria-hidden="true">↗</span>';
+
+function context(lang, depth, pagePath) {
+  const langDepth = depth + (lang === 'en' ? 1 : 0);
+  const up = n => '../'.repeat(n);
+  return {
+    lang,
+    t: ui[lang],
+    pageBase: up(depth),
+    assetBase: up(langDepth),
+    alt(target) {
+      return up(langDepth) + (target === 'en' ? 'en/' : '') + pagePath;
+    },
+    copy: {
+      headline: tx(studio.headline, lang),
+      intro: tx(studio.intro, lang),
+      about: tx(studio.about, lang),
+      location: tx(studio.location, lang)
+    },
+    list: projects.map(p => ({
+      ...p,
+      title: tx(p.title, lang),
+      category: tx(p.category, lang),
+      description: tx(p.description, lang),
+      location: tx(p.location, lang),
+      status: tx(p.status, lang),
+      area: tx(p.area, lang)
+    }))
+  };
+}
+
+function langSwitch(c) {
+  const link = (code, label, name) => `<a href="${e(c.alt(code))}" hreflang="${code}" lang="${code}" title="${e(name)}" ${c.lang === code ? 'aria-current="true"' : ''}>${label}</a>`;
+  return `<nav class="lang-switch" aria-label="${e(c.t.langLabel)}">${link('en', 'EN', 'English')}<span aria-hidden="true">/</span>${link('sq', 'SHQ', 'Shqip')}</nav>`;
+}
+
+function header(c, active, hero = false) {
+  const {t, pageBase} = c;
+  const items = [['work', t.work, 'projects/index.html'], ['studio', t.studio, 'studio/index.html'], ['contact', t.contact, 'contact/index.html']];
+  return `<header class="header ${hero ? 'over' : ''}" id="header"><a class="brand" href="${pageBase}index.html" aria-label="${e(t.homeLabel)}">${logo}</a><nav aria-label="${e(t.navLabel)}" class="desktop-nav">${items.map(([k, n, u]) => `<a ${active === k ? 'aria-current="page"' : ''} href="${pageBase + u}">${e(n)}</a>`).join('')}</nav><div class="header-tools">${langSwitch(c)}<a class="nav-social" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ${arrow}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"><span>${e(t.menu)}</span><i></i><i></i></button></div></header><nav id="mobile-menu" class="mobile-menu" hidden aria-label="${e(t.mobileNav)}"><a href="${pageBase}index.html">${e(t.home)} <small>01</small></a><a href="${pageBase}projects/index.html">${e(t.work)} <small>02</small></a><a href="${pageBase}studio/index.html">${e(t.studio)} <small>03</small></a><a href="${pageBase}contact/index.html">${e(t.contact)} <small>04</small></a><a class="small" href="${e(studio.instagram)}">Instagram ↗</a></nav>`;
+}
+
+function footer(c) {
+  const {t, pageBase, copy} = c;
+  return `<footer class="footer"><div class="footer-top"><div><p class="eyebrow">${e(t.getInTouch)}</p><a class="footer-cta" href="${pageBase}contact/index.html">${t.footerCta} <span>↗</span></a></div><div class="footer-links"><a href="${pageBase}projects/index.html">${e(t.work)}</a><a href="${pageBase}studio/index.html">${e(t.studio)}</a><a href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a><p>${e(copy.location)}</p></div></div><div class="footer-bottom"><a href="${pageBase}index.html" class="brand" aria-label="${e(t.homeLabel)}">${logo}</a><span>© ${new Date().getFullYear()} 2801 Studio</span><a href="#top">${e(t.backToTop)}</a></div></footer>`;
+}
+
+function shell(c, {title, desc, active, hero = false, body}) {
+  const {t, lang, assetBase} = c;
+  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css"><script defer src="${assetBase}assets/app.js"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}</body></html>`;
+}
+
+function card(c, p, i) {
+  const {t, pageBase, assetBase} = c;
+  const alt = p.demo ? `${t.illustrativeStudy}: ${p.title}` : p.title;
+  const cat = `${p.category}${p.demo ? ' / ' + t.sampleStudy : ''}`;
+  return `<article class="project-card reveal" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html"><div class="card-image">${img(assetBase, p.cover, alt)}<span class="card-open">↗</span></div><div class="card-meta"><div><h3>${e(p.title)}</h3><p>${e(cat)}</p></div><span>(${num(i)})</span></div></a></article>`;
+}
+
+function homePage(c) {
+  const {t, copy, list, pageBase, assetBase} = c;
+  const slides = list.filter(p => p.featured);
+  const shown = slides.length ? slides : list;
+  const stripCover = list[1]?.cover || list[0]?.cover || 'assets/favicon.png';
+  const stripAlt = studio.demo ? t.illustrativeComposition : t.architectureProject;
+  const heroHtml = shown.length
+    ? `<section class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1>${e(copy.headline)}</h1><a class="hero-link" href="${pageBase}projects/index.html">${e(t.discover)} <span>↘</span></a></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#selected" class="scroll-hint">${e(t.scroll)}</a><div class="slider-controls"><button data-prev aria-label="${e(t.prevSlide)}">←</button><span><b data-count>01</b> / ${String(shown.length).padStart(2, '0')}</span><button data-next aria-label="${e(t.nextSlide)}">→</button><button data-pause data-label-pause="${e(t.pause)}" data-label-play="${e(t.play)}" aria-label="${e(t.pause)}">Ⅱ</button></div></div><div class="hero-progress"><i></i></div></section>`
+    : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
+  const body = `${heroHtml}<section class="intro section" id="selected"><p class="eyebrow">${e(t.selectedKicker)}</p><div><h2 class="statement reveal">${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
+  return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body});
+}
+
+function workPage(c) {
+  const {t, list} = c;
+  const categories = [...new Set(list.map(p => p.category))];
+  const body = `<section class="page-head section"><p class="eyebrow">${e(t.portfolioKicker)}</p><h1>${e(t.selected)}<span class="period">.</span></h1><div class="head-foot"><p>${e(t.collection)}${studio.demo ? e(t.samplePreview) : ''}</p><span>(${String(list.length).padStart(2, '0')})</span></div></section><section class="section archive"><div class="filters" aria-label="${e(t.filterLabel)}"><button aria-pressed="true" data-filter="*">${e(t.all)} <sup>${list.length}</sup></button>${categories.map(cat => `<button aria-pressed="false" data-filter="${e(cat)}">${e(cat)} <sup>${list.filter(p => p.category === cat).length}</sup></button>`).join('')}<span class="filter-count" data-one="${e(t.workOne)}" data-many="${e(t.workMany)}" aria-live="polite">${list.length} ${e(list.length === 1 ? t.workOne : t.workMany)}</span></div><div class="project-grid">${list.map((p, i) => card(c, p, i)).join('')}</div></section>`;
+  return shell(c, {active: 'work', title: t.workTitle, desc: t.workDesc, body});
+}
+
+function aboutPage(c) {
+  const {t, copy, list, pageBase, assetBase} = c;
+  const cover = list[0]?.cover || 'assets/favicon.png';
+  const alt = studio.demo ? t.illustrativeAbout : t.architectureProject;
+  const body = `<section class="page-head section"><p class="eyebrow">${e(t.aboutKicker)}</p><h1>${t.designIntention}<span class="period">.</span></h1><div class="head-foot"><p>${e(studio.legalName || studio.name)}</p><span>${e(copy.location)}</span></div></section><section class="section about-layout"><div>${img(assetBase, cover, alt)}</div><div><p class="eyebrow">${e(t.aboutSlash)}</p><h2>${e(t.archDesign)}</h2><p>${e(copy.about)}</p><p>${e(copy.intro)}</p><a class="text-link" href="${pageBase}contact/index.html">${e(t.getInTouchLink)} ${arrow}</a></div></section><section class="section services"><p class="eyebrow">${e(t.areas)}</p><div><h2>${e(t.serviceArch)}<span>01</span></h2><h2>${e(t.serviceInterior)}<span>02</span></h2><h2>${e(t.serviceConcepts)}<span>03</span></h2>${studio.demo ? `<p class="small-muted">${e(t.serviceNote)}</p>` : ''}</div></section>`;
+  return shell(c, {active: 'studio', title: t.studioTitle, desc: copy.about, body});
+}
+
+function contactPage(c) {
+  const {t, copy} = c;
+  const mail = studio.email ? `<a class="contact-link" href="mailto:${e(studio.email)}">${e(studio.email)} ↗</a>` : '';
+  const phone = studio.phone ? `<a class="contact-link" href="tel:${e(studio.phone)}">${e(studio.phone)} ↗</a>` : '';
+  const body = `<section class="page-head section contact-head"><p class="eyebrow">${e(t.contactKicker)}</p><h1>${t.letsMake}<span class="period">.</span></h1><div class="head-foot"><p>${e(t.contactLead)}</p></div></section><section class="section contact-layout"><div><p class="eyebrow">${e(t.enquiries)}</p>${mail}${phone}<a class="contact-link" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">@2801.studio ↗</a><p>${e(t.instagramNote)}</p></div><div><p class="eyebrow">${e(t.basedIn)}</p><h2>${e(copy.location)}</h2><p>${e(t.contactPractice)}</p></div></section>`;
+  return shell(c, {active: 'contact', title: t.contactTitle, desc: t.contactDesc, body});
+}
+
+function detailPage(c, p, i) {
+  const {t, list, pageBase, assetBase} = c;
+  const gallery = p.gallery?.length ? p.gallery : [p.cover];
+  const next = list[(i + 1) % list.length];
+  const fields = [[t.category, p.category], [t.location, p.location], [t.year, p.year], [t.area, p.area], [t.status, p.status]].filter(([, v]) => v);
+  const body = `<section class="detail-head section"><a class="text-link" href="${pageBase}projects/index.html">← ${e(t.allWork)}</a><p class="eyebrow">${num(i)} / ${e(p.category)}${p.demo ? ' / ' + e(t.sampleStudy) : ''}</p><h1>${e(p.title)}<span class="period">.</span></h1></section><div class="detail-cover">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', true)}</div><section class="section detail-info"><dl>${fields.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}${p.demo ? `<div><dt>${e(t.content)}</dt><dd>${e(t.sampleNote)}</dd></div>` : ''}</dl><div><p class="eyebrow">${e(t.concept)}</p><p class="detail-description">${e(p.description)}</p></div></section><section class="section detail-gallery" aria-label="${e(t.galleryLabel)}">${gallery.map((src, j) => `<button class="gallery-button reveal" data-gallery="${j}" aria-label="${e(t.openImage)} ${j + 1}">${img(assetBase, src, `${p.title}, ${t.view} ${j + 1}`)}<span>↗</span></button>`).join('')}</section><section class="section next-project"><p class="eyebrow">${e(t.nextWorkKicker)}</p><a href="${pageBase}projects/${e(next.slug)}/index.html"><h2>${e(next.title)} ↗</h2>${img(assetBase, next.cover, next.title)}</a></section><dialog class="lightbox" aria-label="${e(t.viewerLabel)}"><button data-close aria-label="${e(t.closeGallery)}">×</button><button data-light-prev aria-label="${e(t.prevImage)}">←</button><img alt="${e(t.expanded)}"><button data-light-next aria-label="${e(t.nextImage)}">→</button><span data-light-count></span></dialog>`;
+  return shell(c, {active: 'work', title: p.title, desc: p.description, body});
+}
+
+function notFoundPage(c) {
+  const {t, pageBase} = c;
+  return shell(c, {title: t.notFoundTitle, desc: t.notFoundDesc, body: `<section class="page-head section"><h1>${e(t.notFound)}</h1><a class="text-link" href="${pageBase}index.html">${e(t.returnHome)} ↗</a></section>`});
+}
+
+await fs.rm(out, {recursive: true, force: true});
+await fs.mkdir(out, {recursive: true});
+await fs.cp(path.join(root, 'assets'), path.join(out, 'assets'), {recursive: true});
+
+async function write(file, html) {
+  const dest = path.join(out, file);
+  await fs.mkdir(path.dirname(dest), {recursive: true});
+  await fs.writeFile(dest, html);
+}
+
+let count = 0;
+for (const lang of ['sq', 'en']) {
+  const prefix = lang === 'en' ? 'en/' : '';
+  const home = context(lang, 0, 'index.html');
+  const section = pagePath => context(lang, 1, pagePath);
+  await write(prefix + 'index.html', homePage(home));
+  await write(prefix + 'projects/index.html', workPage(section('projects/index.html')));
+  await write(prefix + 'studio/index.html', aboutPage(section('studio/index.html')));
+  await write(prefix + 'contact/index.html', contactPage(section('contact/index.html')));
+  await write(prefix + '404.html', notFoundPage(context(lang, 0, '404.html')));
+  for (let i = 0; i < home.list.length; i++) {
+    const pagePath = `projects/${home.list[i].slug}/index.html`;
+    await write(prefix + pagePath, detailPage(context(lang, 2, pagePath), home.list[i], i));
+  }
+  count += home.list.length + 5;
+}
+const redirect = to => `<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body></body></html>`;
+const oldSq = [['sq/index.html', '../index.html'], ['sq/projects/index.html', '../../projects/index.html'], ['sq/studio/index.html', '../../studio/index.html'], ['sq/contact/index.html', '../../contact/index.html'], ['sq/404.html', '../404.html'], ...projects.map(p => [`sq/projects/${p.slug}/index.html`, `../../../projects/${p.slug}/index.html`])];
+for (const [file, to] of oldSq) await write(file, redirect(to));
+console.log(`Built ${count} pages in dist/ (sq default, en at /en/)`);
