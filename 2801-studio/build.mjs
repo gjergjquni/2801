@@ -208,7 +208,16 @@ const ui = {
 };
 
 const logo = `<span class="logo-mark" aria-hidden="true"></span>`;
-const arrow = '<span aria-hidden="true">↗</span>';
+const ico = (body) => `<svg class="ico" viewBox="0 0 16 16" aria-hidden="true">${body}</svg>`;
+const arrow = ico('<path d="M4 12 L12 4 M6.2 4 H12 V9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+const arrowLeft = ico('<path d="M10 3.2 L4.5 8 L10 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+const arrowRight = ico('<path d="M6 3.2 L11.5 8 L6 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+const arrowUp = ico('<path d="M3.2 10 L8 4.5 L12.8 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+const arrowDown = ico('<path d="M3.2 6 L8 11.5 L12.8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
+const pauseIcon = ico('<path d="M5.2 3.2 V12.8 M10.8 3.2 V12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>');
+function textIcons(html) {
+  return html.replaceAll('↗', arrow).replaceAll('←', arrowLeft).replaceAll('→', arrowRight).replaceAll('↑', arrowUp).replaceAll('↓', arrowDown).replaceAll('Ⅱ', pauseIcon);
+}
 
 function context(lang, depth, pagePath) {
   const langDepth = depth + (lang === 'en' ? 1 : 0);
@@ -324,7 +333,7 @@ await fs.cp(path.join(root, 'assets'), path.join(out, 'assets'), {recursive: tru
 async function write(file, html) {
   const dest = path.join(out, file);
   await fs.mkdir(path.dirname(dest), {recursive: true});
-  await fs.writeFile(dest, html);
+  await fs.writeFile(dest, textIcons(html));
 }
 
 let count = 0;
