@@ -48,14 +48,22 @@ const ui = {
     nextSlide: 'Next featured image',
     pause: 'Pause slideshow',
     play: 'Play slideshow',
-    selectedKicker: '01 / Selected work',
+    selectedKicker: '02 / Selected work',
     statement: `<span class="line">Architecture is more</span><span class="line">than what we see.</span><em>It is what we feel.</em>`,
     selectedStudies: 'Selected studies',
     selected: 'Selected work',
     viewAll: 'View all work',
-    studioKicker: '02 / The studio',
+    studioKicker: '03 / The studio',
     considered: 'Considered<br>by design.',
     aboutStudio: 'About the studio',
+    markKicker: '01 / Identity',
+    markTitle: 'From Skanderbeg’s helmet <br>to the mark.',
+    markLead: 'The horns, the central axis and the silhouette of the helmet, reduced to one sign.',
+    markStage1: 'Stage 1: Reference',
+    markStage2: 'Stage 2: Abstraction',
+    markStage3: 'Stage 3: Final mark',
+    markHelmetAlt: 'Skanderbeg’s helmet, front view',
+    markWordSub: 'Architecture Studio',
     illustrativeStudy: 'Illustrative architectural study',
     illustrativeAbout: 'Illustrative architecture study',
     illustrativeComposition: 'Illustrative architectural composition',
@@ -141,14 +149,22 @@ const ui = {
     nextSlide: 'Imazhi tjetër',
     pause: 'Ndalo prezantimin',
     play: 'Nis prezantimin',
-    selectedKicker: '01 / Projekte të zgjedhura',
+    selectedKicker: '02 / Projekte të zgjedhura',
     statement: `<span class="line">Arkitektura është më shumë</span><span class="line">se ajo që shohim.</span><em>Është ajo që ndiejmë.</em>`,
     selectedStudies: 'Studime të zgjedhura',
     selected: 'Projekte të zgjedhura',
     viewAll: 'Të gjitha projektet',
-    studioKicker: '02 / Studioja',
+    studioKicker: '03 / Studioja',
     considered: 'E menduar<br>me kujdes.',
     aboutStudio: 'Rreth studios',
+    markKicker: '01 / Identiteti',
+    markTitle: 'Nga përkrenarja e Skënderbeut <br>te shenja.',
+    markLead: 'Brirët, boshti qendror dhe silueta e përkrenares, të reduktuara në një shenjë.',
+    markStage1: 'Faza 1: Referenca',
+    markStage2: 'Faza 2: Abstraksioni',
+    markStage3: 'Faza 3: Shenja finale',
+    markHelmetAlt: 'Përkrenarja e Skënderbeut, pamje frontale',
+    markWordSub: 'Architecture Studio',
     illustrativeStudy: 'Studim ilustrues arkitektonik',
     illustrativeAbout: 'Studim ilustrues i arkitekturës',
     illustrativeComposition: 'Kompozim ilustrues arkitektonik',
@@ -287,6 +303,17 @@ function card(c, p, i) {
   return `<article class="project-card reveal" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html"><div class="card-image">${img(assetBase, p.cover, alt)}<span class="card-open">↗</span></div><div class="card-meta"><div><h3>${e(p.title)}</h3><p>${e(cat)}</p></div><span>(${num(i)})</span></div></a></article>`;
 }
 
+const helmetPhoto = 'assets/images/skenderbeu-helmet.webp';
+const abstractionSvg = `<svg class="mk-svg" viewBox="0 0 400 400" aria-hidden="true"><g class="mk-guides" fill="none" stroke="#f3f1eb" stroke-width=".6"><path d="M200 8 V392 M8 31 H392 M8 45 H392 M24 199 H376 M24 367 H376 M38 8 V392 M362 8 V392 M14 18 L66 58 M386 18 L334 58 M54 222 L176 292 M346 222 L224 292 M188 347 L212 363 M212 347 L188 363"/><circle cx="200" cy="215" r="67" stroke-opacity=".7"/></g><g class="mk-lines" fill="none" stroke="#f3f1eb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="mk-draw" pathLength="1" d="M200 355 L159 223 C146 143 110 91 57 59 Q47 53 54 45 C118 71 174 119 194 181 Q200 193 206 181 C226 119 282 71 346 45 Q353 53 343 59 C290 91 254 143 241 223 Z"/><path class="mk-draw" pathLength="1" d="M138 240 A67 67 0 0 1 262 240"/><path class="mk-draw" pathLength="1" d="M102 261 L200 199 L298 261 L200 355 Z"/></g></svg>`;
+
+function markStory(c) {
+  const {t, assetBase} = c;
+  const reference = img(assetBase, helmetPhoto, t.markHelmetAlt, 'mk-photo');
+  const stage = (n, art, label) => `<figure class="mk-stage mk-s${n}"><div class="mk-art">${art}</div><figcaption>${e(label)}</figcaption></figure>`;
+  const finalMark = `<div class="mk-final"><div class="mk-tile"><span class="mk-logo" aria-hidden="true"></span></div><p class="mk-word">2801</p><p class="mk-sub">${e(t.markWordSub)}</p></div>`;
+  return `<section class="mark-story" id="identity" aria-labelledby="mark-title"><div class="mark-sticky"><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title">${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}<span class="mk-arrow" aria-hidden="true">→</span>${stage(2, abstractionSvg, t.markStage2)}<span class="mk-arrow mk-arrow2" aria-hidden="true">→</span>${stage(3, finalMark, t.markStage3)}</div></div></section>`;
+}
+
 function homePage(c) {
   const {t, copy, list, pageBase, assetBase} = c;
   const slides = list.filter(p => p.featured);
@@ -294,9 +321,9 @@ function homePage(c) {
   const stripCover = list[1]?.cover || list[0]?.cover || 'assets/favicon.png';
   const stripAlt = studio.demo ? t.illustrativeComposition : t.architectureProject;
   const heroHtml = shown.length
-    ? `<section class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#selected" class="scroll-hint">${e(t.scroll)}</a><div class="slider-controls"><button data-prev aria-label="${e(t.prevSlide)}">←</button><span><b data-count>01</b> / ${String(shown.length).padStart(2, '0')}</span><button data-next aria-label="${e(t.nextSlide)}">→</button><button data-pause data-label-pause="${e(t.pause)}" data-label-play="${e(t.play)}" aria-label="${e(t.pause)}">Ⅱ</button></div></div><div class="hero-progress"><i></i></div></section>`
+    ? `<section class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="hero-progress"><i></i></div></section>`
     : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
-  const body = `${heroHtml}<section class="intro section" id="selected"><p class="eyebrow">${e(t.selectedKicker)}</p><div><h2 class="statement reveal">${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
+  const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><p class="eyebrow">${e(t.selectedKicker)}</p><div><h2 class="statement reveal">${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
   return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body});
 }
 
