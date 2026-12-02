@@ -358,3 +358,8 @@ a:focus-visible>.roll .roll-b,button:focus-visible>.roll .roll-b{transform:none}
 .contact-row .contact-link{margin:6px 0}
 .footer-links a[href^="mailto"],.footer-links a[href^="tel"]{color:var(--muted)}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+
+/* —— No visible scrollbars, no sideways scroll (Lenis keeps scrolling smooth) —— */
+html,body{overflow-x:clip}
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
