@@ -515,3 +515,10 @@ html,html.lenis{scroll-behavior:auto!important}
 .footer{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box}
 .footer-top{flex:1;align-items:center}
 @media(max-width:800px){.footer-top{justify-content:center}}
+
+/* —— Footer credits —— */
+.credits{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 28px;font-size:inherit;color:inherit;text-align:center}
+.credits-by a{font-weight:600;color:inherit;position:relative}
+.credits-by a:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--expo)}
+@media(hover:hover){.credits-by a:hover:after{transform:scaleX(1);transform-origin:left}}
+.credits-by a:focus-visible:after{transform:scaleX(1)}
