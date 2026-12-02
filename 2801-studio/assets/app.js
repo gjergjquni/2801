@@ -408,7 +408,7 @@ if(animate){
 }
 
 // Text links: the label rolls up and an identical copy follows it in.
-qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom a, .view-toggle button').forEach(a=>{
+qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom > a, .view-toggle button').forEach(a=>{
   const text=[...a.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());
   if(!text.length)return;
   const label=text.map(n=>n.textContent).join(' ').trim();
