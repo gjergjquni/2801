@@ -100,6 +100,7 @@ const ui = {
     contactPractice: 'Architecture & design',
     allWork: 'All work',
     category: 'Category',
+    focus: 'Focus',
     location: 'Location',
     year: 'Year',
     area: 'Area',
@@ -204,6 +205,7 @@ const ui = {
     contactPractice: 'Arkitekturë dhe dizajn',
     allWork: 'Të gjitha projektet',
     category: 'Kategoria',
+    focus: 'Fokusi',
     location: 'Vendndodhja',
     year: 'Viti',
     area: 'Sipërfaqja',
@@ -340,9 +342,9 @@ function homePage(c) {
   const stripCover = list[1]?.cover || list[0]?.cover || 'assets/favicon.png';
   const stripAlt = studio.demo ? t.illustrativeComposition : t.architectureProject;
   const heroHtml = shown.length
-    ? `<section class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="hero-progress"><i></i></div></section>`
+    ? `<section class="hero-cine"><div class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div><div class="hero-progress"><i></i></div></div></section>`
     : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
-  const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><p class="eyebrow">${e(t.selectedKicker)}</p><div><h2 class="statement" data-split>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
+  const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><div class="intro-side"><p class="eyebrow">${e(t.selectedKicker)}</p><dl class="intro-meta reveal">${[[t.studio, studio.legalName || studio.name], [t.location, copy.location], [t.focus, `${t.serviceArch} · ${t.serviceInterior}`]].map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div><div><h2 class="statement" data-split>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
   return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body});
 }
 
