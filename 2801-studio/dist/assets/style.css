@@ -171,4 +171,28 @@ html.lenis,html.lenis body{height:auto}
 .page-project .gallery-button{clip-path:none;opacity:1}
 .page-wipe{display:none}
 @view-transition{navigation:none}
+
+/* Editorial motion system */
+:root{--motion-fast:.32s;--motion-reveal:1s;--motion-ease:cubic-bezier(.22,1,.36,1)}
+.hero h1{letter-spacing:-.045em;text-wrap:balance;max-width:15ch;white-space:normal}
+.hero-image{clip-path:inset(0 0 0 0);transition:opacity 1.15s ease,clip-path 1.15s var(--motion-ease)}
+.hero-image:not(.active){clip-path:inset(0 0 0 8%)}
+.hero-image img{transition:transform 8s linear}
+.hero .eyebrow,.section .eyebrow,.page-head .eyebrow{letter-spacing:.22em}
+.section-bar{margin-bottom:clamp(35px,5vw,75px)}
+.work-section{padding-top:clamp(70px,10vw,150px)}
+.project-card .card-image{clip-path:inset(0 0 0 0)}
+.js .project-card.reveal .card-image,.js .studio-image.reveal{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
+.js .project-card.reveal.visible .card-image,.js .studio-image.reveal.visible{clip-path:inset(0 0 0 0)}
+.js .project-card.reveal .card-image img,.js .studio-image.reveal img{transform:scale(1.1);transition:transform 1.4s var(--motion-ease)}
+.js .project-card.reveal.visible .card-image img,.js .studio-image.reveal.visible img{transform:scale(1)}
+.project-card a:hover .card-image img,.project-card a:focus-visible .card-image img{transform:scale(1.06)!important}
+.text-link{transition:gap var(--motion-fast) var(--motion-ease),opacity var(--motion-fast) ease}
+.text-link:hover,.text-link:focus-visible{gap:38px;opacity:.72}
+.project-card .card-meta{transition:transform .5s var(--motion-ease)}
+.project-card a:hover .card-meta,.project-card a:focus-visible .card-meta{transform:translateY(-5px)}
+.footer-cta span{display:inline-block;transition:transform .5s var(--motion-ease)}
+.footer-cta:hover span,.footer-cta:focus-visible span{transform:translate(8px,-8px)}
+@media(max-width:800px){.hero h1{font-size:clamp(34px,10vw,64px);max-width:12ch}.work-section{padding-top:70px}.project-grid:hover .project-card{opacity:1}}
+@media(prefers-reduced-motion:reduce){.js .project-card.reveal .card-image,.js .studio-image.reveal{clip-path:none}.js .project-card.reveal .card-image img,.js .studio-image.reveal img{transform:none}.hero-image:not(.active){clip-path:none}}
 }

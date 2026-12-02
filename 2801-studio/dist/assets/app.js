@@ -48,6 +48,19 @@ if('IntersectionObserver'in window){
   qa('.reveal').forEach(x=>io.observe(x));
 }else qa('.reveal').forEach(x=>x.classList.add('visible'));
 
+// A single entrance sequence gives the homepage a deliberate opening rhythm.
+if(!reduce&&window.gsap&&q('.hero')){
+  const opening=gsap.timeline({defaults:{ease:'power3.out'}});
+  opening.from('.hero-image.active img',{scale:1.13,duration:1.5},0)
+    .from('.hero-shade',{opacity:0,duration:1.1},0)
+    .from('.header.over .brand, .header.over .desktop-nav, .header.over .header-tools',{
+      y:-18,opacity:0,duration:.8,stagger:.08
+    },.15)
+    .from('.hero-center > *, .hero-bottom > *',{
+      y:36,opacity:0,duration:1,stagger:.12
+    },.3);
+}
+
 const hero=q('.hero');
 if(hero){
   const slides=qa('[data-slide]',hero),captions=qa('[data-caption]',hero),progress=q('.hero-progress i');
