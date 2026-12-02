@@ -2,397 +2,545 @@
  "objekt-rezidencial-kline": [
   {
    "src": "objekt-rezidencial-kline/01.webp",
-   "w": 1638,
-   "h": 1639
+   "w": 2400,
+   "h": 2401,
+   "fx": 49,
+   "fy": 51
   },
   {
    "src": "objekt-rezidencial-kline/02.webp",
-   "w": 1638,
-   "h": 1639
+   "w": 2400,
+   "h": 2401,
+   "fx": 50,
+   "fy": 55
   },
   {
    "src": "objekt-rezidencial-kline/03.webp",
-   "w": 1638,
-   "h": 1639
+   "w": 2400,
+   "h": 2401,
+   "fx": 53,
+   "fy": 56
   },
   {
    "src": "objekt-rezidencial-kline/04.webp",
-   "w": 1638,
-   "h": 1639
+   "w": 2400,
+   "h": 2401,
+   "fx": 53,
+   "fy": 50
   },
   {
    "src": "objekt-rezidencial-kline/05.webp",
-   "w": 1579,
-   "h": 1024
+   "w": 2400,
+   "h": 1556,
+   "fx": 47,
+   "fy": 65
   },
   {
    "src": "objekt-rezidencial-kline/06.webp",
-   "w": 1539,
-   "h": 1045
+   "w": 2400,
+   "h": 1630,
+   "fx": 50,
+   "fy": 46
   }
  ],
  "kisha-dugajeve": [
   {
    "src": "kisha-dugajeve/01.webp",
-   "w": 1638,
-   "h": 950
+   "w": 2400,
+   "h": 1392,
+   "fx": 44,
+   "fy": 57
   },
   {
    "src": "kisha-dugajeve/02.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 47,
+   "fy": 57
   },
   {
    "src": "kisha-dugajeve/03.webp",
-   "w": 1638,
-   "h": 1024
+   "w": 2400,
+   "h": 1500,
+   "fx": 49,
+   "fy": 54
   },
   {
    "src": "kisha-dugajeve/04.webp",
-   "w": 1638,
-   "h": 1066
+   "w": 2400,
+   "h": 1562,
+   "fx": 48,
+   "fy": 51
   },
   {
    "src": "kisha-dugajeve/05.webp",
-   "w": 1638,
-   "h": 724
+   "w": 2400,
+   "h": 1061,
+   "fx": 47,
+   "fy": 48
   },
   {
    "src": "kisha-dugajeve/06.webp",
-   "w": 1638,
-   "h": 832
+   "w": 2400,
+   "h": 1219,
+   "fx": 51,
+   "fy": 49
   },
   {
    "src": "kisha-dugajeve/07.webp",
-   "w": 1638,
-   "h": 898
+   "w": 2400,
+   "h": 1316,
+   "fx": 47,
+   "fy": 53
   },
   {
    "src": "kisha-dugajeve/08.webp",
-   "w": 1638,
-   "h": 898
+   "w": 2400,
+   "h": 1316,
+   "fx": 51,
+   "fy": 51
   }
  ],
  "shtepi-banimi-er": [
   {
    "src": "shtepi-banimi-er/01.webp",
-   "w": 1440,
-   "h": 864
+   "w": 2400,
+   "h": 1440,
+   "fx": 44,
+   "fy": 58
   },
   {
    "src": "shtepi-banimi-er/02.webp",
-   "w": 1536,
-   "h": 668
+   "w": 2400,
+   "h": 1044,
+   "fx": 47,
+   "fy": 44
   },
   {
    "src": "shtepi-banimi-er/03.webp",
-   "w": 1536,
-   "h": 922
+   "w": 2400,
+   "h": 1441,
+   "fx": 46,
+   "fy": 47
   },
   {
    "src": "shtepi-banimi-er/04.webp",
-   "w": 1536,
-   "h": 1048
+   "w": 2400,
+   "h": 1638,
+   "fx": 43,
+   "fy": 43
   },
   {
    "src": "shtepi-banimi-er/05.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 44,
+   "fy": 39
   },
   {
    "src": "shtepi-banimi-er/06.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 43,
+   "fy": 41
   }
  ],
  "shtepi-banimi-rr": [
   {
    "src": "shtepi-banimi-rr/01.webp",
-   "w": 1536,
-   "h": 672
+   "w": 2400,
+   "h": 1050,
+   "fx": 51,
+   "fy": 51
   },
   {
    "src": "shtepi-banimi-rr/02.webp",
-   "w": 1536,
-   "h": 844
+   "w": 2400,
+   "h": 1319,
+   "fx": 50,
+   "fy": 51
   },
   {
    "src": "shtepi-banimi-rr/03.webp",
-   "w": 1536,
-   "h": 1000
+   "w": 2400,
+   "h": 1562,
+   "fx": 47,
+   "fy": 53
   },
   {
    "src": "shtepi-banimi-rr/04.webp",
-   "w": 1536,
-   "h": 676
+   "w": 2400,
+   "h": 1056,
+   "fx": 49,
+   "fy": 48
   },
   {
    "src": "shtepi-banimi-rr/05.webp",
-   "w": 1536,
-   "h": 708
+   "w": 2400,
+   "h": 1106,
+   "fx": 45,
+   "fy": 55
   },
   {
    "src": "shtepi-banimi-rr/06.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 50,
+   "fy": 45
   },
   {
    "src": "shtepi-banimi-rr/07.webp",
-   "w": 1536,
-   "h": 458
+   "w": 2400,
+   "h": 716,
+   "fx": 48,
+   "fy": 52
   },
   {
    "src": "shtepi-banimi-rr/08.webp",
-   "w": 1536,
-   "h": 668
+   "w": 2400,
+   "h": 1044,
+   "fx": 46,
+   "fy": 53
   },
   {
    "src": "shtepi-banimi-rr/09.webp",
-   "w": 1536,
-   "h": 716
+   "w": 2400,
+   "h": 1119,
+   "fx": 50,
+   "fy": 53
   },
   {
    "src": "shtepi-banimi-rr/10.webp",
-   "w": 1536,
-   "h": 626
+   "w": 2400,
+   "h": 978,
+   "fx": 48,
+   "fy": 54
   }
  ],
  "shtepi-banimi-lk": [
   {
    "src": "shtepi-banimi-lk/01.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 45,
+   "fy": 40
   },
   {
    "src": "shtepi-banimi-lk/02.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 55,
+   "fy": 43
   },
   {
    "src": "shtepi-banimi-lk/03.webp",
-   "w": 1579,
-   "h": 962
+   "w": 2400,
+   "h": 1462,
+   "fx": 56,
+   "fy": 43
   }
  ],
  "gh-villa": [
   {
    "src": "gh-villa/01.webp",
-   "w": 1920,
-   "h": 1080
+   "w": 2400,
+   "h": 1350,
+   "fx": 54,
+   "fy": 48
   },
   {
    "src": "gh-villa/02.webp",
-   "w": 1920,
-   "h": 1080
+   "w": 2400,
+   "h": 1350,
+   "fx": 50,
+   "fy": 53
   },
   {
    "src": "gh-villa/03.webp",
-   "w": 1920,
-   "h": 1080
+   "w": 2400,
+   "h": 1350,
+   "fx": 52,
+   "fy": 52
   },
   {
    "src": "gh-villa/04.webp",
-   "w": 1920,
-   "h": 1080
+   "w": 2400,
+   "h": 1350,
+   "fx": 41,
+   "fy": 44
   },
   {
    "src": "gh-villa/05.webp",
-   "w": 1920,
-   "h": 1080
+   "w": 2400,
+   "h": 1350,
+   "fx": 61,
+   "fy": 40
   }
  ],
  "vg-house": [
   {
    "src": "vg-house/01.webp",
-   "w": 1440,
-   "h": 729
+   "w": 2400,
+   "h": 1215,
+   "fx": 48,
+   "fy": 54
   },
   {
    "src": "vg-house/02.webp",
-   "w": 1440,
-   "h": 729
+   "w": 2400,
+   "h": 1215,
+   "fx": 48,
+   "fy": 54
   },
   {
    "src": "vg-house/03.webp",
-   "w": 1440,
-   "h": 729
+   "w": 2400,
+   "h": 1215,
+   "fx": 54,
+   "fy": 51
   },
   {
    "src": "vg-house/04.webp",
-   "w": 1440,
-   "h": 729
+   "w": 2400,
+   "h": 1215,
+   "fx": 50,
+   "fy": 51
   }
  ],
  "sgb-house": [
   {
    "src": "sgb-house/01.webp",
-   "w": 2000,
-   "h": 1012
+   "w": 2400,
+   "h": 1214,
+   "fx": 50,
+   "fy": 54
   },
   {
    "src": "sgb-house/02.webp",
-   "w": 2000,
-   "h": 1012
+   "w": 2400,
+   "h": 1214,
+   "fx": 50,
+   "fy": 58
   },
   {
    "src": "sgb-house/03.webp",
-   "w": 2000,
-   "h": 1012
+   "w": 2400,
+   "h": 1214,
+   "fx": 52,
+   "fy": 54
   }
  ],
  "id-penthouse": [
   {
    "src": "id-penthouse/01.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 53,
+   "fy": 55
   },
   {
    "src": "id-penthouse/02.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 40,
+   "fy": 48
   },
   {
    "src": "id-penthouse/03.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 41,
+   "fy": 55
   },
   {
    "src": "id-penthouse/04.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 56,
+   "fy": 56
   },
   {
    "src": "id-penthouse/05.webp",
-   "w": 1500,
-   "h": 951
+   "w": 2400,
+   "h": 1522,
+   "fx": 54,
+   "fy": 47
   },
   {
    "src": "id-penthouse/06.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 54,
+   "fy": 51
   },
   {
    "src": "id-penthouse/07.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 49,
+   "fy": 54
   },
   {
    "src": "id-penthouse/08.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 49,
+   "fy": 49
   }
  ],
  "md-interior": [
   {
    "src": "md-interior/01.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 46,
+   "fy": 59
   },
   {
    "src": "md-interior/02.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 55,
+   "fy": 57
   },
   {
    "src": "md-interior/03.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 49,
+   "fy": 57
   },
   {
    "src": "md-interior/04.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 50,
+   "fy": 53
   },
   {
    "src": "md-interior/05.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 48,
+   "fy": 56
   },
   {
    "src": "md-interior/06.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 54,
+   "fy": 56
   },
   {
    "src": "md-interior/07.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 51,
+   "fy": 43
   }
  ],
  "zyre-shitjeje": [
   {
    "src": "zyre-shitjeje/01.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 54,
+   "fy": 48
   },
   {
    "src": "zyre-shitjeje/02.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 59,
+   "fy": 50
   },
   {
    "src": "zyre-shitjeje/03.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 44,
+   "fy": 48
   },
   {
    "src": "zyre-shitjeje/04.webp",
-   "w": 1500,
-   "h": 1350
+   "w": 2400,
+   "h": 2160,
+   "fx": 38,
+   "fy": 53
   }
  ],
  "vila-druri": [
   {
    "src": "vila-druri/01.webp",
-   "w": 1101,
-   "h": 1085
+   "w": 2202,
+   "h": 2170,
+   "fx": 51,
+   "fy": 52
   },
   {
    "src": "vila-druri/02.webp",
-   "w": 1101,
-   "h": 1085
+   "w": 2202,
+   "h": 2170,
+   "fx": 52,
+   "fy": 51
   },
   {
    "src": "vila-druri/03.webp",
-   "w": 1101,
-   "h": 1085
+   "w": 2202,
+   "h": 2170,
+   "fx": 53,
+   "fy": 48
   },
   {
    "src": "vila-druri/04.webp",
-   "w": 628,
-   "h": 620
+   "w": 1256,
+   "h": 1240,
+   "fx": 54,
+   "fy": 50
   }
  ],
  "parimet": [
   {
    "src": "parimet/01.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 53,
+   "fy": 48
   },
   {
    "src": "parimet/02.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 34,
+   "fy": 42
   },
   {
    "src": "parimet/03.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 27,
+   "fy": 40
   },
   {
    "src": "parimet/04.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 41,
+   "fy": 49
   },
   {
    "src": "parimet/05.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 39,
+   "fy": 54
   },
   {
    "src": "parimet/06.webp",
-   "w": 1593,
-   "h": 922
+   "w": 2400,
+   "h": 1389,
+   "fx": 51,
+   "fy": 41
   }
  ]
 }

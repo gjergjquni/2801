@@ -405,3 +405,21 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .principles:not(.is-native) .pr-card{width:min(36vw,calc((100svh - 400px) * 1.6),640px)}
 .principles:not(.is-native) .pr-copy{margin-top:clamp(10px,1.8svh,20px);padding-top:clamp(10px,1.8svh,20px)}
 .principles:not(.is-native) .pr-copy p{font-size:clamp(17px,min(1.6vw,2.7svh),27px)}
+
+/* —— Hero slides every 3.5s —— */
+.hero-progress i.running{animation-duration:3.5s}
+.hero-image img{transition-duration:4.5s}
+
+/* —— One-line headings (JS scales them to the column; phones wrap) —— */
+[data-fit]{white-space:nowrap}
+[data-fit] br{display:none}
+.statement[data-fit] .line,.statement[data-fit] em{white-space:nowrap}
+.hero-cine .hero h1[data-fit]{grid-column:2;text-wrap:nowrap;font-size:clamp(42px,6.2vw,118px)}
+.project-title[data-fit]{flex-wrap:nowrap}
+.pr-head h2[data-fit],.mark-head h2[data-fit]{min-width:0}
+@media(max-width:699px){[data-fit],.statement[data-fit] .line,.statement[data-fit] em{white-space:normal}.hero-cine .hero h1[data-fit]{text-wrap:balance}.project-title[data-fit]{flex-wrap:wrap}}
+
+/* —— Frames closer to the photos' own proportions, so less is cropped —— */
+.card-image{aspect-ratio:1.5}
+.editorial .project-card:nth-child(even) .card-image{aspect-ratio:1.3}
+.project-title[data-fit] .word{flex:none}

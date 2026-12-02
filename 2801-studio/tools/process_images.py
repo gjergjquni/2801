@@ -3,6 +3,36 @@ from PIL import Image, ImageStat
 SRC = sys.argv[1]; OUT = sys.argv[2]; SHEET = sys.argv[3]
 P = lambda n: next(d for d in os.listdir(SRC) if d.startswith(n + ' '))
 
+
+from PIL import ImageFilter, ImageEnhance
+
+def enhance(im):
+    """Upscale small renders (at most 2x) to 2400px wide, then sharpen and lift micro-contrast."""
+    target = 2400
+    if im.width < target:
+        scale = min(2.0, target / im.width)
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    elif im.width > target:
+        im.thumbnail((target, target), Image.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=60, threshold=2))
+    im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=35, threshold=1))
+    return ImageEnhance.Contrast(im).enhance(1.03)
+
+def focal(im):
+    """Centre of visual detail (edge energy), as percentages for CSS object-position."""
+    g = im.convert('L').resize((160, max(1, round(160 * im.height / im.width))))
+    e = g.filter(ImageFilter.FIND_EDGES)
+    w, h = e.size; px = e.load()
+    tot = sx = sy = 0
+    for y in range(2, h - 2):
+        for x in range(2, w - 2):
+            v = px[x, y] ** 2
+            tot += v; sx += v * x; sy += v * y
+    if not tot: return 50, 50
+    fx, fy = 100 * sx / tot / w, 100 * sy / tot / h
+    # Pull halfway back to the centre: keep the subject in frame without hard off-centre crops.
+    return round(min(80, max(20, 50 + (fx - 50) * .7))), round(min(78, max(22, 50 + (fy - 50) * .7)))
+
 def band(im):
     """Photo band inside dark letterbox frames: longest run of textured rows."""
     g = im.convert('L').resize((200, im.height // 4))
@@ -53,10 +83,13 @@ for slug, items in projects.items():
     for i, (post, img, crop) in enumerate(items, 1):
         im = Image.open(os.path.join(SRC, P(post), img + '.jpg')).convert('RGB')
         im = im.crop(crop(im))
-        im.thumbnail((2000, 2000), Image.LANCZOS)
+        im = enhance(im)
+        fx, fy = focal(im)
         rel = f'{slug}/{i:02d}.webp'
-        im.save(os.path.join(OUT, rel), 'WEBP', quality=80, method=6)
-        manifest[slug].append({'src': rel, 'w': im.width, 'h': im.height})
+        im.save(os.path.join(OUT, rel), 'WEBP', quality=88, method=6)
+        sm = im.copy(); sm.thumbnail((1200, 1200), Image.LANCZOS)
+        sm.save(os.path.join(OUT, rel.replace('.webp', '-m.webp')), 'WEBP', quality=84, method=6)
+        manifest[slug].append({'src': rel, 'w': im.width, 'h': im.height, 'fx': fx, 'fy': fy})
         t = im.copy(); t.thumbnail((240, 180)); thumbs.append((slug, i, t))
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
 cols = 10; cw, ch = 244, 200
