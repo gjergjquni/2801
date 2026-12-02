@@ -94,7 +94,7 @@ if(hero){
       start=undefined;
     }
   },{passive:true});
-  if(!reduce){
+  if(!reduce&&!(window.gsap&&window.ScrollTrigger&&q('.hero-cine'))){
     let ticking=false;
     const fade=()=>{
       const p=Math.max(0,Math.min(1,scrollY/(hero.offsetHeight*.7)));
@@ -296,6 +296,17 @@ qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom a, .view-toggle 
   text.slice(1).forEach(n=>n.remove());
   if(a.lastChild&&a.lastChild.nodeType===1&&a.lastChild.matches('svg'))roll.after(' ');
 });
+
+/* —— Home hero: pinned cinematic beat borrowed from the project pages —— */
+const cine=q('.hero-cine');
+if(cine&&animate){
+  const imgs=q('.hero-images',cine);
+  G.timeline({scrollTrigger:{trigger:cine,start:'top top',end:'bottom bottom',scrub:true}})
+    .fromTo(imgs,{scale:1.14,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
+    .to(q('.project-scroll-cue',cine),{opacity:0,ease:'none',duration:.2},.1)
+    .to(q('.hero-bottom',cine),{opacity:0,y:-30,ease:'none',duration:.35},.3)
+    .to(q('.hero-center',cine),{opacity:0,y:-80,ease:'none',duration:.4},.6);
+}
 
 /* —— Project index: grid / list toggle with a cursor-following preview —— */
 const archive=q('.archive'),index=q('.project-index'),grid=q('.archive .project-grid');
