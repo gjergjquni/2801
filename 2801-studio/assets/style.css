@@ -208,3 +208,80 @@ html.lenis,html.lenis body{height:auto}
 .footer-cta:hover span,.footer-cta:focus-visible span{transform:translate(8px,-8px)}
 @media(max-width:800px){.hero h1{font-size:clamp(34px,10vw,64px);max-width:12ch}.work-section{padding-top:70px}.project-grid:hover .project-card{opacity:1}}
 @media(prefers-reduced-motion:reduce){.js .project-card.reveal .card-image,.js .studio-image.reveal{clip-path:none}.js .project-card.reveal .card-image img,.js .studio-image.reveal img{transform:none}.hero-image:not(.active){clip-path:none}}
+
+/* —— Editorial motion system (word reveals, side image reveals, parallax, link roll) —— */
+:root{--expo:cubic-bezier(.16,1,.3,1);--curtain:cubic-bezier(.77,0,.18,1)}
+.js [data-split]:not(.split-on){visibility:hidden;animation:split-fallback 0s 2.5s forwards}
+@keyframes split-fallback{to{visibility:visible}}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .1em;margin:-.14em -.04em -.1em}
+.sw-i{display:inline-block}
+.statement .sw{white-space:nowrap}
+
+.js .reveal{transform:translateY(70px);transition:opacity 1s ease,transform 1.8s var(--expo)}
+.js .reveal.visible{transform:none}
+.js .project-card.reveal .card-image{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--curtain)}
+.js .project-card.reveal:nth-child(even) .card-image{clip-path:inset(0 0 0 100%)}
+.js .project-card.reveal.visible .card-image{clip-path:inset(0 0 0 0)}
+.js .studio-image.reveal,.js .about-image.reveal{clip-path:none;opacity:1;transform:none}
+.js .studio-image.reveal img,.js .about-image.reveal img{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--curtain),transform 2.2s var(--expo)}
+.js .studio-image.reveal.visible img,.js .about-image.reveal.visible img{clip-path:inset(0 0 0 0)}
+.js .project-card.reveal .card-image img,.js .studio-image.reveal img,.js .about-image.reveal img{transform:scale(1.25)}
+.js .project-card.reveal .card-image img{transition:transform 2.2s var(--expo)}
+.js .project-card.reveal.visible .card-image img,.js .studio-image.reveal.visible img,.js .about-image.reveal.visible img{transform:scale(1)}
+.js .project-card.reveal.visible a:hover .card-image img{transform:scale(1.06);transition-duration:1.2s}
+.about-image{overflow:hidden}
+.px-on img{scale:1.16;translate:0 var(--py,0)}
+
+.roll{display:inline-grid;overflow:hidden;vertical-align:top;line-height:1.3}
+.roll>span{grid-area:1/1;transition:transform .9s var(--expo)}
+.roll-b{transform:translateY(105%)}
+@media(hover:hover){a:hover>.roll .roll-a,button:hover>.roll .roll-a{transform:translateY(-105%)}a:hover>.roll .roll-b,button:hover>.roll .roll-b{transform:none}}
+a:focus-visible>.roll .roll-a,button:focus-visible>.roll .roll-a{transform:translateY(-105%)}
+a:focus-visible>.roll .roll-b,button:focus-visible>.roll .roll-b{transform:none}
+
+.text-link{position:relative;border-bottom-color:transparent}
+.text-link:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform-origin:right center}
+.text-link:hover:after{animation:line-sweep 1s var(--expo)}
+@keyframes line-sweep{0%{transform:scaleX(1);transform-origin:right center}45%{transform:scaleX(0);transform-origin:right center}46%{transform:scaleX(0);transform-origin:left center}100%{transform:scaleX(1);transform-origin:left center}}
+.text-link .ico{transition:transform .7s var(--expo)}
+.text-link:hover .ico:last-child{transform:translate(3px,-3px)}
+.text-link:hover .ico:first-child:not(:last-child){transform:translateX(-4px)}
+.footer-cta .ico{transition:transform .9s var(--expo)}
+.footer-cta:hover .ico{transform:translate(6px,-6px)}
+
+/* —— Project index (list view) —— */
+.filters .view-toggle{display:flex;gap:18px;margin-left:auto}
+.project-index{list-style:none;margin:0;padding:0 0 clamp(80px,10vw,160px)}
+.pi-row a{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(120px,180px) minmax(100px,170px) 32px;align-items:center;gap:20px;padding:clamp(18px,2.3vw,36px) 0;border-top:1px solid var(--line);transition:opacity .5s var(--expo)}
+.pi-row:last-child a{border-bottom:1px solid var(--line)}
+.pi-row a:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform 1.1s var(--expo);z-index:1}
+.pi-row a:hover:after,.pi-row a:focus-visible:after{transform:scaleX(1)}
+.pi-num,.pi-cat,.pi-meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.pi-title{font-family:Outfit,Arial,Helvetica,sans-serif;font-size:clamp(30px,4.6vw,76px);line-height:1.02;overflow:hidden}
+.pi-title span{display:inline-block;transition:transform .9s var(--expo)}
+.pi-row a:hover .pi-title span,.pi-row a:focus-visible .pi-title span{transform:translateX(clamp(12px,1.8vw,30px))}
+.pi-arrow{justify-self:end;opacity:.35;transition:opacity .5s,transform .9s var(--expo)}
+.pi-row a:hover .pi-arrow{opacity:1;transform:translate(3px,-3px)}
+.project-index.is-hovering .pi-row a{opacity:.28}
+.project-index.is-hovering .pi-row a:hover{opacity:1}
+.pi-thumb{display:none}
+.pi-preview{display:none;position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}
+.pi-preview-in{position:absolute;left:0;top:0;width:clamp(240px,24vw,400px);aspect-ratio:1.3;overflow:hidden;transform:translate(-50%,-50%);clip-path:inset(50% 0 50% 0);transition:clip-path .7s var(--curtain);background:#1a1b17}
+.pi-preview-in img{transform:scale(1.25);transition:transform 1.2s var(--expo)}
+.pi-preview.on .pi-preview-in{clip-path:inset(0 0 0 0)}
+.pi-preview.on .pi-preview-in img{transform:scale(1)}
+@media(hover:hover) and (pointer:fine){.pi-preview{display:block}}
+@media(max-width:800px){
+  .filters .view-toggle{margin-left:0;width:100%}
+  .pi-row a{grid-template-columns:72px minmax(0,1fr) 24px;grid-template-rows:auto auto;column-gap:16px;row-gap:4px;padding:16px 0}
+  .pi-thumb{display:block;grid-row:1/3;aspect-ratio:1;overflow:hidden}
+  .pi-num,.pi-meta{display:none}
+  .pi-title{grid-column:2;font-size:clamp(22px,6.4vw,32px)}
+  .pi-cat{grid-column:2;grid-row:2}
+  .pi-arrow{grid-column:3;grid-row:1/3;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .reveal,.js .project-card.reveal .card-image,.js .studio-image.reveal,.js .about-image.reveal,.js .reveal img{transform:none!important;clip-path:none!important;transition:none!important}
+  .roll>span,.pi-title span,.pi-preview-in,.pi-preview-in img{transition:none}
+  .text-link:hover:after{animation:none}
+}
