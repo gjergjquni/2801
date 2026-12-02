@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from './vendor/three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from './vendor/three/addons/environments/RoomEnvironment.js';
+import {MeshoptDecoder} from './vendor/three/addons/libs/meshopt_decoder.module.js';
 
 const story = document.querySelector('.mark-story');
 const canvas = story && story.querySelector('.mk-canvas');
@@ -22,7 +23,7 @@ if (story && canvas && !reduce) {
 function init() {
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
   const mobile = matchMedia('(max-width: 800px)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -77,7 +78,9 @@ function init() {
 
   let size = new THREE.Vector3(1, 1, 1), solidMats = [], wire = null, ready = false;
 
-  new GLTFLoader().load(new URL('./models/helmet.glb', import.meta.url).href, gltf => {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.load(new URL('./models/helmet.glb', import.meta.url).href, gltf => {
     const model = gltf.scene;
     const box = new THREE.Box3().setFromObject(model);
     size = box.getSize(new THREE.Vector3());
