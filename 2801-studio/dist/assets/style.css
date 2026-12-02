@@ -481,3 +481,17 @@ html.pl-active,html.pl-active body{overflow:hidden}
 .preloader.pl-leave .pl-stage{transform:scale(1.06);opacity:0;filter:blur(6px)}
 .preloader.pl-leave .pl-foot{opacity:0;transition:opacity .45s ease}
 .preloader.pl-out .pl-stage{transform:scale(1.06)}
+
+/* —— Helmet stills: same render as the 3D, never the old photo ——
+   Visible while the 3D loads (cross-fades into the canvas) and as the full
+   phase-1 animation when WebGL is unavailable. */
+.mark-story{--w:clamp(0,calc((var(--p) - .19) * 5.9),1);--o1:clamp(0,calc((var(--p) - .36) * 12.5),1)}
+.js .mark-story .mk-s1 .mk-photo{visibility:hidden}
+.mk-poster{position:absolute;inset:0;z-index:2;pointer-events:none;display:grid;place-items:center;overflow:hidden;opacity:calc(1 - var(--o1));transition:opacity .9s ease}
+.mk-poster picture{display:contents}
+.mk-still{grid-area:1/1;height:min(94svh,118vw);width:auto;max-width:none;object-fit:contain;transform:translateY(3svh) scale(calc(1.75 - var(--a) * .75));transform-origin:50% 34%;will-change:transform,opacity}
+.mk-still-solid{opacity:calc(1 - var(--w))}
+.mk-still-wire{opacity:calc(var(--w) * .9)}
+.mark-story.has-3d .mk-poster{opacity:0}
+@media(max-width:800px){.mk-still{height:min(80svh,150vw);transform:translateY(6svh) scale(calc(1.6 - var(--a) * .6))}}
+@media(prefers-reduced-motion:reduce){.mk-poster{display:none}.js .mark-story .mk-s1 .mk-photo{visibility:visible}}
