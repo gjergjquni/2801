@@ -510,3 +510,8 @@ html,html.lenis{scroll-behavior:auto!important}
 /* Cross-document view transitions are off: Chrome aborts them with an
    uncatchable error when restoring pages from the back/forward cache. */
 @view-transition{navigation:none}
+
+/* —— Footer fills one full screen —— */
+.footer{min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box}
+.footer-top{flex:1;align-items:center}
+@media(max-width:800px){.footer-top{justify-content:center}}

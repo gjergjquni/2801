@@ -105,7 +105,7 @@ if('IntersectionObserver'in window){
 // A single entrance sequence gives the homepage a deliberate opening rhythm.
 if(!reduce&&window.gsap&&q('.hero')){
   const opening=gsap.timeline({defaults:{ease:'power3.out'}});
-  opening.from('.hero-image.active img',{scale:1.13,duration:1.5},0)
+  opening.from('.hero-image.active img',{scale:1.08,duration:1.5},0)
     .from('.hero-shade',{opacity:0,duration:1.1},0)
     .from('.header.over .brand, .header.over .desktop-nav, .header.over .header-tools',{
       y:-18,opacity:0,duration:.8,stagger:.08
@@ -426,7 +426,7 @@ const cine=q('.hero-cine');
 if(cine&&animate){
   const imgs=q('.hero-images',cine);
   G.timeline({scrollTrigger:{trigger:cine,start:'top top',end:'bottom bottom',scrub:true}})
-    .fromTo(imgs,{scale:1.14,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
+    .fromTo(imgs,{scale:1.06,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
     .to(q('.project-scroll-cue',cine),{opacity:0,ease:'none',duration:.2},.1)
     .to(q('.hero-bottom',cine),{opacity:0,y:-30,ease:'none',duration:.35},.3)
     .to(q('.hero-center',cine),{opacity:0,y:-80,ease:'none',duration:.4},.6);
