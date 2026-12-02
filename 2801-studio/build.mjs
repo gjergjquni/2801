@@ -100,6 +100,19 @@ const ui = {
     contactPractice: 'Architecture & design',
     allWork: 'All work',
     category: 'Category',
+    program: 'Program',
+    principlesKicker: '/ How we think',
+    principlesTitle: 'Six principles<br>we build by.',
+    servicesKicker: '/ Services',
+    servicesLead: 'Complete solutions for every stage of a project. A clear approach, a structured process, a professional result.',
+    statProjects: 'Projects',
+    statServices: 'Services',
+    statPlaces: 'Places',
+    emailLabel: 'Email',
+    phoneLabel: 'Phone',
+    addressLabel: 'Studio',
+    founderLabel: 'Founder',
+    dragHint: 'Scroll',
     focus: 'Focus',
     location: 'Location',
     year: 'Year',
@@ -205,6 +218,19 @@ const ui = {
     contactPractice: 'Arkitekturë dhe dizajn',
     allWork: 'Të gjitha projektet',
     category: 'Kategoria',
+    program: 'Programi',
+    principlesKicker: '/ Si mendojmë',
+    principlesTitle: 'Gjashtë parime<br>me të cilat ndërtojmë.',
+    servicesKicker: '/ Shërbimet',
+    servicesLead: 'Zgjidhje të plota për çdo fazë të projektit. Qasje e qartë, proces i strukturuar, rezultat profesional.',
+    statProjects: 'Projekte',
+    statServices: 'Shërbime',
+    statPlaces: 'Vende',
+    emailLabel: 'Email',
+    phoneLabel: 'Telefon',
+    addressLabel: 'Studio',
+    founderLabel: 'Themelues',
+    dragHint: 'Shfleto',
     focus: 'Fokusi',
     location: 'Vendndodhja',
     year: 'Viti',
@@ -237,6 +263,7 @@ const ui = {
 };
 
 const logo = `<span class="logo-mark" aria-hidden="true"></span>`;
+const lockup = `<span class="logo-lockup" aria-hidden="true"></span><span class="logo-mark logo-mark-sm" aria-hidden="true"></span>`;
 const ico = (body) => `<svg class="ico" viewBox="0 0 16 16" aria-hidden="true">${body}</svg>`;
 const arrow = ico('<path d="M4 12 L12 4 M6.2 4 H12 V9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
 const arrowLeft = ico('<path d="M10 3.2 L4.5 8 L10 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>');
@@ -266,7 +293,8 @@ function context(lang, depth, pagePath) {
       headline: tx(studio.headline, lang),
       intro: tx(studio.intro, lang),
       about: tx(studio.about, lang),
-      location: tx(studio.location, lang)
+      location: tx(studio.location, lang),
+      address: tx(studio.address, lang)
     },
     list: projects.map(p => ({
       ...p,
@@ -275,7 +303,8 @@ function context(lang, depth, pagePath) {
       description: tx(p.description, lang),
       location: tx(p.location, lang),
       status: tx(p.status, lang),
-      area: tx(p.area, lang)
+      area: tx(p.area, lang),
+      program: tx(p.program, lang)
     }))
   };
 }
@@ -292,12 +321,12 @@ function themeButton(t) {
 function header(c, active, hero = false) {
   const {t, pageBase} = c;
   const items = [['work', t.work, 'projects/index.html'], ['studio', t.studio, 'studio/index.html'], ['contact', t.contact, 'contact/index.html']];
-  return `<header class="header ${hero ? 'over' : ''}" id="header"><a class="brand" href="${pageBase}index.html" aria-label="${e(t.homeLabel)}">${logo}</a><p class="architect">Margon Matiqi</p><nav aria-label="${e(t.navLabel)}" class="desktop-nav">${items.map(([k, n, u]) => `<a ${active === k ? 'aria-current="page"' : ''} href="${pageBase + u}">${e(n)}</a>`).join('')}</nav><div class="header-tools">${themeButton(t)}${langSwitch(c)}<a class="nav-social" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagramIcon}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"><span>${e(t.menu)}</span><i></i><i></i></button></div></header><nav id="mobile-menu" class="mobile-menu" hidden aria-label="${e(t.mobileNav)}"><p class="menu-name">Margon Matiqi</p><a href="${pageBase}index.html">${e(t.home)} <small>01</small></a><a href="${pageBase}projects/index.html">${e(t.work)} <small>02</small></a><a href="${pageBase}studio/index.html">${e(t.studio)} <small>03</small></a><a href="${pageBase}contact/index.html">${e(t.contact)} <small>04</small></a><a class="small" href="${e(studio.instagram)}">Instagram ↗</a></nav>`;
+  return `<header class="header ${hero ? 'over' : ''}" id="header"><a class="brand" href="${pageBase}index.html" aria-label="${e(t.homeLabel)}">${lockup}</a><p class="architect">Margon Matiqi</p><nav aria-label="${e(t.navLabel)}" class="desktop-nav">${items.map(([k, n, u]) => `<a ${active === k ? 'aria-current="page"' : ''} href="${pageBase + u}">${e(n)}</a>`).join('')}</nav><div class="header-tools">${themeButton(t)}${langSwitch(c)}<a class="nav-social" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${instagramIcon}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"><span>${e(t.menu)}</span><i></i><i></i></button></div></header><nav id="mobile-menu" class="mobile-menu" hidden aria-label="${e(t.mobileNav)}"><p class="menu-name">Margon Matiqi</p><a href="${pageBase}index.html">${e(t.home)} <small>01</small></a><a href="${pageBase}projects/index.html">${e(t.work)} <small>02</small></a><a href="${pageBase}studio/index.html">${e(t.studio)} <small>03</small></a><a href="${pageBase}contact/index.html">${e(t.contact)} <small>04</small></a><a class="small" href="${e(studio.instagram)}">Instagram ↗</a></nav>`;
 }
 
 function footer(c) {
   const {t, pageBase, copy} = c;
-  return `<footer class="footer"><div class="footer-top"><div><p class="eyebrow">${e(t.getInTouch)}</p><a class="footer-cta" data-split href="${pageBase}contact/index.html">${t.footerCta} <span>↗</span></a></div><div class="footer-links"><a href="${pageBase}projects/index.html">${e(t.work)}</a><a href="${pageBase}studio/index.html">${e(t.studio)}</a><a href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a><p>${e(copy.location)}</p></div></div><div class="footer-bottom"><a href="${pageBase}index.html" class="brand" aria-label="${e(t.homeLabel)}">${logo}</a><span>© ${new Date().getFullYear()} 2801 Studio</span><a href="#top">${e(t.backToTop)}</a></div></footer>`;
+  return `<footer class="footer"><div class="footer-top"><div><p class="eyebrow">${e(t.getInTouch)}</p><a class="footer-cta" data-split href="${pageBase}contact/index.html">${t.footerCta} <span>↗</span></a></div><div class="footer-links"><a href="${pageBase}projects/index.html">${e(t.work)}</a><a href="${pageBase}studio/index.html">${e(t.studio)}</a><a href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>${studio.email ? `<a href="mailto:${e(studio.email)}">${e(studio.email)}</a>` : ''}${studio.phone ? `<a href="tel:${e(studio.phone.replace(/\s/g, ''))}">${e(studio.phone)}</a>` : ''}<p>${e(copy.address || copy.location)}</p></div></div><div class="footer-bottom"><a href="${pageBase}index.html" class="brand" aria-label="${e(t.homeLabel)}">${logo}</a><span>© ${new Date().getFullYear()} 2801 Studio</span><a href="#top">${e(t.backToTop)}</a></div></footer>`;
 }
 
 function shell(c, {title, desc, active, hero = false, body, page = ''}) {
@@ -305,7 +334,7 @@ function shell(c, {title, desc, active, hero = false, body, page = ''}) {
   const pageAttr = page ? ` class="page-${e(page)}" data-page="${e(page)}"` : '';
   const v = '20261202a';
   const motion = `<script defer src="${assetBase}assets/vendor/lenis.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/gsap.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/ScrollTrigger.min.js?v=${v}"></script>`;
-  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
 }
 
 function card(c, p, i) {
@@ -335,16 +364,24 @@ function markStory(c) {
   return `<section class="mark-story" id="identity" aria-labelledby="mark-title"><div class="mark-sticky"><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title">${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
 }
 
+function principles(c) {
+  const {t, lang, assetBase} = c;
+  const items = studio.principles || [];
+  if (!items.length) return '';
+  const cards = items.map((p, i) => `<li class="pr-card"><div class="pr-img">${img(assetBase, p.image, '')}</div><div class="pr-copy"><span class="pr-num">${num(i)}</span><p>${e(p[lang] || p.sq)}</p></div></li>`).join('');
+  return `<section class="principles" aria-labelledby="pr-title"><div class="pr-pin"><div class="pr-head section"><p class="eyebrow">${e(t.principlesKicker)}</p><h2 id="pr-title" data-split>${t.principlesTitle}</h2><div class="pr-progress" aria-hidden="true"><i></i></div></div><ol class="pr-track">${cards}</ol></div></section>`;
+}
+
 function homePage(c) {
   const {t, copy, list, pageBase, assetBase} = c;
   const slides = list.filter(p => p.featured);
   const shown = slides.length ? slides : list;
-  const stripCover = list[1]?.cover || list[0]?.cover || 'assets/favicon.png';
+  const stripCover = studio.stripImage || list[1]?.cover || list[0]?.cover;
   const stripAlt = studio.demo ? t.illustrativeComposition : t.architectureProject;
   const heroHtml = shown.length
     ? `<section class="hero-cine"><div class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div><div class="hero-progress"><i></i></div></div></section>`
     : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
-  const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><div class="intro-side"><p class="eyebrow">${e(t.selectedKicker)}</p><dl class="intro-meta reveal">${[[t.studio, studio.legalName || studio.name], [t.location, copy.location], [t.focus, `${t.serviceArch} · ${t.serviceInterior}`]].map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div><div><h2 class="statement" data-split>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section><section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
+  const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><div class="intro-side"><p class="eyebrow">${e(t.selectedKicker)}</p><dl class="intro-meta reveal">${[[t.studio, studio.legalName || studio.name], [t.location, copy.location], [t.focus, `${t.serviceArch} · ${t.serviceInterior}`]].map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div><div><h2 class="statement" data-split>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section>${principles(c)}<section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
   return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body});
 }
 
@@ -356,18 +393,24 @@ function workPage(c) {
 }
 
 function aboutPage(c) {
-  const {t, copy, list, pageBase, assetBase} = c;
-  const cover = list[0]?.cover || 'assets/favicon.png';
-  const alt = studio.demo ? t.illustrativeAbout : t.architectureProject;
-  const body = `<section class="page-head section"><p class="eyebrow">${e(t.aboutKicker)}</p><h1 data-split>${t.designIntention}<span class="period">.</span></h1><div class="head-foot"><p>${e(studio.legalName || studio.name)}</p><span>${e(copy.location)}</span></div></section><section class="section about-layout"><div class="about-image reveal px">${img(assetBase, cover, alt)}</div><div><p class="eyebrow">${e(t.aboutSlash)}</p><h2 data-split>${e(t.archDesign)}</h2><p>${e(copy.about)}</p><p>${e(copy.intro)}</p><a class="text-link" href="${pageBase}contact/index.html">${e(t.getInTouchLink)} ${arrow}</a></div></section><section class="section services"><p class="eyebrow">${e(t.areas)}</p><div><h2>${e(t.serviceArch)}<span>01</span></h2><h2>${e(t.serviceInterior)}<span>02</span></h2><h2>${e(t.serviceConcepts)}<span>03</span></h2>${studio.demo ? `<p class="small-muted">${e(t.serviceNote)}</p>` : ''}</div></section>`;
+  const {t, lang, copy, list, pageBase, assetBase} = c;
+  const cover = studio.aboutImage || list[0]?.cover;
+  const services = (studio.services || []).map(x => tx(x, lang));
+  const places = new Set(list.map(p => (p.location || '').split(',')[0].trim()).filter(Boolean)).size;
+  const stats = [[list.length, t.statProjects], [services.length, t.statServices], [places, t.statPlaces]];
+  const body = `<section class="page-head section"><p class="eyebrow">${e(t.aboutKicker)}</p><h1 data-split>${t.designIntention}<span class="period">.</span></h1><div class="head-foot"><p>${e(studio.legalName || studio.name)}</p><span>${e(copy.location)}</span></div></section><section class="section about-layout"><div class="about-image reveal px">${img(assetBase, cover, t.architectureProject)}</div><div><p class="eyebrow">${e(t.aboutSlash)}</p><h2 data-split>${e(t.archDesign)}</h2><p>${e(copy.about)}</p><p>${e(copy.intro)}</p>${studio.founder ? `<p class="founder"><span>${e(t.founderLabel)}</span> ${e(studio.founder)}</p>` : ''}<a class="text-link" href="${pageBase}contact/index.html">${e(t.getInTouchLink)} ${arrow}</a></div></section><section class="section stats">${stats.map(([n, l]) => `<div class="stat reveal"><strong data-count="${n}">${n}</strong><span>${e(l)}</span></div>`).join('')}</section><section class="section services"><div><p class="eyebrow">${e(t.servicesKicker)}</p><p class="services-lead">${e(t.servicesLead)}</p></div><div>${services.map((x, i) => `<h2 class="reveal">${e(x)}<span>${num(i)}</span></h2>`).join('')}</div></section>`;
   return shell(c, {active: 'studio', title: t.studioTitle, desc: copy.about, body});
 }
 
 function contactPage(c) {
   const {t, copy} = c;
-  const mail = studio.email ? `<a class="contact-link" href="mailto:${e(studio.email)}">${e(studio.email)} ↗</a>` : '';
-  const phone = studio.phone ? `<a class="contact-link" href="tel:${e(studio.phone)}">${e(studio.phone)} ↗</a>` : '';
-  const body = `<section class="page-head section contact-head"><p class="eyebrow">${e(t.contactKicker)}</p><h1 data-split>${t.letsMake}<span class="period">.</span></h1><div class="head-foot"><p>${e(t.contactLead)}</p></div></section><section class="section contact-layout"><div><p class="eyebrow">${e(t.enquiries)}</p>${mail}${phone}<a class="contact-link" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">@2801.studio ↗</a><p>${e(t.instagramNote)}</p></div><div><p class="eyebrow">${e(t.basedIn)}</p><h2 data-split>${e(copy.location)}</h2><p>${e(t.contactPractice)}</p></div></section>`;
+  const tel = n => n.replace(/\s/g, '');
+  const rows = [
+    studio.email && [t.emailLabel, `<a class="contact-link" href="mailto:${e(studio.email)}">${e(studio.email)} ↗</a>`],
+    studio.phone && [t.phoneLabel, `<a class="contact-link" href="tel:${e(tel(studio.phone))}">${e(studio.phone)}</a>${studio.phone2 ? `<a class="contact-link" href="tel:${e(tel(studio.phone2))}">${e(studio.phone2)}</a>` : ''}`],
+    ['Instagram', `<a class="contact-link" href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">@2801.studio ↗</a>`]
+  ].filter(Boolean);
+  const body = `<section class="page-head section contact-head"><p class="eyebrow">${e(t.contactKicker)}</p><h1 data-split>${t.letsMake}<span class="period">.</span></h1><div class="head-foot"><p>${e(t.contactLead)}</p></div></section><section class="section contact-layout"><div class="contact-rows">${rows.map(([k, v]) => `<div class="contact-row reveal"><p class="eyebrow">${e(k)}</p><div>${v}</div></div>`).join('')}</div><div><p class="eyebrow">${e(t.basedIn)}</p><h2 data-split>${e(copy.location)}</h2><p>${e(copy.address)}</p><p>${e(t.contactPractice)}</p></div></section>`;
   return shell(c, {active: 'contact', title: t.contactTitle, desc: t.contactDesc, body});
 }
 
@@ -375,9 +418,9 @@ function detailPage(c, p, i) {
   const {t, list, pageBase, assetBase} = c;
   const gallery = p.gallery?.length ? p.gallery : [p.cover];
   const next = list[(i + 1) % list.length];
-  const fields = [[t.category, p.category], [t.location, p.location], [t.year, p.year], [t.area, p.area], [t.status, p.status]].filter(([, v]) => v);
+  const fields = [[t.category, p.category], [t.location, p.location], [t.program, p.program], [t.year, p.year], [t.area, p.area], [t.status, p.status]].filter(([, v]) => v);
   const titleParts = e(p.title).split(/\s+/);
-  const titleWords = titleParts.map((w, i) => `<span class="word"><span>${w}${i === titleParts.length - 1 ? '.' : ''}</span></span>`).join(' ');
+  const titleWords = titleParts.map((w, i) => `<span class="word"><span>${w}${i === titleParts.length - 1 && !w.endsWith('.') ? '.' : ''}</span></span>`).join(' ');
   const body = `<article class="project-cinematic" data-project="${e(p.slug)}"><section class="project-hero"><div class="project-hero-pin"><div class="project-cover">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, 'project-cover-img', true, `style="view-transition-name:${vtName(p.slug)}"`)}</div><div class="project-hero-shade"></div><div class="project-hero-copy"><a class="text-link" href="${pageBase}projects/index.html">← ${e(t.allWork)}</a><p class="eyebrow">${num(i)} / ${e(p.category)}${p.demo ? ' / ' + e(t.sampleStudy) : ''}</p><h1 class="project-title">${titleWords}</h1></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div></div></section><section class="section detail-info"><dl>${fields.map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}${p.demo ? `<div class="meta-row"><dt>${e(t.content)}</dt><dd>${e(t.sampleNote)}</dd></div>` : ''}</dl><div class="detail-copy"><p class="eyebrow">${e(t.concept)}</p><p class="detail-description">${e(p.description)}</p></div></section><section class="section detail-gallery" aria-label="${e(t.galleryLabel)}">${gallery.map((src, j) => `<button class="gallery-button" data-gallery="${j}" aria-label="${e(t.openImage)} ${j + 1}">${img(assetBase, src, `${p.title}, ${t.view} ${j + 1}`)}<span>↗</span></button>`).join('')}</section><section class="section next-project"><p class="eyebrow">${e(t.nextWorkKicker)}</p><a class="next-link" href="${pageBase}projects/${e(next.slug)}/index.html" data-wipe data-project-link="${e(next.slug)}"><div class="next-copy"><h2>${e(next.title)} <span>↗</span></h2></div><div class="next-thumb">${img(assetBase, next.cover, next.title, '', false, `style="view-transition-name:${vtName(next.slug)}"`)}</div></a></section></article><dialog class="lightbox" aria-label="${e(t.viewerLabel)}"><button data-close aria-label="${e(t.closeGallery)}">×</button><button data-light-prev aria-label="${e(t.prevImage)}">←</button><img alt="${e(t.expanded)}"><button data-light-next aria-label="${e(t.nextImage)}">→</button><span data-light-count></span></dialog>`;
   return shell(c, {active: 'work', title: p.title, desc: p.description, body, page: 'project', hero: true});
 }

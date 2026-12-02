@@ -308,6 +308,25 @@ if(cine&&animate){
     .to(q('.hero-center',cine),{opacity:0,y:-80,ease:'none',duration:.4},.6);
 }
 
+/* —— Principles: vertical scroll drives a horizontal track —— */
+const pr=q('.principles');
+if(pr){
+  const track=q('.pr-track',pr),bar=q('.pr-progress i',pr);
+  const wide=matchMedia('(min-width:801px)').matches;
+  if(animate&&wide&&track){
+    const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+    G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),pin:q('.pr-pin',pr),scrub:1,invalidateOnRefresh:true,onUpdate:st=>{if(bar)bar.style.transform=`scaleX(${st.progress})`}}});
+    qa('.pr-img img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));
+  }else pr.classList.add('is-native');
+}
+
+/* —— Counters —— */
+qa('[data-count]').forEach(el=>{
+  const n=+el.dataset.count;if(!animate||!n)return;
+  const o={v:0};el.textContent='0';
+  G.to(o,{v:n,duration:1.6,ease:n<10?'power2.inOut':'expo.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+});
+
 /* —— Project index: grid / list toggle with a cursor-following preview —— */
 const archive=q('.archive'),index=q('.project-index'),grid=q('.archive .project-grid');
 if(archive&&index&&grid){

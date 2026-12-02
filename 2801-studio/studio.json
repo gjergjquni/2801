@@ -6,21 +6,98 @@
     "sq": "Klinë, Kosovë"
   },
   "instagram": "https://www.instagram.com/2801.studio/",
-  "email": "",
-  "phone": "",
-  "demo": true,
+  "email": "info@2801.studio",
+  "phone": "+383 48 28 01 25",
+  "demo": false,
   "headline": {
     "en": "It all started with a dream.",
     "sq": "Gjithçka nisi me një ëndërr."
   },
   "intro": {
-    "en": "Architecture and design, with a focus on the spaces we inhabit.",
-    "sq": "Arkitekturë dhe dizajn, me fokus te hapësirat ku jetojmë."
+    "en": "Every project begins with an idea. At 2801, that idea takes shape through vision, structure and care for every detail.",
+    "sq": "Çdo projekt nis me një ide. Te 2801, ajo ide merr formë përmes vizionit, strukturës dhe kujdesit ndaj çdo detaji."
   },
   "about": {
-    "en": "2801 Architecture Studio is an architecture and design practice based in Klinë, Kosovo.",
-    "sq": "2801 Architecture Studio është një praktikë arkitekture dhe dizajni me seli në Klinë, Kosovë."
+    "en": "2801 Architecture Studio is an architecture and design practice based in Klinë, Kosovo. From concept to completion, we build spaces with purpose, character and identity.",
+    "sq": "2801 Architecture Studio është një praktikë arkitekture dhe dizajni me seli në Klinë, Kosovë. Nga koncepti deri te realizimi, ndërtojmë hapësira që kanë qëllim, karakter dhe identitet."
   },
   "language": "sq",
-  "languages": ["en", "sq"]
+  "languages": [
+    "en",
+    "sq"
+  ],
+  "phone2": "+383 49 29 47 47",
+  "address": {
+    "en": "Rr. Nikolla Teslla, 32000 Klinë, Kosovo",
+    "sq": "Rr. Nikolla Teslla, 32000 Klinë, Kosovë"
+  },
+  "founder": "Margon Matiqi",
+  "services": [
+    {
+      "en": "Design",
+      "sq": "Projektim"
+    },
+    {
+      "en": "Engineering",
+      "sq": "Inxhinieri"
+    },
+    {
+      "en": "Supervision",
+      "sq": "Mbikëqyrje"
+    },
+    {
+      "en": "Construction",
+      "sq": "Ndërtim"
+    },
+    {
+      "en": "Interior design",
+      "sq": "Dizajn"
+    },
+    {
+      "en": "Visualisation",
+      "sq": "Vizualizime"
+    },
+    {
+      "en": "Renovation",
+      "sq": "Renovime"
+    },
+    {
+      "en": "Real estate development",
+      "sq": "Patundshmëri"
+    }
+  ],
+  "principles": [
+    {
+      "image": "assets/images/projects/parimet/01.webp",
+      "sq": "Nuk ke nevojë për shumë metra, ke nevojë për metra të menduar mirë.",
+      "en": "You do not need many square meters, you need square meters that are well thought out."
+    },
+    {
+      "image": "assets/images/projects/parimet/02.webp",
+      "sq": "Drita e mirë e bën çdo hapësirë të duket më e madhe dhe më e ngrohtë.",
+      "en": "Good light makes every space feel larger and warmer."
+    },
+    {
+      "image": "assets/images/projects/parimet/03.webp",
+      "sq": "Dielli është ngrohja jote falas. Orientimi i duhur bën ndryshimin çdo ditë të vitit.",
+      "en": "The sun is your free heating. The right orientation makes a difference every day of the year."
+    },
+    {
+      "image": "assets/images/projects/parimet/04.webp",
+      "sq": "Cilësia paguhet një herë. Fokusohu te vlera në vite, jo vetëm te çmimi fillestar.",
+      "en": "Quality is paid once. Focus on the value over the years, not only on the starting price."
+    },
+    {
+      "image": "assets/images/projects/parimet/05.webp",
+      "sq": "Me ekipin e duhur, ndërtimi ecën pa surpriza. Ti merr qetësinë, ne marrim përgjegjësinë.",
+      "en": "With the right team, construction runs without surprises. You get peace of mind, we take the responsibility."
+    },
+    {
+      "image": "assets/images/projects/parimet/06.webp",
+      "sq": "Shtëpia ndërtohet një herë. Bëje si duhet që në fillim.",
+      "en": "A home is built once. Do it right from the start."
+    }
+  ],
+  "stripImage": "assets/images/projects/id-penthouse/01.webp",
+  "aboutImage": "assets/images/projects/kisha-dugajeve/03.webp"
 }

@@ -1,6 +1,6 @@
 # 2801 Studio — architecture portfolio
 
-Static, responsive design prototype. Original visual direction informed by Norm Architects (editorial project presentation) and Fran Silvestre Arquitectos (image-led portfolio). No source code or visual assets from either reference were copied. No backend, database, runtime API, tracking or dependencies. The included vector architectural illustrations, wordmark, copy and sample project names are demonstration material, **not the studio's actual work or approved branding**. The preview is marked and has `noindex,nofollow` by default.
+Static, responsive portfolio site for 2801 Architecture Studio (Klinë, Kosovo). No backend, database, runtime API or tracking. Project photos come from the studio's own posts in `../Website Images/`: they are cropped free of overlays and converted to WebP by `tools/process_images.py` (Pillow; run `python3 tools/process_images.py "../Website Images/2801_Facebook_Posts/2801_Facebook_Posts/Posts" assets/images/projects /tmp/sheet.jpg`), and the result lives in `assets/images/projects/`. The official logo masks (`assets/logo.png`, `assets/logo-lockup.png`) are generated from the original logo files in the same folder.
 
 ## Run locally (Node.js 18+)
 

@@ -1,67 +1,350 @@
 [
   {
-    "slug": "study-01",
-    "title": {"en": "Form & landscape", "sq": "Formë dhe peizazh"},
-    "category": {"en": "Architecture", "sq": "Arkitekturë"},
-    "cover": "assets/images/study-01.svg",
-    "gallery": ["assets/images/study-01.svg", "assets/images/study-03.svg"],
+    "slug": "shtepi-banimi-rr",
+    "title": {
+      "en": "House R.R.",
+      "sq": "Shtëpi Banimi R.R."
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "location": {
+      "en": "Dresnik, Kosovo",
+      "sq": "Dresnik, Kosovë"
+    },
+    "program": {
+      "en": "Single storey (P+0)",
+      "sq": "P+0K, njëkatëshe"
+    },
+    "status": {
+      "en": "Under construction",
+      "sq": "Në ndërtim"
+    },
+    "cover": "assets/images/projects/shtepi-banimi-rr/02.webp",
+    "gallery": [
+      "assets/images/projects/shtepi-banimi-rr/02.webp",
+      "assets/images/projects/shtepi-banimi-rr/01.webp",
+      "assets/images/projects/shtepi-banimi-rr/03.webp",
+      "assets/images/projects/shtepi-banimi-rr/04.webp",
+      "assets/images/projects/shtepi-banimi-rr/05.webp",
+      "assets/images/projects/shtepi-banimi-rr/06.webp",
+      "assets/images/projects/shtepi-banimi-rr/07.webp",
+      "assets/images/projects/shtepi-banimi-rr/08.webp",
+      "assets/images/projects/shtepi-banimi-rr/09.webp",
+      "assets/images/projects/shtepi-banimi-rr/10.webp"
+    ],
     "featured": true,
-    "demo": true,
+    "demo": false,
     "description": {
-      "en": "A visual study of horizontal proportions, material and the relationship between a structure and its surrounding landscape.",
-      "sq": "Një studim vizual i proporcioneve horizontale, materialit dhe marrëdhënies mes një strukture dhe peizazhit përreth."
+      "sq": "Një shtëpi njëkatëshe ku thjeshtësia, funksioni dhe komoditeti takohen në çdo hapësirë. I njëjti projekt në dy momente: renderi që e imagjinuam dhe shtëpia që po ndërtohet sot në Dresnik.",
+      "en": "A one-level home where simplicity, function and comfort meet in every space. The same project in two moments: the render we imagined and the house now being built in Dresnik."
     }
   },
   {
-    "slug": "study-02",
-    "title": {"en": "Light within", "sq": "Drita brenda"},
-    "category": {"en": "Interiors", "sq": "Enterierë"},
-    "cover": "assets/images/study-02.svg",
-    "gallery": ["assets/images/study-02.svg", "assets/images/study-04.svg"],
+    "slug": "objekt-rezidencial-kline",
+    "title": {
+      "en": "Residential Building in Klinë",
+      "sq": "Objekt Rezidencial në Klinë"
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "location": {
+      "en": "Klinë, Kosovo",
+      "sq": "Klinë, Kosovë"
+    },
+    "program": {
+      "en": "Ground + 2 floors + attic · 12 apartments",
+      "sq": "P+2K · 12 banesa"
+    },
+    "cover": "assets/images/projects/objekt-rezidencial-kline/01.webp",
+    "gallery": [
+      "assets/images/projects/objekt-rezidencial-kline/01.webp",
+      "assets/images/projects/objekt-rezidencial-kline/05.webp",
+      "assets/images/projects/objekt-rezidencial-kline/02.webp",
+      "assets/images/projects/objekt-rezidencial-kline/03.webp",
+      "assets/images/projects/objekt-rezidencial-kline/04.webp",
+      "assets/images/projects/objekt-rezidencial-kline/06.webp"
+    ],
     "featured": true,
-    "demo": true,
+    "demo": false,
     "description": {
-      "en": "An illustrative exploration of natural light, warm materials and a restrained interior palette.",
-      "sq": "Një eksplorim ilustrues i dritës natyrore, materialeve të ngrohta dhe një palete të përmbajtur të brendshme."
+      "sq": "12 banesa, të projektuara sipas standardeve bashkëkohore të jetesës. Planimetri të organizuara për jetesë komode: dritë natyrale, funksion dhe rrjedhë e qartë në çdo banesë. Një adresë e re ku dizajni takon komoditetin.",
+      "en": "12 apartments designed to contemporary living standards. Floor plans organised for comfortable living: natural light, function and a clear flow in every apartment. A new address where design meets comfort."
     }
   },
   {
-    "slug": "study-03",
-    "title": {"en": "The quiet volume", "sq": "Vëllimi i qetë"},
-    "category": {"en": "Architecture", "sq": "Arkitekturë"},
-    "cover": "assets/images/study-03.svg",
-    "gallery": ["assets/images/study-03.svg"],
+    "slug": "kisha-dugajeve",
+    "title": {
+      "en": "Church in Dugajevë",
+      "sq": "Kishë në Dugajevë"
+    },
+    "category": {
+      "en": "Public buildings",
+      "sq": "Objekte publike"
+    },
+    "location": {
+      "en": "Dugajevë, Klinë",
+      "sq": "Dugajevë, Klinë"
+    },
+    "cover": "assets/images/projects/kisha-dugajeve/01.webp",
+    "gallery": [
+      "assets/images/projects/kisha-dugajeve/01.webp",
+      "assets/images/projects/kisha-dugajeve/02.webp",
+      "assets/images/projects/kisha-dugajeve/03.webp",
+      "assets/images/projects/kisha-dugajeve/04.webp",
+      "assets/images/projects/kisha-dugajeve/05.webp",
+      "assets/images/projects/kisha-dugajeve/06.webp",
+      "assets/images/projects/kisha-dugajeve/07.webp",
+      "assets/images/projects/kisha-dugajeve/08.webp"
+    ],
     "featured": true,
-    "demo": true,
+    "demo": false,
     "description": {
-      "en": "A conceptual composition exploring sculptural geometry, depth and shadow.",
-      "sq": "Një kompozim konceptual që eksploron gjeometrinë skulpturore, thellësinë dhe hijen."
+      "sq": "Një kishë e re që qëndron si vepër e përbashkët e komunitetit. Formë e pastër, linja të qeta dhe hapësirë e menduar për bashkim: tavan me trarë druri, dritë natyrale dhe vitrazhe të punuara me kujdes. Nga ideja te projekti i plotë arkitektonik.",
+      "en": "A new church standing as a shared work of the community. Clean form, calm lines and a space made for gathering: a timber-beam ceiling, natural light and carefully crafted stained glass. From the idea to the full architectural project."
     }
   },
   {
-    "slug": "study-04",
-    "title": {"en": "Material dialogue", "sq": "Dialogu i materialeve"},
-    "category": {"en": "Interiors", "sq": "Enterierë"},
-    "cover": "assets/images/study-04.svg",
-    "gallery": ["assets/images/study-04.svg"],
+    "slug": "shtepi-banimi-er",
+    "title": {
+      "en": "House E.R.",
+      "sq": "Shtëpi Banimi E.R."
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "location": {
+      "en": "Klinë, Kosovo",
+      "sq": "Klinë, Kosovë"
+    },
+    "program": {
+      "en": "Ground + 1 floor + attic",
+      "sq": "P+1K"
+    },
+    "cover": "assets/images/projects/shtepi-banimi-er/01.webp",
+    "gallery": [
+      "assets/images/projects/shtepi-banimi-er/01.webp",
+      "assets/images/projects/shtepi-banimi-er/02.webp",
+      "assets/images/projects/shtepi-banimi-er/03.webp",
+      "assets/images/projects/shtepi-banimi-er/04.webp",
+      "assets/images/projects/shtepi-banimi-er/05.webp",
+      "assets/images/projects/shtepi-banimi-er/06.webp"
+    ],
+    "featured": true,
+    "demo": false,
+    "description": {
+      "sq": "Një shtëpi bashkëkohore ku forma, funksioni dhe komoditeti takohen në çdo hapësirë. Vëllime të pastra, materiale të ngrohta, hyrje e ngrohtë dhe vëmendje në çdo cep.",
+      "en": "A contemporary home where form, function and comfort meet in every space. Clean volumes, warm materials, a welcoming entrance and attention in every corner."
+    }
+  },
+  {
+    "slug": "gh-villa",
+    "title": {
+      "en": "GH Villa",
+      "sq": "GH Villa"
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "cover": "assets/images/projects/gh-villa/01.webp",
+    "gallery": [
+      "assets/images/projects/gh-villa/01.webp",
+      "assets/images/projects/gh-villa/02.webp",
+      "assets/images/projects/gh-villa/03.webp",
+      "assets/images/projects/gh-villa/04.webp",
+      "assets/images/projects/gh-villa/05.webp"
+    ],
+    "featured": true,
+    "demo": false,
+    "description": {
+      "sq": "Vilë njëkatëshe me vëllime të ulëta horizontale, gur natyral, dru dhe xham nga dyshemeja te tavani, e shtrirë mes gjelbërimit.",
+      "en": "A single-storey villa of low horizontal volumes, natural stone, timber and floor-to-ceiling glass, stretched out within the greenery."
+    }
+  },
+  {
+    "slug": "shtepi-banimi-lk",
+    "title": {
+      "en": "House L.K.",
+      "sq": "Shtëpi Banimi L.K."
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "location": {
+      "en": "Gjakovë, Kosovo",
+      "sq": "Gjakovë, Kosovë"
+    },
+    "program": {
+      "en": "Ground + 1 floor + attic",
+      "sq": "P+1K"
+    },
+    "cover": "assets/images/projects/shtepi-banimi-lk/01.webp",
+    "gallery": [
+      "assets/images/projects/shtepi-banimi-lk/01.webp",
+      "assets/images/projects/shtepi-banimi-lk/02.webp",
+      "assets/images/projects/shtepi-banimi-lk/03.webp"
+    ],
     "featured": false,
-    "demo": true,
+    "demo": false,
     "description": {
-      "en": "A visual exercise in texture, timber and subtle contrasts.",
-      "sq": "Një ushtrim vizual në teksturë, dru dhe kontraste të holla."
+      "sq": "Një shtëpi banimi moderne e menduar me precizion arkitektonik. Hapësira të hapura, dritë e ngrohtë dhe terrasa që lidhen me gjelbërimin, për një jetesë të qetë dhe të rehatshme.",
+      "en": "A modern home designed with architectural precision. Open spaces, warm light and terraces connected to the greenery, for a calm and comfortable way of living."
     }
   },
   {
-    "slug": "study-05",
-    "title": {"en": "Rhythm & repetition", "sq": "Ritëm dhe përsëritje"},
-    "category": {"en": "Concepts", "sq": "Koncepte"},
-    "cover": "assets/images/study-05.svg",
-    "gallery": ["assets/images/study-05.svg"],
+    "slug": "id-penthouse",
+    "title": {
+      "en": "ID Penthouse",
+      "sq": "ID Penthouse"
+    },
+    "category": {
+      "en": "Interiors",
+      "sq": "Enterier"
+    },
+    "cover": "assets/images/projects/id-penthouse/01.webp",
+    "gallery": [
+      "assets/images/projects/id-penthouse/01.webp",
+      "assets/images/projects/id-penthouse/02.webp",
+      "assets/images/projects/id-penthouse/03.webp",
+      "assets/images/projects/id-penthouse/04.webp",
+      "assets/images/projects/id-penthouse/05.webp",
+      "assets/images/projects/id-penthouse/06.webp",
+      "assets/images/projects/id-penthouse/07.webp",
+      "assets/images/projects/id-penthouse/08.webp"
+    ],
     "featured": false,
-    "demo": true,
+    "demo": false,
     "description": {
-      "en": "An illustrative façade study focused on repeated openings and a simple structural rhythm.",
-      "sq": "Një studim ilustrues i fasadës, i përqendruar te hapjet e përsëritura dhe një ritëm i thjeshtë strukturor."
+      "sq": "Interier penthouse-i me tone të errëta druri, mermer dhe gjelbërim vertikal. Ndenjja, ngrënia dhe kuzhina lidhen në një hapësirë të vetme, të qetë.",
+      "en": "A penthouse interior in dark timber tones, marble and vertical greenery. Living, dining and kitchen connect within one calm space."
+    }
+  },
+  {
+    "slug": "vg-house",
+    "title": {
+      "en": "VG House",
+      "sq": "VG House"
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "cover": "assets/images/projects/vg-house/01.webp",
+    "gallery": [
+      "assets/images/projects/vg-house/01.webp",
+      "assets/images/projects/vg-house/02.webp",
+      "assets/images/projects/vg-house/03.webp",
+      "assets/images/projects/vg-house/04.webp"
+    ],
+    "featured": false,
+    "demo": false,
+    "description": {
+      "sq": "Shtëpi me vëllime kubike të pastra dhe kontrast të qartë mes fasadës së bardhë dhe paneleve të errëta.",
+      "en": "A house of clean cubic volumes with a crisp contrast between the white facade and dark panels."
+    }
+  },
+  {
+    "slug": "md-interior",
+    "title": {
+      "en": "MD Interior",
+      "sq": "MD Interier"
+    },
+    "category": {
+      "en": "Interiors",
+      "sq": "Enterier"
+    },
+    "cover": "assets/images/projects/md-interior/01.webp",
+    "gallery": [
+      "assets/images/projects/md-interior/01.webp",
+      "assets/images/projects/md-interior/02.webp",
+      "assets/images/projects/md-interior/03.webp",
+      "assets/images/projects/md-interior/04.webp",
+      "assets/images/projects/md-interior/05.webp",
+      "assets/images/projects/md-interior/06.webp",
+      "assets/images/projects/md-interior/07.webp"
+    ],
+    "featured": false,
+    "demo": false,
+    "description": {
+      "sq": "Interier banimi me raft të hapur, mermer, gjelbërim dhe një kuzhinë në të kuqe të thellë.",
+      "en": "A residential interior with open shelving, marble, greenery and a kitchen in deep red."
+    }
+  },
+  {
+    "slug": "sgb-house",
+    "title": {
+      "en": "SGB House",
+      "sq": "SGB House"
+    },
+    "category": {
+      "en": "Architecture",
+      "sq": "Arkitekturë"
+    },
+    "cover": "assets/images/projects/sgb-house/01.webp",
+    "gallery": [
+      "assets/images/projects/sgb-house/01.webp",
+      "assets/images/projects/sgb-house/02.webp",
+      "assets/images/projects/sgb-house/03.webp"
+    ],
+    "featured": false,
+    "demo": false,
+    "description": {
+      "sq": "Shtëpi njëkatëshe me çati të ulët me katër ujëra, fasadë të çelët dhe detaje druri në hyrje.",
+      "en": "A single-storey house with a low hipped roof, a light facade and timber details at the entrance."
+    }
+  },
+  {
+    "slug": "zyre-shitjeje",
+    "title": {
+      "en": "Residential Sales Office",
+      "sq": "Zyrë Shitjeje Rezidenciale"
+    },
+    "category": {
+      "en": "Interiors",
+      "sq": "Enterier"
+    },
+    "cover": "assets/images/projects/zyre-shitjeje/01.webp",
+    "gallery": [
+      "assets/images/projects/zyre-shitjeje/01.webp",
+      "assets/images/projects/zyre-shitjeje/02.webp",
+      "assets/images/projects/zyre-shitjeje/03.webp",
+      "assets/images/projects/zyre-shitjeje/04.webp"
+    ],
+    "featured": false,
+    "demo": false,
+    "description": {
+      "sq": "Zyrë shitjeje për një kompleks banimi: pritje, vende pune dhe sallë takimesh, me dru, mermer dhe dritë lineare.",
+      "en": "A sales office for a residential development: reception, workstations and a meeting room in timber, marble and linear light."
+    }
+  },
+  {
+    "slug": "vila-druri",
+    "title": {
+      "en": "Vila Druri",
+      "sq": "Vila Druri"
+    },
+    "category": {
+      "en": "Catalogue",
+      "sq": "Katalog"
+    },
+    "cover": "assets/images/projects/vila-druri/01.webp",
+    "gallery": [
+      "assets/images/projects/vila-druri/01.webp",
+      "assets/images/projects/vila-druri/02.webp",
+      "assets/images/projects/vila-druri/03.webp",
+      "assets/images/projects/vila-druri/04.webp"
+    ],
+    "featured": false,
+    "demo": false,
+    "description": {
+      "sq": "Katalog shtëpish druri me dizajne moderne dhe tradicionale: materiale natyrale, oxhak me gurë natyralë dhe dritare me tre shtresa xhami. Nga Tipi 02 (48.50 m²) te Tipi 08 (96 m²).",
+      "en": "A catalogue of timber houses in modern and traditional designs: natural materials, a natural-stone fireplace and triple-glazed windows. From Type 02 (48.50 m²) to Type 08 (96 m²)."
     }
   }
 ]
