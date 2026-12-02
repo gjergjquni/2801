@@ -93,24 +93,6 @@ if(hero){
   }
 }
 
-const story=q('.mark-story');
-if(story){
-  if(reduce)story.style.setProperty('--p','1');
-  else{
-    let storyTick=false;
-    const storyUpdate=()=>{
-      const r=story.getBoundingClientRect();
-      const span=r.height-innerHeight;
-      const p=span>0?Math.max(0,Math.min(1,-r.top/span)):1;
-      story.style.setProperty('--p',p.toFixed(4));
-      storyTick=false;
-    };
-    addEventListener('scroll',()=>{if(!storyTick){storyTick=true;requestAnimationFrame(storyUpdate)}},{passive:true});
-    addEventListener('resize',storyUpdate);
-    storyUpdate();
-  }
-}
-
 const filters=qa('[data-filter]');
 filters.forEach(b=>b.addEventListener('click',()=>{
   const cat=b.dataset.filter;
@@ -165,6 +147,27 @@ if(!reduce&&window.Lenis){
   if(window.gsap&&window.ScrollTrigger){
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.lagSmoothing(0);
+  }
+}
+
+/* —— Helmet → mark identity scroll —— */
+const story=q('.mark-story');
+if(story){
+  if(reduce)story.style.setProperty('--p','1');
+  else{
+    let storyTick=false;
+    const storyUpdate=()=>{
+      const r=story.getBoundingClientRect();
+      const span=r.height-innerHeight;
+      const p=span>0?Math.max(0,Math.min(1,-r.top/span)):1;
+      story.style.setProperty('--p',p.toFixed(4));
+      storyTick=false;
+    };
+    const onStoryScroll=()=>{if(!storyTick){storyTick=true;requestAnimationFrame(storyUpdate)}};
+    addEventListener('scroll',onStoryScroll,{passive:true});
+    addEventListener('resize',storyUpdate);
+    if(lenis)lenis.on('scroll',onStoryScroll);
+    storyUpdate();
   }
 }
 
