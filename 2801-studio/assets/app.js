@@ -71,7 +71,7 @@ if(hero){
     if(playing&&!document.hidden){
       void progress.offsetWidth;
       progress.classList.add('running');
-      timer=setTimeout(()=>go(index+1),7000);
+      timer=setTimeout(()=>go(index+1),3500);
     }
   }
   function go(n){
@@ -232,6 +232,21 @@ qa('[data-wipe]').forEach(a=>{
     goTo(a.href,{wipeNav:true});
   });
 });
+
+/* —— One-line headings: shrink each to fit its column (wraps normally on phones) —— */
+function fitHeadings(){
+  qa('[data-fit]').forEach(el=>{
+    el.style.fontSize='';
+    if(innerWidth<700)return;
+    const avail=el.clientWidth;if(!avail)return;
+    const need=el.scrollWidth;
+    if(need>avail+1)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*avail/need*.985)+'px';
+  });
+  window.ScrollTrigger?.refresh();
+}
+fitHeadings();
+document.fonts?.ready.then(fitHeadings);
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitHeadings,150)});
 
 /* —— Editorial motion system —— */
 const G=window.gsap,ST=window.ScrollTrigger;
