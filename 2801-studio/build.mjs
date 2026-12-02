@@ -16,13 +16,22 @@ try {
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const num = i => String(i + 1).padStart(2, '0');
 const rel = (base, p) => String(p).startsWith('https://') ? p : base + p;
-const img = (base, src, alt, cls = '', eager = false, attrs = '') => {
+// Project photos ship as AVIF in three widths with a 1200px WebP fallback.
+// `defer` leaves the URLs in data-* attributes so the script loads them on demand.
+const img = (base, src, alt, cls = '', eager = false, attrs = '', defer = false) => {
   const m = media[src];
-  let style = m ? `object-position:${m.fx}% ${m.fy}%;` : '';
+  if (!m) return `<img src="${e(rel(base, src))}" alt="${e(alt)}" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${attrs ? ' ' + attrs : ''}>`;
+  const b = src.replace(/\.webp$/, '');
+  const u = f => e(rel(base, f));
+  let style = `object-position:${m.fx}% ${m.fy}%;`;
   let extra = attrs;
-  if (style && /style="/.test(extra)) { extra = extra.replace('style="', `style="${style}`); style = ''; }
-  const set = m ? ` srcset="${e(rel(base, src.replace('.webp', '-m.webp')))} 1200w, ${e(rel(base, src))} ${m.w}w" sizes="${eager ? '100vw' : '(max-width: 800px) 100vw, 60vw'}"` : '';
-  return `<img src="${e(rel(base, src))}"${set} alt="${e(alt)}" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${style ? ` style="${style}"` : ''}${extra ? ' ' + extra : ''}>`;
+  if (/style="/.test(extra)) { extra = extra.replace('style="', `style="${style}`); style = ''; }
+  const srcset = `${u(b + '-m.avif')} 1200w, ${u(b + '-l.avif')} 1600w, ${u(b + '.avif')} ${m.w}w`;
+  const sizes = eager || defer ? '100vw' : '(max-width: 800px) 100vw, 60vw';
+  const s = defer ? `data-srcset="${srcset}"` : `srcset="${srcset}"`;
+  const fallback = defer ? `data-src="${u(b + '-m.webp')}"` : `src="${u(b + '-m.webp')}"`;
+  const h = Math.round(m.h * 1200 / m.w);
+  return `<picture><source type="image/avif" ${s} sizes="${sizes}"><img ${fallback} width="1200" height="${h}" alt="${e(alt)}" class="${cls}" ${eager ? 'fetchpriority="high"' : defer ? '' : 'loading="lazy"'} decoding="async" data-full="${u(b + '.avif')}"${style ? ` style="${style}"` : ''}${extra ? ' ' + extra : ''}></picture>`;
 };
 const ratio = src => media[src] ? media[src].w / media[src].h : null;
 const vtName = slug => `project-${String(slug).replace(/[^a-z0-9-]/gi, '')}`;
@@ -348,12 +357,18 @@ function footer(c) {
 // Cache-busting token that changes whenever the shipped CSS or JS changes.
 const assetVersion = createHash('sha1').update(await Promise.all(['assets/style.css', 'assets/app.js', 'assets/helmet.js'].map(f => fs.readFile(path.join(root, f))).flat()).then(b => Buffer.concat(b))).digest('hex').slice(0, 10);
 
+// First-visit intro: the mark draws itself while the first view's images load.
+function preloader() {
+  const lines = (abstractionSvg.match(/<g class="mk-lines"[\s\S]*?<\/g>/) || [''])[0].replace('class="mk-lines"', 'class="pl-lines"');
+  return `<div class="preloader" aria-hidden="true"><div class="pl-stage"><svg class="pl-svg" viewBox="0 0 400 400">${lines}</svg><span class="pl-logo"></span></div><div class="pl-foot"><span>2801 Architecture Studio</span><span class="pl-count">000</span></div></div>`;
+}
+
 function shell(c, {title, desc, active, hero = false, body, page = '', three = false}) {
   const {t, lang, assetBase} = c;
   const pageAttr = page ? ` class="page-${e(page)}" data-page="${e(page)}"` : '';
   const v = assetVersion;
   const motion = `<script defer src="${assetBase}assets/vendor/lenis.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/gsap.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/ScrollTrigger.min.js?v=${v}"></script>`;
-  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="${assetBase}assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="2801 Studio"><meta name="format-detection" content="telephone=no"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${three ? `<script type="importmap">{"imports":{"three":"${assetBase || './'}assets/vendor/three/build/three.module.min.js"}}</script><link rel="modulepreload" href="${assetBase}assets/vendor/three/build/three.module.min.js"><script type="module" src="${assetBase}assets/helmet.js?v=${v}"></script>` : ''}${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('2801-seen'))document.documentElement.classList.add('pl-skip')}catch(e){}try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="${assetBase}assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="2801 Studio"><meta name="format-detection" content="telephone=no"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${three ? `<script type="importmap">{"imports":{"three":"${assetBase || './'}assets/vendor/three/build/three.module.min.js"}}</script>` : ''}${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}>${preloader()}<a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
 }
 
 function card(c, p, i) {
@@ -367,7 +382,7 @@ function projectIndex(c) {
   const {pageBase, assetBase, list} = c;
   const rows = list.map((p, i) => {
     const meta = [p.location, p.year].filter(Boolean).join(', ');
-    return `<li class="pi-row" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html" data-project-link="${e(p.slug)}" data-cover="${e(rel(assetBase, p.cover))}"><span class="pi-thumb">${img(assetBase, p.cover, '', '')}</span><span class="pi-num">(${num(i)})</span><span class="pi-title"><span>${e(p.title)}</span></span><span class="pi-cat">${e(p.category)}</span><span class="pi-meta">${e(meta)}</span><span class="pi-arrow">↗</span></a></li>`;
+    return `<li class="pi-row" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html" data-project-link="${e(p.slug)}" data-cover="${e(rel(assetBase, media[p.cover] ? p.cover.replace(/\.webp$/, '-m.webp') : p.cover))}"><span class="pi-thumb">${img(assetBase, p.cover, '', '')}</span><span class="pi-num">(${num(i)})</span><span class="pi-title"><span>${e(p.title)}</span></span><span class="pi-cat">${e(p.category)}</span><span class="pi-meta">${e(meta)}</span><span class="pi-arrow">↗</span></a></li>`;
   }).join('');
   return `<ol class="project-index" hidden>${rows}</ol><div class="pi-preview" aria-hidden="true"><div class="pi-preview-in"><img alt="" decoding="async"></div></div>`;
 }
@@ -381,7 +396,7 @@ function markStory(c) {
   const stage = (n, art, label) => `<figure class="mk-stage mk-s${n}"><div class="mk-art">${art}</div><figcaption>${e(label)}</figcaption></figure>`;
   const finalMark = `<div class="mk-final"><div class="mk-tile"><span class="mk-logo" aria-hidden="true"></span></div><p class="mk-word">2801</p><p class="mk-sub">${e(t.markWordSub)}</p></div>`;
   const words = `<div class="mk-words" aria-hidden="true"><span>${e(t.markWords)} ${e(t.markWords)} ${e(t.markWords)}</span></div>`;
-  return `<section class="mark-story" id="identity" aria-labelledby="mark-title"><div class="mark-sticky">${words}<canvas class="mk-canvas" role="img" aria-label="${e(t.markHelmetAlt)}"></canvas><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title" data-fit>${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
+  return `<section class="mark-story" id="identity" aria-labelledby="mark-title" data-helmet="${assetBase}assets/helmet.js?v=${assetVersion}"><div class="mark-sticky">${words}<canvas class="mk-canvas" role="img" aria-label="${e(t.markHelmetAlt)}"></canvas><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title" data-fit>${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
 }
 
 function principles(c) {
@@ -399,7 +414,7 @@ function homePage(c) {
   const stripCover = studio.stripImage || list[1]?.cover || list[0]?.cover;
   const stripAlt = studio.demo ? t.illustrativeComposition : t.architectureProject;
   const heroHtml = shown.length
-    ? `<section class="hero-cine"><div class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split data-fit>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div><div class="hero-progress"><i></i></div></div></section>`
+    ? `<section class="hero-cine"><div class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0, '', i > 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split data-fit>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div><div class="hero-progress"><i></i></div></div></section>`
     : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
   const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><div class="intro-side"><p class="eyebrow">${e(t.selectedKicker)}</p><dl class="intro-meta reveal">${[[t.studio, studio.legalName || studio.name], [t.location, copy.location], [t.focus, `${t.serviceArch} · ${t.serviceInterior}`]].map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div><div><h2 class="statement" data-split data-fit>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section>${principles(c)}<section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split data-fit>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
   return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body, three: true});

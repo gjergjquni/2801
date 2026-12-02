@@ -86,9 +86,13 @@ for slug, items in projects.items():
         im = enhance(im)
         fx, fy = focal(im)
         rel = f'{slug}/{i:02d}.webp'
-        im.save(os.path.join(OUT, rel), 'WEBP', quality=88, method=6)
-        sm = im.copy(); sm.thumbnail((1200, 1200), Image.LANCZOS)
-        sm.save(os.path.join(OUT, rel.replace('.webp', '-m.webp')), 'WEBP', quality=84, method=6)
+        base = os.path.join(OUT, rel[:-5])
+        # AVIF in three widths for modern browsers; WebP at two widths as the fallback.
+        for suffix, width in (('', 2400), ('-l', 1600), ('-m', 1200)):
+            v = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+            v.save(base + suffix + '.avif', 'AVIF', quality=60, speed=6)
+            if suffix == '-m':
+                v.save(base + suffix + '.webp', 'WEBP', quality=82, method=6)
         manifest[slug].append({'src': rel, 'w': im.width, 'h': im.height, 'fx': fx, 'fy': fy})
         t = im.copy(); t.thumbnail((240, 180)); thumbs.append((slug, i, t))
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)

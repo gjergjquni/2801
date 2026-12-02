@@ -3,6 +3,43 @@ const q=(s,r=document)=>r.querySelector(s);
 const qa=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const imgReady=im=>(im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})})).then(()=>im.decode?im.decode().catch(()=>{}):0);
+
+/* —— Preloader: first visit per session. Holds at least 1.5s, at most 4s,
+   and lifts once the first view's images are decoded and fonts are ready. —— */
+const pl=q('.preloader');
+window.__plDone=Promise.resolve();
+if(pl&&!document.documentElement.classList.contains('pl-skip')){
+  document.documentElement.classList.add('pl-active');
+  window.gsap?.globalTimeline.pause();
+  const t0=performance.now(),MIN=reduce?600:1500,MAX=4000;
+  const critical=qa('.hero-image.active img, .project-cover-img, main img[fetchpriority="high"]').filter((x,i,a)=>a.indexOf(x)===i);
+  const count=q('.pl-count',pl);
+  const total=critical.length+1;let loaded=0,target=0,shown=0,running=true;
+  const bump=()=>{loaded++;target=loaded/total*100};
+  const tick=()=>{
+    const tmin=Math.min(1,(performance.now()-t0)/MIN)*100;
+    const goal=Math.min(target,tmin);
+    shown+=(goal-shown)*.14;if(goal-shown<.4)shown=goal;
+    if(count)count.textContent=String(Math.round(shown)).padStart(3,'0');
+    if(running)requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const assets=Promise.all([...critical.map(im=>imgReady(im).then(bump)),(document.fonts?.ready||Promise.resolve()).then(bump)]);
+  window.__plDone=Promise.race([assets,sleep(MAX)])
+    .then(()=>{target=100;return sleep(Math.max(0,MIN-(performance.now()-t0)))})
+    .then(()=>sleep(260))
+    .then(()=>{
+      running=false;if(count)count.textContent='100';
+      pl.classList.add('pl-out');
+      document.documentElement.classList.remove('pl-active');
+      window.gsap?.globalTimeline.resume();
+      window.__lenis?.start();
+      try{sessionStorage.setItem('2801-seen','1')}catch(e){}
+      setTimeout(()=>pl.classList.add('pl-gone'),1100);
+    });
+}
 
 const themeBtn=q('.theme-toggle');
 function syncTheme(){
@@ -45,7 +82,11 @@ matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)close
 
 if('IntersectionObserver'in window){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{
-    if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}
+    if(x.isIntersecting){
+      io.unobserve(x.target);
+      const im=q('img',x.target);
+      (im?Promise.race([imgReady(im),sleep(1200)]):Promise.resolve()).then(()=>x.target.classList.add('visible'));
+    }
   }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   qa('.reveal').forEach(x=>io.observe(x));
 }else qa('.reveal').forEach(x=>x.classList.add('visible'));
@@ -76,8 +117,20 @@ if(hero){
       timer=setTimeout(()=>go(index+1),3500);
     }
   }
-  function go(n){
-    index=(n+slides.length)%slides.length;
+  const loadSlide=s=>{
+    const im=s&&q('img',s);if(!im)return Promise.resolve();
+    const so=q('source',s);
+    if(im.dataset.src){
+      if(so?.dataset.srcset){so.srcset=so.dataset.srcset;so.removeAttribute('data-srcset')}
+      im.src=im.dataset.src;im.removeAttribute('data-src');
+    }
+    return imgReady(im);
+  };
+  async function go(n){
+    const next=(n+slides.length)%slides.length;
+    await Promise.race([loadSlide(slides[next]),sleep(2500)]);
+    index=next;
+    loadSlide(slides[(index+1)%slides.length]);
     slides.forEach((s,i)=>{
       s.classList.toggle('active',i===index);
       s.setAttribute('aria-hidden',String(i!==index));
@@ -86,7 +139,9 @@ if(hero){
     schedule();
   }
   document.addEventListener('visibilitychange',schedule);
-  go(0);
+  slides.forEach((s,i)=>s.setAttribute('aria-hidden',String(i!==0)));
+  captions.forEach((s,i)=>s.hidden=i!==0);
+  window.__plDone.then(()=>{loadSlide(slides[1]);schedule()});
   let start;
   hero.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
   hero.addEventListener('touchend',e=>{
@@ -131,7 +186,7 @@ if(dialog&&gallery.length){
     idx=(n+gallery.length)%gallery.length;
     const source=q('img',gallery[idx]);
     const target=q('img',dialog);
-    target.src=source.src;
+    target.src=source.dataset.full||source.currentSrc||source.src;
     target.alt=source.alt;
     q('[data-light-count]',dialog).textContent=`${idx+1} / ${gallery.length}`;
   }
@@ -159,6 +214,7 @@ if(!reduce&&window.Lenis){
   });
   document.documentElement.classList.add('lenis','lenis-smooth');
   window.__lenis=lenis;
+  if(document.documentElement.classList.contains('pl-active'))lenis.stop();
   const raf=time=>{lenis.raf(time);requestAnimationFrame(raf)};
   requestAnimationFrame(raf);
   if(window.gsap&&window.ScrollTrigger){
@@ -187,6 +243,22 @@ if(story){
     storyUpdate();
   }
 }
+
+/* —— 3D helmet: fetched in the background after the first view is ready —— */
+const helmetHost=q('.mark-story[data-helmet]');
+if(helmetHost&&!reduce){
+  const start=()=>import(new URL(helmetHost.dataset.helmet,document.baseURI).href).catch(()=>helmetHost.classList.add('no-3d'));
+  window.__plDone.then(()=>('requestIdleCallback' in window?requestIdleCallback(start,{timeout:1500}):setTimeout(start,400)));
+}
+
+/* —— Prefetch internal pages on hover or touch, so they open instantly —— */
+const prefetched=new Set();
+const prefetch=a=>{
+  const u=a.href;if(!u||prefetched.has(u)||a.origin!==location.origin||a.hash&&a.pathname===location.pathname)return;
+  prefetched.add(u);const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.append(l);
+};
+addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
+addEventListener('touchstart',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
 
 /* —— Page wipe —— */
 const wipe=q('.page-wipe');
