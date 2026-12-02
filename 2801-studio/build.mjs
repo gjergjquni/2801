@@ -59,7 +59,8 @@ const ui = {
     aboutStudio: 'About the studio',
     markKicker: '01 / Identity',
     markTitle: 'From Skanderbeg’s helmet <br>to the mark.',
-    markLead: 'The horns, the central axis and the silhouette of the helmet, reduced to one sign.',
+    markLead: 'Inspired by Gjergj Kastrioti and the symbolism of Albanian strength, resilience and pride.',
+    markWords: 'Strength · Resilience · Pride ·',
     markStage1: 'Stage 1: Reference',
     markStage2: 'Stage 2: Abstraction',
     markStage3: 'Stage 3: Final mark',
@@ -177,7 +178,8 @@ const ui = {
     aboutStudio: 'Rreth studios',
     markKicker: '01 / Identiteti',
     markTitle: 'Nga përkrenarja e Skënderbeut <br>te shenja.',
-    markLead: 'Brirët, boshti qendror dhe silueta e përkrenares, të reduktuara në një shenjë.',
+    markLead: 'Frymëzuar nga Gjergj Kastrioti dhe nga simbolika e forcës, qëndresës dhe krenarisë shqiptare.',
+    markWords: 'Forcë · Qëndresë · Krenari ·',
     markStage1: 'Faza 1: Referenca',
     markStage2: 'Faza 2: Abstraksioni',
     markStage3: 'Faza 3: Shenja finale',
@@ -329,12 +331,12 @@ function footer(c) {
   return `<footer class="footer"><div class="footer-top"><div><p class="eyebrow">${e(t.getInTouch)}</p><a class="footer-cta" data-split href="${pageBase}contact/index.html">${t.footerCta} <span>↗</span></a></div><div class="footer-links"><a href="${pageBase}projects/index.html">${e(t.work)}</a><a href="${pageBase}studio/index.html">${e(t.studio)}</a><a href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>${studio.email ? `<a href="mailto:${e(studio.email)}">${e(studio.email)}</a>` : ''}${studio.phone ? `<a href="tel:${e(studio.phone.replace(/\s/g, ''))}">${e(studio.phone)}</a>` : ''}<p>${e(copy.address || copy.location)}</p></div></div><div class="footer-bottom"><a href="${pageBase}index.html" class="brand" aria-label="${e(t.homeLabel)}">${logo}</a><span>© ${new Date().getFullYear()} 2801 Studio</span><a href="#top">${e(t.backToTop)}</a></div></footer>`;
 }
 
-function shell(c, {title, desc, active, hero = false, body, page = ''}) {
+function shell(c, {title, desc, active, hero = false, body, page = '', three = false}) {
   const {t, lang, assetBase} = c;
   const pageAttr = page ? ` class="page-${e(page)}" data-page="${e(page)}"` : '';
-  const v = '20261202a';
+  const v = '20261202b';
   const motion = `<script defer src="${assetBase}assets/vendor/lenis.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/gsap.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/ScrollTrigger.min.js?v=${v}"></script>`;
-  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${three ? `<script type="importmap">{"imports":{"three":"${assetBase || './'}assets/vendor/three/build/three.module.min.js"}}</script><link rel="modulepreload" href="${assetBase}assets/vendor/three/build/three.module.min.js"><script type="module" src="${assetBase}assets/helmet.js?v=${v}"></script>` : ''}${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
 }
 
 function card(c, p, i) {
@@ -361,7 +363,8 @@ function markStory(c) {
   const reference = img(assetBase, helmetPhoto, t.markHelmetAlt, 'mk-photo');
   const stage = (n, art, label) => `<figure class="mk-stage mk-s${n}"><div class="mk-art">${art}</div><figcaption>${e(label)}</figcaption></figure>`;
   const finalMark = `<div class="mk-final"><div class="mk-tile"><span class="mk-logo" aria-hidden="true"></span></div><p class="mk-word">2801</p><p class="mk-sub">${e(t.markWordSub)}</p></div>`;
-  return `<section class="mark-story" id="identity" aria-labelledby="mark-title"><div class="mark-sticky"><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title">${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
+  const words = `<div class="mk-words" aria-hidden="true"><span>${e(t.markWords)} ${e(t.markWords)} ${e(t.markWords)}</span></div>`;
+  return `<section class="mark-story" id="identity" aria-labelledby="mark-title"><div class="mark-sticky">${words}<canvas class="mk-canvas" role="img" aria-label="${e(t.markHelmetAlt)}"></canvas><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title">${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
 }
 
 function principles(c) {
@@ -382,7 +385,7 @@ function homePage(c) {
     ? `<section class="hero-cine"><div class="hero" aria-roledescription="carousel" aria-label="${e(t.featuredLabel)}"><div class="hero-images">${shown.map((p, i) => `<div class="hero-image ${i === 0 ? 'active' : ''}" data-slide="${i}">${img(assetBase, p.cover, p.demo ? t.illustrativePrefix + p.title : p.title, '', i === 0)}</div>`).join('')}</div><div class="hero-shade"></div><div class="hero-center"><p class="eyebrow">${e(t.heroEyebrow)}</p><h1 data-split>${e(copy.headline)}</h1></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite">${shown.map((p, i) => `<a data-caption="${i}" ${i === 0 ? '' : 'hidden'} href="${pageBase}projects/${e(p.slug)}/index.html"><span class="eyebrow">${e(p.demo ? t.visualStudy : t.featuredProject)} / ${num(i)}</span><strong>${e(p.title)} ↗</strong></a>`).join('')}</div><a href="#identity" class="scroll-hint">${e(t.scroll)}</a></div><div class="project-scroll-cue" aria-hidden="true"><span></span></div><div class="hero-progress"><i></i></div></div></section>`
     : `<section class="page-head"><h1>${e(copy.headline)}</h1></section>`;
   const body = `${heroHtml}${markStory(c)}<section class="intro section" id="selected"><div class="intro-side"><p class="eyebrow">${e(t.selectedKicker)}</p><dl class="intro-meta reveal">${[[t.studio, studio.legalName || studio.name], [t.location, copy.location], [t.focus, `${t.serviceArch} · ${t.serviceInterior}`]].map(([k, v]) => `<div class="meta-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div><div><h2 class="statement" data-split>${t.statement}</h2><p class="intro-text reveal">${e(copy.intro)}</p></div></section><section class="section work-section"><div class="section-bar"><h2 data-split>${e(studio.demo ? t.selectedStudies : t.selected)}<span class="period">.</span></h2><a class="text-link" href="${pageBase}projects/index.html">${e(t.viewAll)} ${arrow}</a></div><div class="project-grid editorial">${shown.slice(0, 4).map((p, i) => card(c, p, i)).join('')}</div></section>${principles(c)}<section class="studio-strip section"><div class="studio-image reveal px">${img(assetBase, stripCover, stripAlt)}</div><div class="studio-copy reveal"><p class="eyebrow">${e(t.studioKicker)}</p><h2 data-split>${t.considered}</h2><p>${e(copy.about)}</p><a class="text-link" href="${pageBase}studio/index.html">${e(t.aboutStudio)} ${arrow}</a></div></section>`;
-  return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body});
+  return shell(c, {hero: shown.length > 0, title: t.homeTitle, desc: copy.intro, body, three: true});
 }
 
 function workPage(c) {

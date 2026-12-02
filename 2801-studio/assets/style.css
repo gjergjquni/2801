@@ -363,3 +363,21 @@ a:focus-visible>.roll .roll-b,button:focus-visible>.roll .roll-b{transform:none}
 html,body{overflow-x:clip}
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* —— Identity story, phase 1 in 3D —— */
+.mark-story{height:600vh;--a:clamp(0,calc(var(--p) / .42),1);--s2:clamp(0,calc((var(--p) - .45) * 3.4),1);--s3:clamp(0,calc((var(--p) - .74) * 3.6),1)}
+.mark-sticky{isolation:isolate}
+.mark-sticky>.mark-head,.mark-sticky>.mark-stages,.mark-sticky>.mark-progress{position:relative;z-index:3}
+.mk-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.mark-story.has-3d .mk-canvas{opacity:1}
+.mark-story.has-3d .mk-s1 .mk-photo,.mark-story.has-3d .mk-s1 .mk-art{visibility:hidden}
+.mark-story.has-3d .mk-s1 .mk-art{background:none}
+.mk-words{position:absolute;left:0;top:50%;z-index:1;white-space:nowrap;pointer-events:none;transform:translate3d(calc(8% - var(--a) * 48%),-50%,0);opacity:calc((1 - var(--s2)) * .9)}
+.mk-words span{display:block;font-family:Outfit,Arial,Helvetica,sans-serif;font-size:clamp(90px,19vw,320px);line-height:.9;letter-spacing:.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #f3f1eb2e}
+.mark-sticky:after{content:'';position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+.mark-sticky:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 40%,#000000b3 100%)}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.mk-s1 figcaption{opacity:clamp(0,calc((var(--a) - .55) * 3 * (1 - var(--s2) * 2.2)),1)}
+@media(max-width:800px){.mark-story{height:540vh}}
+@media(prefers-reduced-motion:reduce){.mk-canvas,.mk-words,.mark-sticky:after{display:none}}
+.mark-head{text-shadow:0 2px 24px #000c}
