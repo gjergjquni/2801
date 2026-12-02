@@ -56,7 +56,7 @@ if(!reduce&&window.gsap&&q('.hero')){
     .from('.header.over .brand, .header.over .desktop-nav, .header.over .header-tools',{
       y:-18,opacity:0,duration:.8,stagger:.08
     },.15)
-    .from('.hero-center > *, .hero-bottom > *',{
+    .from('.hero-center > :not(h1), .hero-bottom > *',{
       y:36,opacity:0,duration:1,stagger:.12
     },.3);
 }
@@ -114,8 +114,9 @@ filters.forEach(b=>b.addEventListener('click',()=>{
   qa('.archive [data-category]').forEach(card=>{
     const show=cat==='*'||cat==='All'||card.dataset.category===cat;
     card.hidden=!show;
-    if(show){card.classList.add('visible');n++}
+    if(show){card.classList.add('visible');if(card.classList.contains('project-card'))n++}
   });
+  window.ScrollTrigger?.refresh();
   const count=q('.filter-count');
   const label=n===1?(count?.dataset.one||'work'):(count?.dataset.many||'works');
   if(count)count.textContent=`${n} ${label}`;
@@ -231,6 +232,117 @@ qa('[data-wipe]').forEach(a=>{
     goTo(a.href,{wipeNav:true});
   });
 });
+
+/* —— Editorial motion system —— */
+const G=window.gsap,ST=window.ScrollTrigger;
+const animate=!reduce&&G&&ST;
+if(animate)G.registerPlugin(ST);
+const EXPO='expo.out';
+
+// Split a heading into masked words without touching inline markup (br, em, svg).
+function splitWords(el){
+  const words=[];
+  const walk=node=>[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){
+      if(!n.textContent.trim())return;
+      const frag=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part=>{
+        if(!part)return;
+        if(/^\s+$/.test(part)){frag.append(part);return}
+        const w=document.createElement('span'),i=document.createElement('span');
+        w.className='sw';i.className='sw-i';i.textContent=part;
+        w.append(i);frag.append(w);words.push(i);
+      });
+      n.replaceWith(frag);
+    }else if(n.nodeType===1&&!n.matches('svg,br,.ico'))walk(n);
+  });
+  walk(el);
+  qa('.ico',el).forEach(icon=>words.push(icon));
+  return words;
+}
+qa('[data-split]').forEach(el=>{
+  if(!animate){el.classList.add('split-on');return}
+  const words=splitWords(el);
+  G.set(words,{yPercent:118});
+  el.classList.add('split-on');
+  const inHero=el.closest('.hero');
+  G.to(words,{
+    yPercent:0,duration:inHero?1.8:1.6,ease:'power4.out',
+    stagger:words.length>5?{amount:.4}:.09,
+    delay:inHero?.45:.05,
+    scrollTrigger:inHero?null:{trigger:el,start:'top 88%',once:true}
+  });
+});
+
+// Images sit slightly oversized and drift against the scroll.
+if(animate){
+  qa('.px').forEach(box=>{
+    const im=q('img',box);if(!im)return;
+    box.classList.add('px-on');
+    G.fromTo(im,{'--py':'-7%'},{'--py':'7%',ease:'none',scrollTrigger:{trigger:box,start:'top bottom',end:'bottom top',scrub:1.2}});
+  });
+}
+
+// Text links: the label rolls up and an identical copy follows it in.
+qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom a, .view-toggle button').forEach(a=>{
+  const text=[...a.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());
+  if(!text.length)return;
+  const label=text.map(n=>n.textContent).join(' ').trim();
+  const roll=document.createElement('span');
+  roll.className='roll';
+  roll.innerHTML='<span class="roll-a"></span><span class="roll-b" aria-hidden="true"></span>';
+  roll.firstChild.textContent=label;roll.lastChild.textContent=label;
+  text[0].replaceWith(roll);
+  text.slice(1).forEach(n=>n.remove());
+  if(a.lastChild&&a.lastChild.nodeType===1&&a.lastChild.matches('svg'))roll.after(' ');
+});
+
+/* —— Project index: grid / list toggle with a cursor-following preview —— */
+const archive=q('.archive'),index=q('.project-index'),grid=q('.archive .project-grid');
+if(archive&&index&&grid){
+  const buttons=qa('[data-view]',archive);
+  const setView=(view,save=true)=>{
+    archive.dataset.view=view;
+    grid.hidden=view!=='grid';
+    index.hidden=view!=='index';
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+    if(save)try{localStorage.setItem('2801-view',view)}catch(e){}
+    if(view==='index'&&animate){
+      G.fromTo(qa('.pi-row:not([hidden])',index),{y:40,opacity:0},{y:0,opacity:1,duration:1.2,stagger:.06,ease:EXPO,overwrite:true});
+    }
+    ST?.refresh();
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  let saved=null;try{saved=localStorage.getItem('2801-view')}catch(e){}
+  setView(saved==='index'?'index':'grid',false);
+
+  const preview=q('.pi-preview'),pimg=q('img',preview);
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(preview&&fine){
+    let mx=innerWidth/2,my=innerHeight/2;
+    const xTo=animate?G.quickTo(preview,'x',{duration:.7,ease:'power3'}):v=>preview.style.left=v+'px';
+    const yTo=animate?G.quickTo(preview,'y',{duration:.7,ease:'power3'}):v=>preview.style.top=v+'px';
+    const rTo=animate?G.quickTo(preview,'rotation',{duration:.9,ease:'power3'}):()=>{};
+    let lastX=mx;
+    addEventListener('pointermove',e=>{
+      mx=e.clientX;my=e.clientY;
+      xTo(mx);yTo(my);
+      rTo(Math.max(-8,Math.min(8,(mx-lastX)*.35)));lastX=mx;
+    },{passive:true});
+    qa('.pi-row a',index).forEach(a=>{
+      a.addEventListener('pointerenter',()=>{
+        const src=a.dataset.cover;
+        if(pimg.getAttribute('src')!==src)pimg.src=src;
+        index.classList.add('is-hovering');
+        preview.classList.add('on');
+      });
+      a.addEventListener('pointerleave',()=>{
+        index.classList.remove('is-hovering');
+        preview.classList.remove('on');
+      });
+    });
+  }
+}
 
 /* —— Project cinematic —— */
 const project=q('[data-project]');
