@@ -1,0 +1,398 @@
+{
+ "objekt-rezidencial-kline": [
+  {
+   "src": "objekt-rezidencial-kline/01.webp",
+   "w": 1638,
+   "h": 1639
+  },
+  {
+   "src": "objekt-rezidencial-kline/02.webp",
+   "w": 1638,
+   "h": 1639
+  },
+  {
+   "src": "objekt-rezidencial-kline/03.webp",
+   "w": 1638,
+   "h": 1639
+  },
+  {
+   "src": "objekt-rezidencial-kline/04.webp",
+   "w": 1638,
+   "h": 1639
+  },
+  {
+   "src": "objekt-rezidencial-kline/05.webp",
+   "w": 1579,
+   "h": 1024
+  },
+  {
+   "src": "objekt-rezidencial-kline/06.webp",
+   "w": 1539,
+   "h": 1045
+  }
+ ],
+ "kisha-dugajeve": [
+  {
+   "src": "kisha-dugajeve/01.webp",
+   "w": 1638,
+   "h": 950
+  },
+  {
+   "src": "kisha-dugajeve/02.webp",
+   "w": 1579,
+   "h": 962
+  },
+  {
+   "src": "kisha-dugajeve/03.webp",
+   "w": 1638,
+   "h": 1024
+  },
+  {
+   "src": "kisha-dugajeve/04.webp",
+   "w": 1638,
+   "h": 1066
+  },
+  {
+   "src": "kisha-dugajeve/05.webp",
+   "w": 1638,
+   "h": 724
+  },
+  {
+   "src": "kisha-dugajeve/06.webp",
+   "w": 1638,
+   "h": 832
+  },
+  {
+   "src": "kisha-dugajeve/07.webp",
+   "w": 1638,
+   "h": 898
+  },
+  {
+   "src": "kisha-dugajeve/08.webp",
+   "w": 1638,
+   "h": 898
+  }
+ ],
+ "shtepi-banimi-er": [
+  {
+   "src": "shtepi-banimi-er/01.webp",
+   "w": 1440,
+   "h": 864
+  },
+  {
+   "src": "shtepi-banimi-er/02.webp",
+   "w": 1536,
+   "h": 668
+  },
+  {
+   "src": "shtepi-banimi-er/03.webp",
+   "w": 1536,
+   "h": 922
+  },
+  {
+   "src": "shtepi-banimi-er/04.webp",
+   "w": 1536,
+   "h": 1048
+  },
+  {
+   "src": "shtepi-banimi-er/05.webp",
+   "w": 1579,
+   "h": 962
+  },
+  {
+   "src": "shtepi-banimi-er/06.webp",
+   "w": 1579,
+   "h": 962
+  }
+ ],
+ "shtepi-banimi-rr": [
+  {
+   "src": "shtepi-banimi-rr/01.webp",
+   "w": 1536,
+   "h": 672
+  },
+  {
+   "src": "shtepi-banimi-rr/02.webp",
+   "w": 1536,
+   "h": 844
+  },
+  {
+   "src": "shtepi-banimi-rr/03.webp",
+   "w": 1536,
+   "h": 1000
+  },
+  {
+   "src": "shtepi-banimi-rr/04.webp",
+   "w": 1536,
+   "h": 676
+  },
+  {
+   "src": "shtepi-banimi-rr/05.webp",
+   "w": 1536,
+   "h": 708
+  },
+  {
+   "src": "shtepi-banimi-rr/06.webp",
+   "w": 1579,
+   "h": 962
+  },
+  {
+   "src": "shtepi-banimi-rr/07.webp",
+   "w": 1536,
+   "h": 458
+  },
+  {
+   "src": "shtepi-banimi-rr/08.webp",
+   "w": 1536,
+   "h": 668
+  },
+  {
+   "src": "shtepi-banimi-rr/09.webp",
+   "w": 1536,
+   "h": 716
+  },
+  {
+   "src": "shtepi-banimi-rr/10.webp",
+   "w": 1536,
+   "h": 626
+  }
+ ],
+ "shtepi-banimi-lk": [
+  {
+   "src": "shtepi-banimi-lk/01.webp",
+   "w": 1579,
+   "h": 962
+  },
+  {
+   "src": "shtepi-banimi-lk/02.webp",
+   "w": 1579,
+   "h": 962
+  },
+  {
+   "src": "shtepi-banimi-lk/03.webp",
+   "w": 1579,
+   "h": 962
+  }
+ ],
+ "gh-villa": [
+  {
+   "src": "gh-villa/01.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "src": "gh-villa/02.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "src": "gh-villa/03.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "src": "gh-villa/04.webp",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "src": "gh-villa/05.webp",
+   "w": 1920,
+   "h": 1080
+  }
+ ],
+ "vg-house": [
+  {
+   "src": "vg-house/01.webp",
+   "w": 1440,
+   "h": 729
+  },
+  {
+   "src": "vg-house/02.webp",
+   "w": 1440,
+   "h": 729
+  },
+  {
+   "src": "vg-house/03.webp",
+   "w": 1440,
+   "h": 729
+  },
+  {
+   "src": "vg-house/04.webp",
+   "w": 1440,
+   "h": 729
+  }
+ ],
+ "sgb-house": [
+  {
+   "src": "sgb-house/01.webp",
+   "w": 2000,
+   "h": 1012
+  },
+  {
+   "src": "sgb-house/02.webp",
+   "w": 2000,
+   "h": 1012
+  },
+  {
+   "src": "sgb-house/03.webp",
+   "w": 2000,
+   "h": 1012
+  }
+ ],
+ "id-penthouse": [
+  {
+   "src": "id-penthouse/01.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/02.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/03.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/04.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/05.webp",
+   "w": 1500,
+   "h": 951
+  },
+  {
+   "src": "id-penthouse/06.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/07.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "id-penthouse/08.webp",
+   "w": 1500,
+   "h": 1350
+  }
+ ],
+ "md-interior": [
+  {
+   "src": "md-interior/01.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/02.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/03.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/04.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/05.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/06.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "md-interior/07.webp",
+   "w": 1500,
+   "h": 1350
+  }
+ ],
+ "zyre-shitjeje": [
+  {
+   "src": "zyre-shitjeje/01.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "zyre-shitjeje/02.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "zyre-shitjeje/03.webp",
+   "w": 1500,
+   "h": 1350
+  },
+  {
+   "src": "zyre-shitjeje/04.webp",
+   "w": 1500,
+   "h": 1350
+  }
+ ],
+ "vila-druri": [
+  {
+   "src": "vila-druri/01.webp",
+   "w": 1101,
+   "h": 1085
+  },
+  {
+   "src": "vila-druri/02.webp",
+   "w": 1101,
+   "h": 1085
+  },
+  {
+   "src": "vila-druri/03.webp",
+   "w": 1101,
+   "h": 1085
+  },
+  {
+   "src": "vila-druri/04.webp",
+   "w": 628,
+   "h": 620
+  }
+ ],
+ "parimet": [
+  {
+   "src": "parimet/01.webp",
+   "w": 1593,
+   "h": 922
+  },
+  {
+   "src": "parimet/02.webp",
+   "w": 1593,
+   "h": 922
+  },
+  {
+   "src": "parimet/03.webp",
+   "w": 1593,
+   "h": 922
+  },
+  {
+   "src": "parimet/04.webp",
+   "w": 1593,
+   "h": 922
+  },
+  {
+   "src": "parimet/05.webp",
+   "w": 1593,
+   "h": 922
+  },
+  {
+   "src": "parimet/06.webp",
+   "w": 1593,
+   "h": 922
+  }
+ ]
+}
