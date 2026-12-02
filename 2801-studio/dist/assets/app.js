@@ -85,6 +85,12 @@ document.addEventListener('keydown',e=>{
 });
 matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 
+// Clipped images (waiting for their reveal) never count as visible for native
+// lazy loading, so start them about one screen ahead of time.
+if('IntersectionObserver'in window){
+  const ahead=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ahead.unobserve(x.target);qa('img[loading="lazy"]',x.target).forEach(im=>im.loading='eager')}}),{rootMargin:'120% 0px'});
+  qa('.reveal, .gallery-button, .project-card, .principles, .next-thumb, .studio-strip, .about-layout').forEach(x=>ahead.observe(x));
+}
 if('IntersectionObserver'in window){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{
     if(x.isIntersecting){
@@ -265,6 +271,23 @@ const prefetch=a=>{
 addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
 addEventListener('touchstart',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
 
+/* —— In-page links (#identity, #top): smooth through Lenis, instant without it —— */
+qa('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');if(id.length<2&&id!=='#')return;
+  const target=id==='#top'||id==='#'?document.body:document.querySelector(id);if(!target)return;
+  e.preventDefault();
+  if(window.__lenis)window.__lenis.scrollTo(target===document.body?0:target,{duration:1.6});
+  else target.scrollIntoView();
+}));
+
+/* —— Keep every ScrollTrigger position honest after anything that moves the layout —— */
+if(window.ScrollTrigger){
+  ScrollTrigger.config({ignoreMobileResize:true});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  document.fonts?.ready.then(()=>ScrollTrigger.refresh());
+  addEventListener('pageshow',e=>{if(e.persisted)ScrollTrigger.refresh()});
+}
+
 /* —— Page wipe —— */
 const wipe=q('.page-wipe');
 async function playWipe(direction='in'){
@@ -301,7 +324,8 @@ function goTo(href,{wipeNav=false}={}){
     location.href=href;
   };
   if(document.startViewTransition&&!wipeNav&&!reduce){
-    document.startViewTransition(()=>leave());
+    const vt=document.startViewTransition(()=>leave());
+    ['ready','finished','updateCallbackDone'].forEach(k=>vt?.[k]?.catch(()=>{}));
   }else leave();
 }
 
