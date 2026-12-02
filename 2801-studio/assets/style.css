@@ -381,3 +381,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 @media(max-width:800px){.mark-story{height:540vh}}
 @media(prefers-reduced-motion:reduce){.mk-canvas,.mk-words,.mark-sticky:after{display:none}}
 .mark-head{text-shadow:0 2px 24px #000c}
+
+/* —— Identity story: strictly sequential phases, slower pacing ——
+   p .00–.38  3D helmet (helmet.js), fades out .36–.44
+   p .46–.66  phase 2 draws, holds to .72, fades out .72–.80
+   p .84–.96  phase 3 fades in, then holds */
+.mark-story{height:820vh;--a:clamp(0,calc(var(--p) / .36),1);--s2:clamp(0,calc((var(--p) - .46) * 5),1);--o2:clamp(0,calc((var(--p) - .72) * 12.5),1);--s3:clamp(0,calc((var(--p) - .84) * 8.4),1)}
+.mk-s1{opacity:calc(1 - var(--a) * 0 - clamp(0,calc((var(--p) - .36) * 12.5),1));transform:none}
+.mk-s2{opacity:calc(min(1,calc(var(--s2) * 3)) * (1 - var(--o2)));transform:scale(calc(1 - var(--o2) * .04))}
+.mk-s3{opacity:var(--s3);transform:scale(calc(.94 + var(--s3) * .06))}
+.mk-guides{opacity:calc(min(1,calc(var(--s2) * 2)) * .5)}
+.mk-s1 figcaption{opacity:clamp(0,calc((var(--a) - .55) * 3 - clamp(0,calc((var(--p) - .33) * 14),1) * 2),1)}
+.mk-s2 figcaption{opacity:clamp(0,calc((var(--s2) - .3) * 3 - var(--o2) * 3),1)}
+.mk-s3 figcaption{opacity:clamp(0,calc((var(--s3) - .4) * 2),1)}
+.mk-words{opacity:calc((1 - clamp(0,calc((var(--p) - .34) * 10),1)) * .9)}
+.mk-s1,.mk-s2,.mk-s3,.mk-stage figcaption{transition:opacity .35s linear,transform .35s linear}
+@media(max-width:800px){.mark-story{height:720vh}}

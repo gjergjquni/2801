@@ -139,9 +139,9 @@ function init() {
     const p = parseFloat(getComputedStyle(story).getPropertyValue('--p')) || 0;
 
     // Shot A (0 → .24): macro pull-back and turn. Shot B (.2 → .42): scan. Out (.4 → .5).
-    const a = ease(clamp01(p / 0.24));
-    const scan = clamp01((p - 0.2) / 0.22);
-    const out = clamp01((p - 0.4) / 0.09);
+    const a = ease(clamp01(p / 0.2));
+    const scan = clamp01((p - 0.19) / 0.17);
+    const out = clamp01((p - 0.36) / 0.08);
 
     const H = size.y;
     const fit = (H * 0.5) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 0.8 ? 1.7 : 1.42);
