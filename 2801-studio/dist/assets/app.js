@@ -23,6 +23,7 @@ if(pl&&!document.documentElement.classList.contains('pl-skip')){
     const goal=Math.min(target,tmin);
     shown+=(goal-shown)*.14;if(goal-shown<.4)shown=goal;
     if(count)count.textContent=String(Math.round(shown)).padStart(3,'0');
+    pl.style.setProperty('--pl',(shown/100).toFixed(4));
     if(running)requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -31,13 +32,17 @@ if(pl&&!document.documentElement.classList.contains('pl-skip')){
     .then(()=>{target=100;return sleep(Math.max(0,MIN-(performance.now()-t0)))})
     .then(()=>sleep(260))
     .then(()=>{
-      running=false;if(count)count.textContent='100';
+      running=false;if(count)count.textContent='100';pl.style.setProperty('--pl','1');
+      pl.classList.add('pl-leave');
+      return sleep(reduce?0:520);
+    })
+    .then(()=>{
       pl.classList.add('pl-out');
       document.documentElement.classList.remove('pl-active');
       window.gsap?.globalTimeline.resume();
       window.__lenis?.start();
       try{sessionStorage.setItem('2801-seen','1')}catch(e){}
-      setTimeout(()=>pl.classList.add('pl-gone'),1100);
+      setTimeout(()=>pl.classList.add('pl-gone'),1400);
     });
 }
 

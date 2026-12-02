@@ -359,8 +359,7 @@ const assetVersion = createHash('sha1').update(await Promise.all(['assets/style.
 
 // First-visit intro: the mark draws itself while the first view's images load.
 function preloader() {
-  const lines = (abstractionSvg.match(/<g class="mk-lines"[\s\S]*?<\/g>/) || [''])[0].replace('class="mk-lines"', 'class="pl-lines"');
-  return `<div class="preloader" aria-hidden="true"><div class="pl-stage"><svg class="pl-svg" viewBox="0 0 400 400">${lines}</svg><span class="pl-logo"></span></div><div class="pl-foot"><span>2801 Architecture Studio</span><span class="pl-count">000</span></div></div>`;
+  return `<div class="preloader" aria-hidden="true"><div class="pl-stage"><span class="pl-logo pl-ghost"></span><span class="pl-logo pl-fill"></span></div><div class="pl-foot"><span>2801 Architecture Studio</span><span class="pl-count">000</span></div></div>`;
 }
 
 function shell(c, {title, desc, active, hero = false, body, page = '', three = false}) {
