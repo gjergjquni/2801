@@ -495,3 +495,9 @@ html.pl-active,html.pl-active body{overflow:hidden}
 .mark-story.has-3d .mk-poster{opacity:0}
 @media(max-width:800px){.mk-still{height:min(80svh,150vw);transform:translateY(6svh) scale(calc(1.6 - var(--a) * .6))}}
 @media(prefers-reduced-motion:reduce){.mk-poster{display:none}.js .mark-story .mk-s1 .mk-photo{visibility:visible}}
+
+/* One-line headings must never widen their column: they contribute no intrinsic
+   width, take the column's width, and the fit script scales the text to it. */
+[data-fit],:has(>[data-fit]){min-width:0}
+.footer-top>div:first-child{flex:1 1 auto}
+.mark-head{width:100%}

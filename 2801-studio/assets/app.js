@@ -319,8 +319,9 @@ function fitHeadings(){
     el.style.fontSize='';
     if(innerWidth<700)return;
     const avail=el.clientWidth;if(!avail)return;
-    const need=el.scrollWidth;
-    if(need>avail+1)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*avail/need*.985)+'px';
+    // Repeat a few times: parts that do not scale with the font (icons) need a second pass.
+    // The column can narrow as the text shrinks (flex reflow), so re-measure each pass.
+    for(let i=0;i<6&&el.scrollWidth>el.clientWidth+1;i++)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*el.clientWidth/el.scrollWidth*.985)+'px';
   });
   window.ScrollTrigger?.refresh();
 }
@@ -368,6 +369,10 @@ qa('[data-split]').forEach(el=>{
     scrollTrigger:inHero?null:{trigger:el,start:'top 88%',once:true}
   });
 });
+
+// Splitting into masked words changes widths slightly: fit the headings again.
+fitHeadings();
+addEventListener('load',fitHeadings);
 
 // Images sit slightly oversized and drift against the scroll.
 if(animate){
