@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root, 'dist');
@@ -331,10 +332,13 @@ function footer(c) {
   return `<footer class="footer"><div class="footer-top"><div><p class="eyebrow">${e(t.getInTouch)}</p><a class="footer-cta" data-split href="${pageBase}contact/index.html">${t.footerCta} <span>↗</span></a></div><div class="footer-links"><a href="${pageBase}projects/index.html">${e(t.work)}</a><a href="${pageBase}studio/index.html">${e(t.studio)}</a><a href="${e(studio.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>${studio.email ? `<a href="mailto:${e(studio.email)}">${e(studio.email)}</a>` : ''}${studio.phone ? `<a href="tel:${e(studio.phone.replace(/\s/g, ''))}">${e(studio.phone)}</a>` : ''}<p>${e(copy.address || copy.location)}</p></div></div><div class="footer-bottom"><a href="${pageBase}index.html" class="brand" aria-label="${e(t.homeLabel)}">${logo}</a><span>© ${new Date().getFullYear()} 2801 Studio</span><a href="#top">${e(t.backToTop)}</a></div></footer>`;
 }
 
+// Cache-busting token that changes whenever the shipped CSS or JS changes.
+const assetVersion = createHash('sha1').update(await Promise.all(['assets/style.css', 'assets/app.js', 'assets/helmet.js'].map(f => fs.readFile(path.join(root, f))).flat()).then(b => Buffer.concat(b))).digest('hex').slice(0, 10);
+
 function shell(c, {title, desc, active, hero = false, body, page = '', three = false}) {
   const {t, lang, assetBase} = c;
   const pageAttr = page ? ` class="page-${e(page)}" data-page="${e(page)}"` : '';
-  const v = '20261202b';
+  const v = assetVersion;
   const motion = `<script defer src="${assetBase}assets/vendor/lenis.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/gsap.min.js?v=${v}"></script><script defer src="${assetBase}assets/vendor/ScrollTrigger.min.js?v=${v}"></script>`;
   return `<!DOCTYPE html><html lang="${lang}" class="lang-${lang}" data-theme="dark"><head><script>document.documentElement.classList.add('js');try{var theme=localStorage.getItem('2801-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} | 2801 Studio</title><meta name="description" content="${e(desc)}"><meta name="theme-color" content="#121311"><meta property="og:title" content="${e(title)} | 2801 Studio"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${assetBase}assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="${e(c.alt('en'))}"><link rel="alternate" hreflang="sq" href="${e(c.alt('sq'))}"><link rel="alternate" hreflang="x-default" href="${e(c.alt('sq'))}"><link rel="icon" href="${assetBase}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${assetBase}assets/style.css?v=${v}">${motion}<script defer src="${assetBase}assets/app.js?v=${v}"></script>${three ? `<script type="importmap">{"imports":{"three":"${assetBase || './'}assets/vendor/three/build/three.module.min.js"}}</script><link rel="modulepreload" href="${assetBase}assets/vendor/three/build/three.module.min.js"><script type="module" src="${assetBase}assets/helmet.js?v=${v}"></script>` : ''}${studio.demo ? '<meta name="robots" content="noindex,nofollow">' : ''}</head><body id="top"${pageAttr}><a class="skip" href="#main">${e(t.skip)}</a>${header(c, active, hero)}<main id="main">${body}</main>${footer(c)}<div class="page-wipe" aria-hidden="true"></div></body></html>`;
 }
