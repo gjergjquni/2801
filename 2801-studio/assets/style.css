@@ -397,3 +397,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .mk-words{opacity:calc((1 - clamp(0,calc((var(--p) - .34) * 10),1)) * .9)}
 .mk-s1,.mk-s2,.mk-s3,.mk-stage figcaption{transition:opacity .35s linear,transform .35s linear}
 @media(max-width:800px){.mark-story{height:720vh}}
+
+/* —— Principles: the pinned frame always fits one screen, text included —— */
+.principles:not(.is-native) .pr-pin{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4svh,56px) 0;box-sizing:border-box}
+.principles:not(.is-native) .pr-head{margin-bottom:clamp(18px,3.4svh,48px);gap:16px 30px}
+.principles:not(.is-native) .pr-head h2{font-size:clamp(30px,min(4.6vw,7.4svh),78px)}
+.principles:not(.is-native) .pr-card{width:min(36vw,calc((100svh - 400px) * 1.6),640px)}
+.principles:not(.is-native) .pr-copy{margin-top:clamp(10px,1.8svh,20px);padding-top:clamp(10px,1.8svh,20px)}
+.principles:not(.is-native) .pr-copy p{font-size:clamp(17px,min(1.6vw,2.7svh),27px)}
