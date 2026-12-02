@@ -99,5 +99,27 @@
     }
   ],
   "stripImage": "assets/images/projects/id-penthouse/01.webp",
-  "aboutImage": "assets/images/projects/kisha-dugajeve/03.webp"
+  "aboutImage": "assets/images/projects/kisha-dugajeve/03.webp",
+  "hero": [
+    {
+      "slug": "shtepi-banimi-rr",
+      "image": "assets/images/projects/shtepi-banimi-rr/02.webp"
+    },
+    {
+      "slug": "kisha-dugajeve",
+      "image": "assets/images/projects/kisha-dugajeve/07.webp"
+    },
+    {
+      "slug": "gh-villa",
+      "image": "assets/images/projects/gh-villa/01.webp"
+    },
+    {
+      "slug": "shtepi-banimi-er",
+      "image": "assets/images/projects/shtepi-banimi-er/01.webp"
+    },
+    {
+      "slug": "vg-house",
+      "image": "assets/images/projects/vg-house/01.webp"
+    }
+  ]
 }
