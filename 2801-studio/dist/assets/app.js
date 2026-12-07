@@ -505,6 +505,8 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
 
   const coverImg=q('.project-cover-img',project);
+  // Projects marked heroFit: contain show their whole photo, so no zoom.
+  const contain=project.classList.contains('hero-contain');
   const words=qa('.project-title .word>span',project);
   const cue=q('.project-scroll-cue',project);
   const info=q('.detail-info',project);
@@ -515,8 +517,8 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
 
   // Opening beat when landing on project
   gsap.fromTo(coverImg,
-    {scale:1.28,filter:'brightness(0.35)'},
-    {scale:1.16,filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
+    contain?{filter:'brightness(0.35)'}:{scale:1.28,filter:'brightness(0.35)'},
+    contain?{filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}:{scale:1.16,filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
   );
   gsap.to(words,{y:'0%',stagger:.08,duration:1.1,ease:'power4.out',delay:.2});
 
@@ -529,7 +531,7 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
     }
   });
   heroTl
-    .fromTo(coverImg,{scale:1.16,filter:'brightness(0.55)'},{scale:1,filter:'brightness(0.82)',ease:'none',duration:1},0)
+    .fromTo(coverImg,contain?{filter:'brightness(0.55)'}:{scale:1.16,filter:'brightness(0.55)'},contain?{filter:'brightness(0.82)',ease:'none',duration:1}:{scale:1,filter:'brightness(0.82)',ease:'none',duration:1},0)
     .to(cue,{opacity:0,ease:'none',duration:.25},0.5);
 
   gsap.to(info,{
