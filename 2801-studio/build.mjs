@@ -27,7 +27,8 @@ const img = (base, src, alt, cls = '', eager = false, attrs = '', defer = false)
   let extra = attrs;
   if (/style="/.test(extra)) { extra = extra.replace('style="', `style="${style}`); style = ''; }
   const srcset = `${u(b + '-m.avif')} 1200w, ${u(b + '-l.avif')} 1600w, ${u(b + '.avif')} ${m.w}w`;
-  const sizes = eager || defer ? '100vw' : '(max-width: 800px) 100vw, 60vw';
+  // Full-screen heroes on a portrait phone show a tall slice of a wide photo: ask for the largest file so it stays sharp.
+  const sizes = eager || defer ? '(orientation: portrait) 220vh, 100vw' : '(max-width: 800px) 100vw, 60vw';
   const s = defer ? `data-srcset="${srcset}"` : `srcset="${srcset}"`;
   const fallback = defer ? `data-src="${u(b + '-m.webp')}"` : `src="${u(b + '-m.webp')}"`;
   const h = Math.round(m.h * 1200 / m.w);
