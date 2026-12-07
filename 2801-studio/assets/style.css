@@ -569,3 +569,6 @@ html,html.lenis{scroll-behavior:auto!important}
 .hero-contain .project-hero-shade{z-index:2}
 .hero-contain .project-cover::before{filter:blur(42px) brightness(.68) saturate(1.2)}
 .hero-contain .project-cover::after{background:linear-gradient(90deg,#0c0d0be6 0%,#0c0d0b80 14%,#0c0d0b00 36%,#0c0d0b00 64%,#0c0d0b80 86%,#0c0d0be6 100%)}
+/* Thin feather only at the photo's own edges */
+.hero-contain .project-cover-img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(0deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(0deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
+.hero-contain .project-cover::after{background:linear-gradient(90deg,#0c0d0bd9 0%,#0c0d0b00 22%,#0c0d0b00 78%,#0c0d0bd9 100%)}
