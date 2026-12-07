@@ -578,3 +578,15 @@ html,html.lenis{scroll-behavior:auto!important}
   .project-grid{column-gap:clamp(20px,3vw,64px)}
   .project-card{max-width:min(900px,calc(94svh * var(--r,.8)))}
 }
+
+/* —— Portrait phones: wide hero photos pan slowly across, so the whole building is seen —— */
+@media (orientation: portrait) and (max-width: 900px){
+  .hero-image.active img{animation:hero-pan 6s cubic-bezier(.45,0,.55,1) both}
+  .hero-progress i.running{animation-duration:6s}
+  .project-cover-img{animation:hero-pan-loop 16s cubic-bezier(.45,0,.55,1) infinite alternate}
+}
+@keyframes hero-pan{from{object-position:0% 50%}to{object-position:100% 50%}}
+@keyframes hero-pan-loop{from{object-position:0% 50%}to{object-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.hero-image.active img,.project-cover-img{animation:none}}
+/* Phones: footer content aligns left (desktop centring only applies vertically) */
+@media(max-width:800px){.footer-top{align-items:flex-start}.footer-links{margin-left:0;padding-left:0}}

@@ -119,13 +119,15 @@ const hero=q('.hero');
 if(hero){
   const slides=qa('[data-slide]',hero),captions=qa('[data-caption]',hero),progress=q('.hero-progress i');
   let index=0,timer,playing=!reduce&&slides.length>1;
+  const portrait=matchMedia('(orientation: portrait) and (max-width: 900px)');
   function schedule(){
     clearTimeout(timer);
     progress?.classList.remove('running');
     if(playing&&!document.hidden){
       void progress.offsetWidth;
       progress.classList.add('running');
-      timer=setTimeout(()=>go(index+1),3500);
+      // Portrait phones pan across each wide photo, so give every slide the length of its pan.
+      timer=setTimeout(()=>go(index+1),portrait.matches?6000:3500);
     }
   }
   const loadSlide=s=>{
