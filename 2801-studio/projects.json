@@ -23,16 +23,19 @@
     },
     "cover": "assets/images/projects/shtepi-banimi-rr/02.webp",
     "gallery": [
-      "assets/images/projects/shtepi-banimi-rr/02.webp",
-      "assets/images/projects/shtepi-banimi-rr/01.webp",
-      "assets/images/projects/shtepi-banimi-rr/03.webp",
-      "assets/images/projects/shtepi-banimi-rr/04.webp",
-      "assets/images/projects/shtepi-banimi-rr/05.webp",
-      "assets/images/projects/shtepi-banimi-rr/06.webp",
-      "assets/images/projects/shtepi-banimi-rr/07.webp",
-      "assets/images/projects/shtepi-banimi-rr/08.webp",
-      "assets/images/projects/shtepi-banimi-rr/09.webp",
-      "assets/images/projects/shtepi-banimi-rr/10.webp"
+      "assets/images/projects/shtepi-banimi-rr/post01.webp",
+      "assets/images/projects/shtepi-banimi-rr/post02.webp",
+      "assets/images/projects/shtepi-banimi-rr/post03.webp",
+      "assets/images/projects/shtepi-banimi-rr/post04.webp",
+      "assets/images/projects/shtepi-banimi-rr/post05.webp",
+      "assets/images/projects/shtepi-banimi-rr/post06.webp",
+      "assets/images/projects/shtepi-banimi-rr/post07.webp",
+      "assets/images/projects/shtepi-banimi-rr/post08.webp",
+      "assets/images/projects/shtepi-banimi-rr/post09.webp",
+      "assets/images/projects/shtepi-banimi-rr/post10.webp",
+      "assets/images/projects/shtepi-banimi-rr/post11.webp",
+      "assets/images/projects/shtepi-banimi-rr/post12.webp",
+      "assets/images/projects/shtepi-banimi-rr/post13.webp"
     ],
     "featured": true,
     "demo": false,
@@ -93,14 +96,16 @@
     },
     "cover": "assets/images/projects/kisha-dugajeve/01.webp",
     "gallery": [
-      "assets/images/projects/kisha-dugajeve/01.webp",
-      "assets/images/projects/kisha-dugajeve/02.webp",
-      "assets/images/projects/kisha-dugajeve/03.webp",
-      "assets/images/projects/kisha-dugajeve/04.webp",
-      "assets/images/projects/kisha-dugajeve/05.webp",
-      "assets/images/projects/kisha-dugajeve/06.webp",
-      "assets/images/projects/kisha-dugajeve/07.webp",
-      "assets/images/projects/kisha-dugajeve/08.webp"
+      "assets/images/projects/kisha-dugajeve/post01.webp",
+      "assets/images/projects/kisha-dugajeve/post02.webp",
+      "assets/images/projects/kisha-dugajeve/post03.webp",
+      "assets/images/projects/kisha-dugajeve/post04.webp",
+      "assets/images/projects/kisha-dugajeve/post05.webp",
+      "assets/images/projects/kisha-dugajeve/post06.webp",
+      "assets/images/projects/kisha-dugajeve/post07.webp",
+      "assets/images/projects/kisha-dugajeve/post08.webp",
+      "assets/images/projects/kisha-dugajeve/post09.webp",
+      "assets/images/projects/kisha-dugajeve/post10.webp"
     ],
     "featured": true,
     "demo": false,
@@ -130,11 +135,12 @@
     },
     "cover": "assets/images/projects/shtepi-banimi-er/01.webp",
     "gallery": [
-      "assets/images/projects/shtepi-banimi-er/01.webp",
-      "assets/images/projects/shtepi-banimi-er/02.webp",
-      "assets/images/projects/shtepi-banimi-er/03.webp",
-      "assets/images/projects/shtepi-banimi-er/04.webp",
-      "assets/images/projects/shtepi-banimi-er/05.webp"
+      "assets/images/projects/shtepi-banimi-er/post01.webp",
+      "assets/images/projects/shtepi-banimi-er/post02.webp",
+      "assets/images/projects/shtepi-banimi-er/post03.webp",
+      "assets/images/projects/shtepi-banimi-er/post04.webp",
+      "assets/images/projects/shtepi-banimi-er/post05.webp",
+      "assets/images/projects/shtepi-banimi-er/post06.webp"
     ],
     "featured": true,
     "demo": false,
@@ -156,11 +162,11 @@
     },
     "cover": "assets/images/projects/gh-villa/01.webp",
     "gallery": [
-      "assets/images/projects/gh-villa/01.webp",
-      "assets/images/projects/gh-villa/02.webp",
-      "assets/images/projects/gh-villa/03.webp",
-      "assets/images/projects/gh-villa/04.webp",
-      "assets/images/projects/gh-villa/05.webp"
+      "assets/images/projects/gh-villa/post01.webp",
+      "assets/images/projects/gh-villa/post02.webp",
+      "assets/images/projects/gh-villa/post03.webp",
+      "assets/images/projects/gh-villa/post04.webp",
+      "assets/images/projects/gh-villa/post05.webp"
     ],
     "featured": true,
     "demo": false,
@@ -189,9 +195,9 @@
     },
     "cover": "assets/images/projects/shtepi-banimi-lk/01.webp",
     "gallery": [
-      "assets/images/projects/shtepi-banimi-lk/01.webp",
-      "assets/images/projects/shtepi-banimi-lk/02.webp",
-      "assets/images/projects/shtepi-banimi-lk/03.webp"
+      "assets/images/projects/shtepi-banimi-lk/post01.webp",
+      "assets/images/projects/shtepi-banimi-lk/post02.webp",
+      "assets/images/projects/shtepi-banimi-lk/post03.webp"
     ],
     "featured": false,
     "demo": false,
@@ -213,14 +219,14 @@
     },
     "cover": "assets/images/projects/id-penthouse/01.webp",
     "gallery": [
-      "assets/images/projects/id-penthouse/01.webp",
-      "assets/images/projects/id-penthouse/02.webp",
-      "assets/images/projects/id-penthouse/03.webp",
-      "assets/images/projects/id-penthouse/04.webp",
-      "assets/images/projects/id-penthouse/05.webp",
-      "assets/images/projects/id-penthouse/06.webp",
-      "assets/images/projects/id-penthouse/07.webp",
-      "assets/images/projects/id-penthouse/08.webp"
+      "assets/images/projects/id-penthouse/post01.webp",
+      "assets/images/projects/id-penthouse/post02.webp",
+      "assets/images/projects/id-penthouse/post03.webp",
+      "assets/images/projects/id-penthouse/post04.webp",
+      "assets/images/projects/id-penthouse/post05.webp",
+      "assets/images/projects/id-penthouse/post06.webp",
+      "assets/images/projects/id-penthouse/post07.webp",
+      "assets/images/projects/id-penthouse/post08.webp"
     ],
     "featured": false,
     "demo": false,
@@ -241,10 +247,10 @@
     },
     "cover": "assets/images/projects/vg-house/01.webp",
     "gallery": [
-      "assets/images/projects/vg-house/01.webp",
-      "assets/images/projects/vg-house/02.webp",
-      "assets/images/projects/vg-house/03.webp",
-      "assets/images/projects/vg-house/04.webp"
+      "assets/images/projects/vg-house/post01.webp",
+      "assets/images/projects/vg-house/post02.webp",
+      "assets/images/projects/vg-house/post03.webp",
+      "assets/images/projects/vg-house/post04.webp"
     ],
     "featured": false,
     "demo": false,
@@ -265,13 +271,13 @@
     },
     "cover": "assets/images/projects/md-interior/01.webp",
     "gallery": [
-      "assets/images/projects/md-interior/01.webp",
-      "assets/images/projects/md-interior/02.webp",
-      "assets/images/projects/md-interior/03.webp",
-      "assets/images/projects/md-interior/04.webp",
-      "assets/images/projects/md-interior/05.webp",
-      "assets/images/projects/md-interior/06.webp",
-      "assets/images/projects/md-interior/07.webp"
+      "assets/images/projects/md-interior/post01.webp",
+      "assets/images/projects/md-interior/post02.webp",
+      "assets/images/projects/md-interior/post03.webp",
+      "assets/images/projects/md-interior/post04.webp",
+      "assets/images/projects/md-interior/post05.webp",
+      "assets/images/projects/md-interior/post06.webp",
+      "assets/images/projects/md-interior/post07.webp"
     ],
     "featured": false,
     "demo": false,
@@ -292,9 +298,9 @@
     },
     "cover": "assets/images/projects/sgb-house/01.webp",
     "gallery": [
-      "assets/images/projects/sgb-house/01.webp",
-      "assets/images/projects/sgb-house/02.webp",
-      "assets/images/projects/sgb-house/03.webp"
+      "assets/images/projects/sgb-house/post01.webp",
+      "assets/images/projects/sgb-house/post02.webp",
+      "assets/images/projects/sgb-house/post03.webp"
     ],
     "featured": false,
     "demo": false,
@@ -315,10 +321,10 @@
     },
     "cover": "assets/images/projects/zyre-shitjeje/01.webp",
     "gallery": [
-      "assets/images/projects/zyre-shitjeje/01.webp",
-      "assets/images/projects/zyre-shitjeje/02.webp",
-      "assets/images/projects/zyre-shitjeje/03.webp",
-      "assets/images/projects/zyre-shitjeje/04.webp"
+      "assets/images/projects/zyre-shitjeje/post01.webp",
+      "assets/images/projects/zyre-shitjeje/post02.webp",
+      "assets/images/projects/zyre-shitjeje/post03.webp",
+      "assets/images/projects/zyre-shitjeje/post04.webp"
     ],
     "featured": false,
     "demo": false,
@@ -339,10 +345,20 @@
     },
     "cover": "assets/images/projects/vila-druri/01.webp",
     "gallery": [
-      "assets/images/projects/vila-druri/01.webp",
-      "assets/images/projects/vila-druri/02.webp",
-      "assets/images/projects/vila-druri/03.webp",
-      "assets/images/projects/vila-druri/04.webp"
+      "assets/images/projects/vila-druri/post01.webp",
+      "assets/images/projects/vila-druri/post02.webp",
+      "assets/images/projects/vila-druri/post03.webp",
+      "assets/images/projects/vila-druri/post04.webp",
+      "assets/images/projects/vila-druri/post05.webp",
+      "assets/images/projects/vila-druri/post06.webp",
+      "assets/images/projects/vila-druri/post07.webp",
+      "assets/images/projects/vila-druri/post08.webp",
+      "assets/images/projects/vila-druri/post09.webp",
+      "assets/images/projects/vila-druri/post10.webp",
+      "assets/images/projects/vila-druri/post11.webp",
+      "assets/images/projects/vila-druri/post12.webp",
+      "assets/images/projects/vila-druri/post13.webp",
+      "assets/images/projects/vila-druri/post14.webp"
     ],
     "featured": false,
     "demo": false,

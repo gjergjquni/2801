@@ -62,4 +62,30 @@ for i in range(1, 7):
             v.save(base + suffix + '.webp', 'WEBP', quality=84, method=6)
     manifest['objekt-rezidencial-kline'].append({'src': f'objekt-rezidencial-kline/post{i:02d}.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'post': True})
     print('post', i)
+# Every other project: its original Facebook posts, unchanged, as the gallery.
+POSTS = {
+    'shtepi-banimi-rr': [('25', 6), ('24', 1), ('23', 6)],
+    'kisha-dugajeve': [('31', 3), ('29', 6), ('30', 1)],
+    'shtepi-banimi-er': [('28', 4), ('26', 1), ('27', 1)],
+    'shtepi-banimi-lk': [('22', 1), ('21', 1), ('20', 1)],
+    'gh-villa': [('07', 5)], 'vg-house': [('08', 4)], 'sgb-house': [('06', 3)],
+    'id-penthouse': [('04', 8)], 'md-interior': [('03', 7)], 'zyre-shitjeje': [('05', 4)],
+    'vila-druri': [('02', 14)],
+}
+for slug, posts in POSTS.items():
+    manifest[slug] = [e for e in manifest[slug] if not e.get('post')]
+    k = 0
+    for post, count in posts:
+        folder = next(d for d in os.listdir(SRC) if d.startswith(post + ' '))
+        for n in range(1, count + 1):
+            k += 1
+            im = Image.open(os.path.join(SRC, folder, f'{n:02d}.jpg')).convert('RGB')
+            base = os.path.join(OUT, slug, f'post{k:02d}')
+            for suffix, width in (('', im.width), ('-l', 1600), ('-m', 1200)):
+                v = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+                v.save(base + suffix + '.avif', 'AVIF', quality=66, speed=7)
+                if suffix == '-m':
+                    v.save(base + suffix + '.webp', 'WEBP', quality=84, method=4)
+            manifest[slug].append({'src': f'{slug}/post{k:02d}.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'post': True})
+    print(slug, k)
 json.dump(manifest, open(manifest_path, 'w'), indent=1)
