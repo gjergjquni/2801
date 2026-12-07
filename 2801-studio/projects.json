@@ -60,13 +60,14 @@
       "en": "Ground + 2 floors + attic · 12 apartments",
       "sq": "P+2K · 12 banesa"
     },
-    "cover": "assets/images/projects/objekt-rezidencial-kline/05.webp",
+    "cover": "assets/images/projects/objekt-rezidencial-kline/01.webp",
     "gallery": [
-      "assets/images/projects/objekt-rezidencial-kline/01.webp",
-      "assets/images/projects/objekt-rezidencial-kline/02.webp",
-      "assets/images/projects/objekt-rezidencial-kline/03.webp",
-      "assets/images/projects/objekt-rezidencial-kline/04.webp",
-      "assets/images/projects/objekt-rezidencial-kline/05.webp"
+      "assets/images/projects/objekt-rezidencial-kline/post01.webp",
+      "assets/images/projects/objekt-rezidencial-kline/post02.webp",
+      "assets/images/projects/objekt-rezidencial-kline/post03.webp",
+      "assets/images/projects/objekt-rezidencial-kline/post04.webp",
+      "assets/images/projects/objekt-rezidencial-kline/post05.webp",
+      "assets/images/projects/objekt-rezidencial-kline/post06.webp"
     ],
     "featured": true,
     "demo": false,
