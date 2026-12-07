@@ -526,9 +526,16 @@ html,html.lenis{scroll-behavior:auto!important}
 /* —— Project cards: vertical 4:5, like the studio's Facebook thumbnails —— */
 .card-image,.editorial .project-card:nth-child(even) .card-image{aspect-ratio:4/5}
 .project-grid{gap:clamp(36px,4.5vw,80px) clamp(16px,2.2vw,36px)}
-@media(min-width:1100px){
-  .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .project-grid.editorial{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .editorial .project-card:nth-child(even){padding-top:clamp(40px,5vw,96px)}
+/* Two columns descending in a zigzag: each card arrives on its own as you scroll. */
+@media(min-width:501px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,6vw,120px);row-gap:clamp(48px,8vw,140px)}
+  .project-card{width:100%;max-width:min(620px,72svh)}
+  .project-grid .project-card:nth-child(odd){justify-self:start}
+  .project-grid .project-card:nth-child(even){justify-self:end;padding-top:clamp(120px,22vw,420px)}
 }
-@media(min-width:501px) and (max-width:1099px){.editorial .project-card:nth-child(even){padding-top:clamp(30px,6vw,70px)}}
+
+/* —— Principles show the studio's own 4:5 advice posts, whole —— */
+.pr-img.is-thumb{aspect-ratio:4/5}
+.pr-img.is-thumb img{transform:none!important}
+.principles:not(.is-native) .pr-card:has(.is-thumb){width:min(30vw,calc((100svh - 330px) * .8),520px)}
+.principles.is-native .pr-card:has(.is-thumb){width:min(78vw,440px)}
