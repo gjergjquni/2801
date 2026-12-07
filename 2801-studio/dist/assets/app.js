@@ -438,8 +438,8 @@ if(cine&&animate){
 const pr=q('.principles');
 if(pr){
   const track=q('.pr-track',pr),bar=q('.pr-progress i',pr);
-  const wide=matchMedia('(min-width:801px)').matches;
-  if(animate&&wide&&track){
+  // Same behaviour on every screen: vertical scroll drives the sideways track while the section is pinned.
+  if(animate&&track){
     const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
     G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),pin:q('.pr-pin',pr),scrub:1,invalidateOnRefresh:true,onUpdate:st=>{if(bar)bar.style.transform=`scaleX(${st.progress})`}}});
     qa('.pr-img:not(.is-thumb) img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));

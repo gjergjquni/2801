@@ -590,3 +590,15 @@ html,html.lenis{scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){.hero-image.active img,.project-cover-img{animation:none}}
 /* Phones: footer content aligns left (desktop centring only applies vertically) */
 @media(max-width:800px){.footer-top{align-items:flex-start}.footer-links{margin-left:0;padding-left:0}}
+
+/* —— Principles on phones: pinned sideways scroll like on laptops, sized to fit one screen —— */
+@media(max-width:800px){
+  .principles:not(.is-native) .pr-pin{padding:clamp(16px,3svh,32px) 0;min-height:0}
+  .principles:not(.is-native) .pr-head{grid-template-columns:1fr;gap:10px;margin-bottom:clamp(14px,2.6svh,28px)}
+  .principles:not(.is-native) .pr-head h2{font-size:clamp(24px,6.6vw,34px)}
+  .principles:not(.is-native) .pr-progress{display:block}
+  .principles:not(.is-native) .pr-track{gap:14px}
+  .principles:not(.is-native) .pr-card:has(.is-thumb){width:min(74vw,calc((100svh - 300px) * .8),420px)}
+  .principles:not(.is-native) .pr-copy{grid-template-columns:26px 1fr;gap:8px;margin-top:10px;padding-top:10px}
+  .principles:not(.is-native) .pr-copy p{font-size:clamp(14px,3.9vw,17px);line-height:1.3;max-width:none}
+}
