@@ -121,40 +121,33 @@
   {
    "src": "shtepi-banimi-er/01.webp",
    "w": 2400,
-   "h": 1440,
-   "fx": 44,
-   "fy": 58
-  },
-  {
-   "src": "shtepi-banimi-er/02.webp",
-   "w": 2400,
    "h": 1044,
    "fx": 47,
    "fy": 44
   },
   {
-   "src": "shtepi-banimi-er/03.webp",
+   "src": "shtepi-banimi-er/02.webp",
    "w": 2400,
    "h": 1441,
    "fx": 46,
    "fy": 47
   },
   {
-   "src": "shtepi-banimi-er/04.webp",
+   "src": "shtepi-banimi-er/03.webp",
    "w": 2400,
    "h": 1638,
    "fx": 43,
    "fy": 43
   },
   {
-   "src": "shtepi-banimi-er/05.webp",
+   "src": "shtepi-banimi-er/04.webp",
    "w": 2400,
    "h": 1462,
    "fx": 44,
    "fy": 39
   },
   {
-   "src": "shtepi-banimi-er/06.webp",
+   "src": "shtepi-banimi-er/05.webp",
    "w": 2400,
    "h": 1462,
    "fx": 43,

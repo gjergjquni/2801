@@ -107,15 +107,12 @@
     },
     {
       "slug": "kisha-dugajeve",
-      "image": "assets/images/projects/kisha-dugajeve/07.webp"
+      "image": "assets/images/projects/kisha-dugajeve/07.webp",
+      "position": "50% 0%"
     },
     {
       "slug": "gh-villa",
       "image": "assets/images/projects/gh-villa/01.webp"
-    },
-    {
-      "slug": "shtepi-banimi-er",
-      "image": "assets/images/projects/shtepi-banimi-er/01.webp"
     },
     {
       "slug": "vg-house",
