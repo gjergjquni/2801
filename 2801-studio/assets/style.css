@@ -542,3 +542,6 @@ html,html.lenis{scroll-behavior:auto!important}
 
 /* —— Phase 3: the original stacked logo (mark + 2801 + Architecture Studio) —— */
 .mk-stacked{display:block;width:72%;aspect-ratio:830/938;background:#f3f1eb;-webkit-mask:url("logo-stacked.png") center/contain no-repeat;mask:url("logo-stacked.png") center/contain no-repeat}
+
+/* Hero zoom anchors at the top, so any crop falls on the ground, never on roofs or the sky */
+.hero-cine .hero-images{transform-origin:50% 0%}
