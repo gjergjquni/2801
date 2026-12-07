@@ -107,7 +107,8 @@
     },
     {
       "slug": "kisha-dugajeve",
-      "image": "assets/images/projects/kisha-dugajeve/07.webp"
+      "image": "assets/images/projects/kisha-dugajeve/07.webp",
+      "position": "50% 0%"
     },
     {
       "slug": "gh-villa",

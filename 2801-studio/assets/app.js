@@ -4,8 +4,6 @@ const qa=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-// Full-screen photos are shown whole; the space around them is a blurred, dimmed copy.
-const fillBehind=(holder,im)=>{if(holder&&im?.currentSrc)holder.style.setProperty('--bg',`url("${im.currentSrc}")`)};
 const imgReady=im=>(im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})})).then(()=>im.decode?im.decode().catch(()=>{}):0);
 
 /* —— Preloader: first visit per session. Holds at least 1.5s, at most 4s,
@@ -107,7 +105,7 @@ if('IntersectionObserver'in window){
 // A single entrance sequence gives the homepage a deliberate opening rhythm.
 if(!reduce&&window.gsap&&q('.hero')){
   const opening=gsap.timeline({defaults:{ease:'power3.out'}});
-  opening.from('.hero-image.active img',{opacity:0,duration:1.4},0)
+  opening.from('.hero-image.active img',{scale:1.08,duration:1.5},0)
     .from('.hero-shade',{opacity:0,duration:1.1},0)
     .from('.header.over .brand, .header.over .desktop-nav, .header.over .header-tools',{
       y:-18,opacity:0,duration:.8,stagger:.08
@@ -137,7 +135,7 @@ if(hero){
       if(so?.dataset.srcset){so.srcset=so.dataset.srcset;so.removeAttribute('data-srcset')}
       im.src=im.dataset.src;im.removeAttribute('data-src');
     }
-    return imgReady(im).then(()=>fillBehind(s,im));
+    return imgReady(im);
   };
   async function go(n){
     const next=(n+slides.length)%slides.length;
@@ -154,7 +152,6 @@ if(hero){
   document.addEventListener('visibilitychange',schedule);
   slides.forEach((s,i)=>s.setAttribute('aria-hidden',String(i!==0)));
   captions.forEach((s,i)=>s.hidden=i!==0);
-  loadSlide(slides[0]);
   window.__plDone.then(()=>{loadSlide(slides[1]);schedule()});
   let start;
   hero.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
@@ -429,7 +426,7 @@ const cine=q('.hero-cine');
 if(cine&&animate){
   const imgs=q('.hero-images',cine);
   G.timeline({scrollTrigger:{trigger:cine,start:'top top',end:'bottom bottom',scrub:true}})
-    .fromTo(imgs,{filter:'brightness(.62)'},{filter:'brightness(.9)',ease:'none',duration:1},0)
+    .fromTo(imgs,{scale:1.06,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
     .to(q('.project-scroll-cue',cine),{opacity:0,ease:'none',duration:.2},.1)
     .to(q('.hero-bottom',cine),{opacity:0,y:-30,ease:'none',duration:.35},.3)
     .to(q('.hero-center',cine),{opacity:0,y:-80,ease:'none',duration:.4},.6);
@@ -502,9 +499,6 @@ if(archive&&index&&grid){
   }
 }
 
-const pcImg=q('.project-cover-img');
-if(pcImg)imgReady(pcImg).then(()=>fillBehind(pcImg.closest('.project-cover'),pcImg));
-
 /* —— Project cinematic —— */
 const project=q('[data-project]');
 if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
@@ -521,8 +515,8 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
 
   // Opening beat when landing on project
   gsap.fromTo(coverImg,
-    {filter:'brightness(0.35)'},
-    {filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
+    {scale:1.28,filter:'brightness(0.35)'},
+    {scale:1.16,filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
   );
   gsap.to(words,{y:'0%',stagger:.08,duration:1.1,ease:'power4.out',delay:.2});
 
@@ -535,7 +529,7 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
     }
   });
   heroTl
-    .fromTo(coverImg,{filter:'brightness(0.55)'},{filter:'brightness(0.82)',ease:'none',duration:1},0)
+    .fromTo(coverImg,{scale:1.16,filter:'brightness(0.55)'},{scale:1,filter:'brightness(0.82)',ease:'none',duration:1},0)
     .to(cue,{opacity:0,ease:'none',duration:.25},0.5);
 
   gsap.to(info,{
