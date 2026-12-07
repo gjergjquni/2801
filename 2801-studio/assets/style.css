@@ -572,3 +572,9 @@ html,html.lenis{scroll-behavior:auto!important}
 /* Thin feather only at the photo's own edges */
 .hero-contain .project-cover-img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(0deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(0deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
 .hero-contain .project-cover::after{background:linear-gradient(90deg,#0c0d0bd9 0%,#0c0d0b00 22%,#0c0d0b00 78%,#0c0d0bd9 100%)}
+
+/* Bigger cards, less empty space between the two columns */
+@media(min-width:501px){
+  .project-grid{column-gap:clamp(20px,3vw,64px)}
+  .project-card{max-width:min(900px,calc(94svh * var(--r,.8)))}
+}
