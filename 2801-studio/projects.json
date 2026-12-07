@@ -60,14 +60,13 @@
       "en": "Ground + 2 floors + attic · 12 apartments",
       "sq": "P+2K · 12 banesa"
     },
-    "cover": "assets/images/projects/objekt-rezidencial-kline/01.webp",
+    "cover": "assets/images/projects/objekt-rezidencial-kline/05.webp",
     "gallery": [
       "assets/images/projects/objekt-rezidencial-kline/01.webp",
-      "assets/images/projects/objekt-rezidencial-kline/05.webp",
       "assets/images/projects/objekt-rezidencial-kline/02.webp",
       "assets/images/projects/objekt-rezidencial-kline/03.webp",
       "assets/images/projects/objekt-rezidencial-kline/04.webp",
-      "assets/images/projects/objekt-rezidencial-kline/06.webp"
+      "assets/images/projects/objekt-rezidencial-kline/05.webp"
     ],
     "featured": true,
     "demo": false,
@@ -75,8 +74,7 @@
       "sq": "12 banesa, të projektuara sipas standardeve bashkëkohore të jetesës. Planimetri të organizuara për jetesë komode: dritë natyrale, funksion dhe rrjedhë e qartë në çdo banesë. Një adresë e re ku dizajni takon komoditetin.",
       "en": "12 apartments designed to contemporary living standards. Floor plans organised for comfortable living: natural light, function and a clear flow in every apartment. A new address where design meets comfort."
     },
-    "thumb": "assets/images/projects/objekt-rezidencial-kline/thumb.webp",
-    "heroFit": "contain"
+    "thumb": "assets/images/projects/objekt-rezidencial-kline/thumb.webp"
   },
   {
     "slug": "kisha-dugajeve",
