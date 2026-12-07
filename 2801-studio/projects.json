@@ -75,7 +75,8 @@
       "sq": "12 banesa, të projektuara sipas standardeve bashkëkohore të jetesës. Planimetri të organizuara për jetesë komode: dritë natyrale, funksion dhe rrjedhë e qartë në çdo banesë. Një adresë e re ku dizajni takon komoditetin.",
       "en": "12 apartments designed to contemporary living standards. Floor plans organised for comfortable living: natural light, function and a clear flow in every apartment. A new address where design meets comfort."
     },
-    "thumb": "assets/images/projects/objekt-rezidencial-kline/thumb.webp"
+    "thumb": "assets/images/projects/objekt-rezidencial-kline/thumb.webp",
+    "heroFit": "contain"
   },
   {
     "slug": "kisha-dugajeve",
