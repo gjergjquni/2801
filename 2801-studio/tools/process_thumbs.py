@@ -49,4 +49,17 @@ for i, post in enumerate(PRINCIPLES, 1):
             v.save(base + suffix + '.webp', 'WEBP', quality=84, method=6)
     manifest['parimet'].append({'src': f'parimet/thumb{i:02d}.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'thumb': True})
     print('parimet', i, '←', folder)
+# Residential building: the six original Facebook posts, logo and all, as its gallery.
+manifest['objekt-rezidencial-kline'] = [e for e in manifest['objekt-rezidencial-kline'] if not e.get('post')]
+folder = next(d for d in os.listdir(SRC) if d.startswith('19 '))
+for i in range(1, 7):
+    im = Image.open(os.path.join(SRC, folder, f'{i:02d}.jpg')).convert('RGB')
+    base = os.path.join(OUT, 'objekt-rezidencial-kline', f'post{i:02d}')
+    for suffix, width in (('', im.width), ('-l', 1600), ('-m', 1200)):
+        v = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        v.save(base + suffix + '.avif', 'AVIF', quality=66, speed=6)
+        if suffix == '-m':
+            v.save(base + suffix + '.webp', 'WEBP', quality=84, method=6)
+    manifest['objekt-rezidencial-kline'].append({'src': f'objekt-rezidencial-kline/post{i:02d}.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'post': True})
+    print('post', i)
 json.dump(manifest, open(manifest_path, 'w'), indent=1)

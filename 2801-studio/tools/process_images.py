@@ -61,7 +61,7 @@ CAT_COVER = frac(.24, .1, 1, .93)
 CAT_PAGE = frac(.24, .42, 1, .95)
 
 projects = {
- 'objekt-rezidencial-kline': [('19', '04', TOPLOGO), ('19', '02', TOPLOGO), ('19', '03', TOPLOGO), ('19', '05', TOPLOGO), ('19', '06', frac(.03, .27, .97, .78))],
+ 'objekt-rezidencial-kline': [('19', '06', frac(.03, .27, .97, .78))],  # the post photos themselves go in via process_thumbs.py
  'kisha-dugajeve': [('29', '06', band), ('29', '01', COVER), ('29', '02', band), ('29', '03', band), ('29', '04', band), ('29', '05', band), ('31', '02', band), ('31', '03', band)],
  'shtepi-banimi-er': [('28', '02', band), ('28', '03', band), ('28', '04', band), ('26', '01', COVER), ('27', '01', COVER)],
  'shtepi-banimi-rr': [('25', '03', band), ('25', '02', band), ('25', '04', band), ('25', '05', band), ('25', '06', band), ('24', '01', COVER), ('23', '02', band), ('23', '03', band), ('23', '04', band), ('23', '06', band)],

@@ -3,34 +3,6 @@
   {
    "src": "objekt-rezidencial-kline/01.webp",
    "w": 2400,
-   "h": 2401,
-   "fx": 49,
-   "fy": 51
-  },
-  {
-   "src": "objekt-rezidencial-kline/02.webp",
-   "w": 2400,
-   "h": 2401,
-   "fx": 50,
-   "fy": 55
-  },
-  {
-   "src": "objekt-rezidencial-kline/03.webp",
-   "w": 2400,
-   "h": 2401,
-   "fx": 53,
-   "fy": 56
-  },
-  {
-   "src": "objekt-rezidencial-kline/04.webp",
-   "w": 2400,
-   "h": 2401,
-   "fx": 53,
-   "fy": 50
-  },
-  {
-   "src": "objekt-rezidencial-kline/05.webp",
-   "w": 2400,
    "h": 1630,
    "fx": 50,
    "fy": 46
@@ -42,6 +14,54 @@
    "fx": 50,
    "fy": 50,
    "thumb": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post01.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post02.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post03.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post04.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post05.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
+  },
+  {
+   "src": "objekt-rezidencial-kline/post06.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "post": true
   }
  ],
  "kisha-dugajeve": [
