@@ -35,4 +35,18 @@ for slug, post in THUMBS.items():
     entry = {'src': f'{slug}/thumb.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'thumb': True}
     manifest[slug] = [e for e in manifest[slug] if not e.get('thumb')] + [entry]
     print(slug, '←', folder, im.size)
+# Principles: the six advice posts, in the order the home page shows them.
+PRINCIPLES = ['36', '35', '33', '34', '32', '37']
+manifest['parimet'] = [e for e in manifest.get('parimet', []) if not e.get('thumb')]
+for i, post in enumerate(PRINCIPLES, 1):
+    folder = next(d for d in os.listdir(SRC) if d.startswith(post + ' '))
+    im = Image.open(os.path.join(SRC, folder, '01.jpg')).convert('RGB')
+    base = os.path.join(OUT, 'parimet', f'thumb{i:02d}')
+    for suffix, width in (('', im.width), ('-l', 1600), ('-m', 1200)):
+        v = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        v.save(base + suffix + '.avif', 'AVIF', quality=66, speed=6)
+        if suffix == '-m':
+            v.save(base + suffix + '.webp', 'WEBP', quality=84, method=6)
+    manifest['parimet'].append({'src': f'parimet/thumb{i:02d}.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'thumb': True})
+    print('parimet', i, '←', folder)
 json.dump(manifest, open(manifest_path, 'w'), indent=1)

@@ -440,7 +440,7 @@ if(pr){
   if(animate&&wide&&track){
     const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
     G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),pin:q('.pr-pin',pr),scrub:1,invalidateOnRefresh:true,onUpdate:st=>{if(bar)bar.style.transform=`scaleX(${st.progress})`}}});
-    qa('.pr-img img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));
+    qa('.pr-img:not(.is-thumb) img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));
   }else pr.classList.add('is-native');
 }
 

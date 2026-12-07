@@ -403,7 +403,7 @@ function principles(c) {
   const {t, lang, assetBase} = c;
   const items = studio.principles || [];
   if (!items.length) return '';
-  const cards = items.map((p, i) => `<li class="pr-card"><div class="pr-img">${img(assetBase, p.image, '')}</div><div class="pr-copy"><span class="pr-num">${num(i)}</span><p>${e(p[lang] || p.sq)}</p></div></li>`).join('');
+  const cards = items.map((p, i) => `<li class="pr-card"><div class="pr-img${media[p.image]?.thumb ? ' is-thumb' : ''}">${img(assetBase, p.image, p[lang] || p.sq)}</div><div class="pr-copy"><span class="pr-num">${num(i)}</span><p>${e(p[lang] || p.sq)}</p></div></li>`).join('');
   return `<section class="principles" aria-labelledby="pr-title"><div class="pr-pin"><div class="pr-head section"><p class="eyebrow">${e(t.principlesKicker)}</p><h2 id="pr-title" data-split data-fit>${t.principlesTitle}</h2><div class="pr-progress" aria-hidden="true"><i></i></div></div><ol class="pr-track">${cards}</ol></div></section>`;
 }
 

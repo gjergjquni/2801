@@ -581,6 +581,54 @@
    "h": 1389,
    "fx": 51,
    "fy": 41
+  },
+  {
+   "src": "parimet/thumb01.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
+  },
+  {
+   "src": "parimet/thumb02.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
+  },
+  {
+   "src": "parimet/thumb03.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
+  },
+  {
+   "src": "parimet/thumb04.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
+  },
+  {
+   "src": "parimet/thumb05.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
+  },
+  {
+   "src": "parimet/thumb06.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ]
 }
