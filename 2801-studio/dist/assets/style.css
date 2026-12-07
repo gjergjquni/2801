@@ -602,3 +602,16 @@ html,html.lenis{scroll-behavior:auto!important}
   .principles:not(.is-native) .pr-copy{grid-template-columns:26px 1fr;gap:8px;margin-top:10px;padding-top:10px}
   .principles:not(.is-native) .pr-copy p{font-size:clamp(14px,3.9vw,17px);line-height:1.3;max-width:none}
 }
+
+/* —— Phones: lighter, quicker motion so scrolling stays smooth —— */
+@media(max-width:800px){
+  .mark-sticky:after{animation:none;opacity:.05}                 /* static grain: no full-screen repaint every frame */
+  .js .reveal{transform:translateY(36px);transition:opacity .7s ease,transform 1s var(--expo)}
+  .js .project-card.reveal .card-image{transition:clip-path 1.05s var(--curtain)}
+  .js .project-card.reveal .card-image img,.js .studio-image.reveal img,.js .about-image.reveal img{transform:scale(1.1);transition:transform 1.3s var(--expo),clip-path 1.05s var(--curtain)}
+  .page-project .gallery-button.is-in{transition:clip-path .8s cubic-bezier(.76,0,.24,1),opacity .3s ease}
+  .hero-image{transition:opacity .8s ease}
+  .project-card,.gallery-button,.pr-card{contain:layout paint}
+  html,body{overscroll-behavior-y:none}
+  a,button{touch-action:manipulation}
+}
