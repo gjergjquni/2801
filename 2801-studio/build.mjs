@@ -374,7 +374,7 @@ function card(c, p, i) {
   const {t, pageBase, assetBase} = c;
   const alt = p.demo ? `${t.illustrativeStudy}: ${p.title}` : p.title;
   const cat = `${p.category}${p.demo ? ' / ' + t.sampleStudy : ''}`;
-  return `<article class="project-card reveal" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html" data-project-link="${e(p.slug)}"><div class="card-image px">${img(assetBase, p.cover, alt, '', false, `style="view-transition-name:${vtName(p.slug)}"`)}<span class="card-open">↗</span></div><div class="card-meta"><div><h3>${e(p.title)}</h3><p>${e(cat)}</p></div><span>(${num(i)})</span></div></a></article>`;
+  return `<article class="project-card reveal" data-category="${e(p.category)}"><a href="${pageBase}projects/${e(p.slug)}/index.html" data-project-link="${e(p.slug)}"><div class="card-image ${p.thumb ? 'is-thumb' : 'px'}">${img(assetBase, p.thumb || p.cover, alt, '', false, `style="view-transition-name:${vtName(p.slug)}"`)}<span class="card-open">↗</span></div><div class="card-meta"><div><h3>${e(p.title)}</h3><p>${e(cat)}</p></div><span>(${num(i)})</span></div></a></article>`;
 }
 
 function projectIndex(c) {

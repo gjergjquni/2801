@@ -39,7 +39,8 @@
     "description": {
       "sq": "Një shtëpi njëkatëshe ku thjeshtësia, funksioni dhe komoditeti takohen në çdo hapësirë. I njëjti projekt në dy momente: renderi që e imagjinuam dhe shtëpia që po ndërtohet sot në Dresnik.",
       "en": "A one-level home where simplicity, function and comfort meet in every space. The same project in two moments: the render we imagined and the house now being built in Dresnik."
-    }
+    },
+    "thumb": "assets/images/projects/shtepi-banimi-rr/thumb.webp"
   },
   {
     "slug": "objekt-rezidencial-kline",
@@ -73,7 +74,8 @@
     "description": {
       "sq": "12 banesa, të projektuara sipas standardeve bashkëkohore të jetesës. Planimetri të organizuara për jetesë komode: dritë natyrale, funksion dhe rrjedhë e qartë në çdo banesë. Një adresë e re ku dizajni takon komoditetin.",
       "en": "12 apartments designed to contemporary living standards. Floor plans organised for comfortable living: natural light, function and a clear flow in every apartment. A new address where design meets comfort."
-    }
+    },
+    "thumb": "assets/images/projects/objekt-rezidencial-kline/thumb.webp"
   },
   {
     "slug": "kisha-dugajeve",
@@ -105,7 +107,8 @@
     "description": {
       "sq": "Një kishë e re që qëndron si vepër e përbashkët e komunitetit. Formë e pastër, linja të qeta dhe hapësirë e menduar për bashkim: tavan me trarë druri, dritë natyrale dhe vitrazhe të punuara me kujdes. Nga ideja te projekti i plotë arkitektonik.",
       "en": "A new church standing as a shared work of the community. Clean form, calm lines and a space made for gathering: a timber-beam ceiling, natural light and carefully crafted stained glass. From the idea to the full architectural project."
-    }
+    },
+    "thumb": "assets/images/projects/kisha-dugajeve/thumb.webp"
   },
   {
     "slug": "shtepi-banimi-er",
@@ -139,7 +142,8 @@
     "description": {
       "sq": "Një shtëpi bashkëkohore ku forma, funksioni dhe komoditeti takohen në çdo hapësirë. Vëllime të pastra, materiale të ngrohta, hyrje e ngrohtë dhe vëmendje në çdo cep.",
       "en": "A contemporary home where form, function and comfort meet in every space. Clean volumes, warm materials, a welcoming entrance and attention in every corner."
-    }
+    },
+    "thumb": "assets/images/projects/shtepi-banimi-er/thumb.webp"
   },
   {
     "slug": "gh-villa",
@@ -195,7 +199,8 @@
     "description": {
       "sq": "Një shtëpi banimi moderne e menduar me precizion arkitektonik. Hapësira të hapura, dritë e ngrohtë dhe terrasa që lidhen me gjelbërimin, për një jetesë të qetë dhe të rehatshme.",
       "en": "A modern home designed with architectural precision. Open spaces, warm light and terraces connected to the greenery, for a calm and comfortable way of living."
-    }
+    },
+    "thumb": "assets/images/projects/shtepi-banimi-lk/thumb.webp"
   },
   {
     "slug": "id-penthouse",
