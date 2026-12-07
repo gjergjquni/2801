@@ -75,6 +75,8 @@ projects = {
  'vila-druri': [('02', '05', CAT_PAGE), ('02', '06', CAT_PAGE), ('02', '07', CAT_PAGE), ('02', '08', CAT_PAGE)],
  'parimet': [(n, '01', MOOD) for n in ['36', '35', '33', '34', '32', '37']],
 }
+# Hand-tuned focal points that the automatic detection gets wrong (slug, image number) -> (fx, fy).
+FOCAL_OVERRIDES = {('vila-druri', 1): (51, 82)}  # gjergjquni/2801#27: keep the house in the hero
 manifest = {}
 thumbs = []
 for slug, items in projects.items():
@@ -85,6 +87,7 @@ for slug, items in projects.items():
         im = im.crop(crop(im))
         im = enhance(im)
         fx, fy = focal(im)
+        fx, fy = FOCAL_OVERRIDES.get((slug, i), (fx, fy))
         rel = f'{slug}/{i:02d}.webp'
         base = os.path.join(OUT, rel[:-5])
         # AVIF in three widths for modern browsers; WebP at two widths as the fallback.
