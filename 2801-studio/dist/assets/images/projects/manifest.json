@@ -41,6 +41,14 @@
    "h": 1630,
    "fx": 50,
    "fy": 46
+  },
+  {
+   "src": "objekt-rezidencial-kline/thumb.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ],
  "kisha-dugajeve": [
@@ -99,6 +107,14 @@
    "h": 1316,
    "fx": 51,
    "fy": 51
+  },
+  {
+   "src": "kisha-dugajeve/thumb.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ],
  "shtepi-banimi-er": [
@@ -143,6 +159,14 @@
    "h": 1462,
    "fx": 43,
    "fy": 41
+  },
+  {
+   "src": "shtepi-banimi-er/thumb.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ],
  "shtepi-banimi-rr": [
@@ -215,6 +239,14 @@
    "h": 978,
    "fx": 48,
    "fy": 54
+  },
+  {
+   "src": "shtepi-banimi-rr/thumb.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ],
  "shtepi-banimi-lk": [
@@ -238,6 +270,14 @@
    "h": 1462,
    "fx": 56,
    "fy": 43
+  },
+  {
+   "src": "shtepi-banimi-lk/thumb.webp",
+   "w": 1638,
+   "h": 2048,
+   "fx": 50,
+   "fy": 50,
+   "thumb": true
   }
  ],
  "gh-villa": [

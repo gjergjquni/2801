@@ -1,0 +1,38 @@
+"""Card covers from the studio's Facebook posts (the designed 4:5 thumbnails with text).
+
+Writes <slug>/thumb.avif, thumb-l.avif, thumb-m.avif and thumb-m.webp next to the
+project photos and registers them in manifest.json, so build.mjs serves them like
+any other photo. Run after process_images.py (which rewrites the manifest):
+
+  python3 tools/process_thumbs.py "../Website Images/2801_Facebook_Posts/2801_Facebook_Posts/Posts" assets/images/projects
+"""
+import json
+import os
+import sys
+
+from PIL import Image
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+THUMBS = {  # project slug -> Facebook post number whose 01.jpg is the cover
+    'shtepi-banimi-rr': '25',
+    'objekt-rezidencial-kline': '19',
+    'kisha-dugajeve': '31',
+    'shtepi-banimi-er': '28',
+    'shtepi-banimi-lk': '22',
+}
+
+manifest_path = os.path.join(OUT, 'manifest.json')
+manifest = json.load(open(manifest_path))
+for slug, post in THUMBS.items():
+    folder = next(d for d in os.listdir(SRC) if d.startswith(post + ' '))
+    im = Image.open(os.path.join(SRC, folder, '01.jpg')).convert('RGB')
+    base = os.path.join(OUT, slug, 'thumb')
+    for suffix, width in (('', im.width), ('-l', 1600), ('-m', 1200)):
+        v = im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        v.save(base + suffix + '.avif', 'AVIF', quality=66, speed=6)
+        if suffix == '-m':
+            v.save(base + suffix + '.webp', 'WEBP', quality=84, method=6)
+    entry = {'src': f'{slug}/thumb.webp', 'w': im.width, 'h': im.height, 'fx': 50, 'fy': 50, 'thumb': True}
+    manifest[slug] = [e for e in manifest[slug] if not e.get('thumb')] + [entry]
+    print(slug, '←', folder, im.size)
+json.dump(manifest, open(manifest_path, 'w'), indent=1)
