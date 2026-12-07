@@ -394,7 +394,7 @@ function markStory(c) {
   const {t, assetBase} = c;
   const reference = helmetStill(assetBase, 'solid', 'mk-photo', t.markHelmetAlt);
   const stage = (n, art, label) => `<figure class="mk-stage mk-s${n}"><div class="mk-art">${art}</div><figcaption>${e(label)}</figcaption></figure>`;
-  const finalMark = `<div class="mk-final"><div class="mk-tile"><span class="mk-logo" aria-hidden="true"></span></div><p class="mk-word">2801</p><p class="mk-sub">${e(t.markWordSub)}</p></div>`;
+  const finalMark = `<div class="mk-final"><span class="mk-stacked" role="img" aria-label="2801 Architecture Studio"></span></div>`;
   const words = `<div class="mk-words" aria-hidden="true"><span>${e(t.markWords)} ${e(t.markWords)} ${e(t.markWords)}</span></div>`;
   return `<section class="mark-story" id="identity" aria-labelledby="mark-title" data-helmet="${assetBase}assets/helmet.js?v=${assetVersion}"><div class="mark-sticky">${words}<canvas class="mk-canvas" role="img" aria-label="${e(t.markHelmetAlt)}"></canvas><div class="mk-poster" aria-hidden="true">${helmetStill(assetBase, 'solid', 'mk-still mk-still-solid')}${helmetStill(assetBase, 'wire', 'mk-still mk-still-wire')}</div><div class="mark-head"><p class="eyebrow">${e(t.markKicker)}</p><h2 id="mark-title" data-fit>${t.markTitle}</h2><p class="mark-lead">${e(t.markLead)}</p></div><div class="mark-stages">${stage(1, reference, t.markStage1)}${stage(2, abstractionSvg, t.markStage2)}${stage(3, finalMark, t.markStage3)}</div><div class="mark-progress" aria-hidden="true"><i></i></div></div></section>`;
 }
