@@ -61,9 +61,9 @@ CAT_COVER = frac(.24, .1, 1, .93)
 CAT_PAGE = frac(.24, .42, 1, .95)
 
 projects = {
- 'objekt-rezidencial-kline': [('19', '04', TOPLOGO), ('19', '02', TOPLOGO), ('19', '03', TOPLOGO), ('19', '05', TOPLOGO), ('17', '01', frac(.018, .12, .982, .62)), ('19', '06', frac(.03, .27, .97, .78))],
+ 'objekt-rezidencial-kline': [('19', '06', frac(.03, .27, .97, .78))],  # the post photos themselves go in via process_thumbs.py
  'kisha-dugajeve': [('29', '06', band), ('29', '01', COVER), ('29', '02', band), ('29', '03', band), ('29', '04', band), ('29', '05', band), ('31', '02', band), ('31', '03', band)],
- 'shtepi-banimi-er': [('09', '01', WM), ('28', '02', band), ('28', '03', band), ('28', '04', band), ('26', '01', COVER), ('27', '01', COVER)],
+ 'shtepi-banimi-er': [('28', '02', band), ('28', '03', band), ('28', '04', band), ('26', '01', COVER), ('27', '01', COVER)],
  'shtepi-banimi-rr': [('25', '03', band), ('25', '02', band), ('25', '04', band), ('25', '05', band), ('25', '06', band), ('24', '01', COVER), ('23', '02', band), ('23', '03', band), ('23', '04', band), ('23', '06', band)],
  'shtepi-banimi-lk': [('20', '01', COVER), ('22', '01', COVER), ('21', '01', COVER)],
  'gh-villa': [('07', n, WM) for n in ['01', '02', '03', '04', '05']],
@@ -75,6 +75,8 @@ projects = {
  'vila-druri': [('02', '05', CAT_PAGE), ('02', '06', CAT_PAGE), ('02', '07', CAT_PAGE), ('02', '08', CAT_PAGE)],
  'parimet': [(n, '01', MOOD) for n in ['36', '35', '33', '34', '32', '37']],
 }
+# Hand-tuned focal points that the automatic detection gets wrong (slug, image number) -> (fx, fy).
+FOCAL_OVERRIDES = {('vila-druri', 1): (51, 82)}  # gjergjquni/2801#27: keep the house in the hero
 manifest = {}
 thumbs = []
 for slug, items in projects.items():
@@ -85,6 +87,7 @@ for slug, items in projects.items():
         im = im.crop(crop(im))
         im = enhance(im)
         fx, fy = focal(im)
+        fx, fy = FOCAL_OVERRIDES.get((slug, i), (fx, fy))
         rel = f'{slug}/{i:02d}.webp'
         base = os.path.join(OUT, rel[:-5])
         # AVIF in three widths for modern browsers; WebP at two widths as the fallback.

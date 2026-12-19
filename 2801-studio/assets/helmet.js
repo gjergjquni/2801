@@ -148,8 +148,10 @@ function init() {
 
     const H = size.y;
     const fit = (H * 0.5) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 0.8 ? 1.7 : 1.42);
-    const dist = lerp(H * 0.62, fit, a);
-    const lookY = lerp(H * 0.2, H * 0.07, a);
+    // Opening frame: head and horns in full, close enough to feel big but far enough
+    // that textures and geometry stay crisp (a macro start exposed their resolution).
+    const dist = lerp(Math.max(H * 1.15, fit * 0.58), fit, a);
+    const lookY = lerp(H * 0.17, H * 0.07, a);
     camera.position.set(lerp(-H * 0.05, 0, a), lookY + lerp(H * 0.02, H * 0.06, a), dist);
     camera.lookAt(0, lookY, 0);
 

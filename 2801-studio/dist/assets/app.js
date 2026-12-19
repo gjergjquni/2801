@@ -85,6 +85,12 @@ document.addEventListener('keydown',e=>{
 });
 matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 
+// Clipped images (waiting for their reveal) never count as visible for native
+// lazy loading, so start them about one screen ahead of time.
+if('IntersectionObserver'in window){
+  const ahead=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ahead.unobserve(x.target);qa('img[loading="lazy"]',x.target).forEach(im=>im.loading='eager')}}),{rootMargin:'120% 0px'});
+  qa('.reveal, .gallery-button, .project-card, .principles, .next-thumb, .studio-strip, .about-layout').forEach(x=>ahead.observe(x));
+}
 if('IntersectionObserver'in window){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{
     if(x.isIntersecting){
@@ -99,7 +105,7 @@ if('IntersectionObserver'in window){
 // A single entrance sequence gives the homepage a deliberate opening rhythm.
 if(!reduce&&window.gsap&&q('.hero')){
   const opening=gsap.timeline({defaults:{ease:'power3.out'}});
-  opening.from('.hero-image.active img',{scale:1.13,duration:1.5},0)
+  opening.from('.hero-image.active img',{scale:1.08,duration:1.5},0)
     .from('.hero-shade',{opacity:0,duration:1.1},0)
     .from('.header.over .brand, .header.over .desktop-nav, .header.over .header-tools',{
       y:-18,opacity:0,duration:.8,stagger:.08
@@ -113,13 +119,15 @@ const hero=q('.hero');
 if(hero){
   const slides=qa('[data-slide]',hero),captions=qa('[data-caption]',hero),progress=q('.hero-progress i');
   let index=0,timer,playing=!reduce&&slides.length>1;
+  const portrait=matchMedia('(orientation: portrait) and (max-width: 900px)');
   function schedule(){
     clearTimeout(timer);
     progress?.classList.remove('running');
     if(playing&&!document.hidden){
       void progress.offsetWidth;
       progress.classList.add('running');
-      timer=setTimeout(()=>go(index+1),3500);
+      // Portrait phones pan across each wide photo, so give every slide the length of its pan.
+      timer=setTimeout(()=>go(index+1),portrait.matches?6000:3500);
     }
   }
   const loadSlide=s=>{
@@ -265,6 +273,23 @@ const prefetch=a=>{
 addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
 addEventListener('touchstart',e=>{const a=e.target.closest?.('a[href]');if(a)prefetch(a)},{passive:true});
 
+/* —— In-page links (#identity, #top): smooth through Lenis, instant without it —— */
+qa('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');if(id.length<2&&id!=='#')return;
+  const target=id==='#top'||id==='#'?document.body:document.querySelector(id);if(!target)return;
+  e.preventDefault();
+  if(window.__lenis)window.__lenis.scrollTo(target===document.body?0:target,{duration:1.6});
+  else target.scrollIntoView();
+}));
+
+/* —— Keep every ScrollTrigger position honest after anything that moves the layout —— */
+if(window.ScrollTrigger){
+  ScrollTrigger.config({ignoreMobileResize:true});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  document.fonts?.ready.then(()=>ScrollTrigger.refresh());
+  addEventListener('pageshow',e=>{if(e.persisted)ScrollTrigger.refresh()});
+}
+
 /* —— Page wipe —— */
 const wipe=q('.page-wipe');
 async function playWipe(direction='in'){
@@ -301,7 +326,8 @@ function goTo(href,{wipeNav=false}={}){
     location.href=href;
   };
   if(document.startViewTransition&&!wipeNav&&!reduce){
-    document.startViewTransition(()=>leave());
+    const vt=document.startViewTransition(()=>leave());
+    ['ready','finished','updateCallbackDone'].forEach(k=>vt?.[k]?.catch(()=>{}));
   }else leave();
 }
 
@@ -384,7 +410,7 @@ if(animate){
 }
 
 // Text links: the label rolls up and an identical copy follows it in.
-qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom a, .view-toggle button').forEach(a=>{
+qa('.text-link, .desktop-nav a, .footer-links a, .footer-bottom > a, .view-toggle button').forEach(a=>{
   const text=[...a.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());
   if(!text.length)return;
   const label=text.map(n=>n.textContent).join(' ').trim();
@@ -402,7 +428,7 @@ const cine=q('.hero-cine');
 if(cine&&animate){
   const imgs=q('.hero-images',cine);
   G.timeline({scrollTrigger:{trigger:cine,start:'top top',end:'bottom bottom',scrub:true}})
-    .fromTo(imgs,{scale:1.14,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
+    .fromTo(imgs,{scale:1.06,filter:'brightness(.62)'},{scale:1,filter:'brightness(.9)',ease:'none',duration:1},0)
     .to(q('.project-scroll-cue',cine),{opacity:0,ease:'none',duration:.2},.1)
     .to(q('.hero-bottom',cine),{opacity:0,y:-30,ease:'none',duration:.35},.3)
     .to(q('.hero-center',cine),{opacity:0,y:-80,ease:'none',duration:.4},.6);
@@ -412,11 +438,11 @@ if(cine&&animate){
 const pr=q('.principles');
 if(pr){
   const track=q('.pr-track',pr),bar=q('.pr-progress i',pr);
-  const wide=matchMedia('(min-width:801px)').matches;
-  if(animate&&wide&&track){
+  // Same behaviour on every screen: vertical scroll drives the sideways track while the section is pinned.
+  if(animate&&track){
     const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
     G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),pin:q('.pr-pin',pr),scrub:1,invalidateOnRefresh:true,onUpdate:st=>{if(bar)bar.style.transform=`scaleX(${st.progress})`}}});
-    qa('.pr-img img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));
+    qa('.pr-img:not(.is-thumb) img',pr).forEach(im=>G.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:pr,start:'top top',end:()=>'+='+dist(),scrub:1}}));
   }else pr.classList.add('is-native');
 }
 
@@ -462,6 +488,7 @@ if(archive&&index&&grid){
     qa('.pi-row a',index).forEach(a=>{
       a.addEventListener('pointerenter',()=>{
         const src=a.dataset.cover;
+        const box=q('.pi-preview-in',preview);if(box&&a.dataset.ratio)box.style.aspectRatio=a.dataset.ratio;
         if(pimg.getAttribute('src')!==src)pimg.src=src;
         index.classList.add('is-hovering');
         preview.classList.add('on');
@@ -480,6 +507,8 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
 
   const coverImg=q('.project-cover-img',project);
+  // Projects marked heroFit: contain show their whole photo, so no zoom.
+  const contain=project.classList.contains('hero-contain');
   const words=qa('.project-title .word>span',project);
   const cue=q('.project-scroll-cue',project);
   const info=q('.detail-info',project);
@@ -490,8 +519,8 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
 
   // Opening beat when landing on project
   gsap.fromTo(coverImg,
-    {scale:1.28,filter:'brightness(0.35)'},
-    {scale:1.16,filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
+    contain?{filter:'brightness(0.35)'}:{scale:1.28,filter:'brightness(0.35)'},
+    contain?{filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}:{scale:1.16,filter:'brightness(0.55)',duration:1.45,ease:'power3.out'}
   );
   gsap.to(words,{y:'0%',stagger:.08,duration:1.1,ease:'power4.out',delay:.2});
 
@@ -504,7 +533,7 @@ if(project&&window.gsap&&window.ScrollTrigger&&!reduce){
     }
   });
   heroTl
-    .fromTo(coverImg,{scale:1.16,filter:'brightness(0.55)'},{scale:1,filter:'brightness(0.82)',ease:'none',duration:1},0)
+    .fromTo(coverImg,contain?{filter:'brightness(0.55)'}:{scale:1.16,filter:'brightness(0.55)'},contain?{filter:'brightness(0.82)',ease:'none',duration:1}:{scale:1,filter:'brightness(0.82)',ease:'none',duration:1},0)
     .to(cue,{opacity:0,ease:'none',duration:.25},0.5);
 
   gsap.to(info,{
